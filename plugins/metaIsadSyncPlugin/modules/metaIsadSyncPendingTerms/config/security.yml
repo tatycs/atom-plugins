@@ -1,0 +1,4 @@
+# Fine-grained checks (create terms / authority records) are done in the
+# actions with QubitAcl; this only requires an authenticated user.
+all:
+  is_secure: true

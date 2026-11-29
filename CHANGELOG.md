@@ -21,7 +21,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - ADR 0006: term mappings stay in the plugin.
 - `docs/decisions/2026-11-29-grilling-metaIsadSyncPlugin.md`: record of the 48 questions and answers of the grilling session.
 - `docs/HANDOFF.md`: state of the work and next steps for the session on the owner's computer; links to the grilling record.
+- `plugins/metaIsadSyncPlugin/` 0.1.0 scaffold: plugin configuration (`$summary`, `$version`), settings page saving the
+  three conflict rules as AtoM settings, pending terms page (empty until the plugin storage exists), Sync button and
+  action, task `meta-isad:sync` validating `--aip`/`--slug`/`--all`, `--user` and the rule overrides, lists of the 44
+  synced and 12 excluded ISAD columns (checked against AtoM `v2.10.2`'s ISAD template), plugin `README.md`.
+- ADR 0007: the Sync button is rendered through the `footer` component slot.
 
 ### Changed
+- Specification: named the three command line overrides (`--on-different`, `--on-empty-in-atom`, `--on-emptied-in-mets`).
+- `docs/HANDOFF.md`: teaching environment confirmed (AtoM `v2.10.2`, Archivematica `v1.18.0`); next step 1 done.
 - `ROADMAP.md` lists per-field conflict rules and translations as later work.
 - Specification: resolved the open questions on `revisionHistory` (synced value first, then the plugin's line) and `eventActorHistories` (updates existing authority records under the conflict rules).

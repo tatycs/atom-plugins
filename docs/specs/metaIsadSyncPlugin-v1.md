@@ -93,8 +93,9 @@ For each synced field the plugin compares the expected value with the AtoM value
 
 - The rules are set by administrators on the plugin settings page and apply to the
   button, the command line and cron alike; nobody is asked at run time.
-- The command line can override them for one run, for example
-  `--on-different=update|keep`.
+- The command line can override them for one run with
+  `--on-different=update|keep`, `--on-empty-in-atom=fill|skip` and
+  `--on-emptied-in-mets=clear|keep`.
 - In version 1 the rules apply to all fields; per-field rules are deferred.
 
 ## Controlled vocabularies

@@ -1,0 +1,4 @@
+# syncButton is a component; it checks QubitAcl itself and renders nothing
+# for users who cannot edit the description.
+sync:
+  is_secure: true

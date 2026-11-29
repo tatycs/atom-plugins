@@ -24,15 +24,26 @@ machines used for teaching.
    university server over SSH, other) and which AtoM and Archivematica versions they
    run. The specification targets AtoM 2.10 and Archivematica 1.18.
 
+## Second session (owner's computer), 2026-11-29
+
+- Teaching environment: AtoM and Archivematica in Docker on one Hyper-V VM;
+  the AtoM checkout is at `v2.10.2-2` (net zero: a commit and its revert) and
+  Archivematica at `v1.18.0-7`. Access details and working rules are kept
+  outside the repository.
+- Step 1 below done: plugin 0.1.0 scaffold, linted with the AtoM container's
+  PHP. Not yet installed or run on AtoM.
+- Conflict rules are stored as AtoM settings (`meta_isad_sync_on_*`), saved by
+  `SettingsEditAction` like `arStorageServicePlugin`; no table needed for them.
+- The button uses the `footer` component slot (ADR 0007).
+
 ## Next steps
 
-1. Scaffold `plugins/metaIsadSyncPlugin/` following AtoM's plugin format:
-   `config/metaIsadSyncPluginConfiguration.class.php` with `public static $summary`
-   and `public static $version` (required by `sfPluginAdminPlugin`), modules for the
-   settings page, the pending terms page and the sync button, and a symfony task for
-   the command line.
-2. Plugin storage (tables) for settings, conflict rules, pending terms, term
-   mappings, ignored terms and the METS checksums used by `--all`.
+1. ~~Scaffold `plugins/metaIsadSyncPlugin/`~~ (done, 0.1.0).
+2. Plugin storage (tables) for pending terms, term mappings, ignored terms and
+   the METS checksums used by `--all`. AtoM plugins with tables
+   (`qbAclPlugin`, `qtAccessionPlugin`) use `config/schema.yml` with Propel.
+   Before step 2, install 0.1.0 on the teaching VM (after a Hyper-V checkpoint)
+   and check the settings page, the button and `meta-isad:sync`.
 3. METS reader: fetch `METS.<aip-uuid>.xml` through the Storage Service
    `extract_file` endpoint (as `arStorageServicePlugin/.../extractFileAction.class.php`
    does), pick the most recent non-superseded DC and CUSTOM `dmdSec`s, map
