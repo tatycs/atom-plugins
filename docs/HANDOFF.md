@@ -79,12 +79,16 @@ machines used for teaching.
      VM, job not yet run by the worker): AtoM job and report in Admin > Jobs,
      Sync button, "Sync affected descriptions". The job worker
      (`atom-atom_worker-1`) must be restarted once to learn the new ability.
-   Before step 5: copy the plugin to the VM (checkpoint first), clear the cache
-   and restart the job worker when nobody is using AtoM, then open the settings
-   and pending terms pages.
-   The code after step 2 is not yet copied to the plugin on the VM.
-5. Tests on the teaching machines with a real AIP whose `metadata.csv` has `dc.*`
-   and `isad.*` columns.
+   Installed on the VM (2026-11-29, after a checkpoint): plugin copied, cache
+   cleared, job worker restarted ("New ability: metaIsadSyncJob"). Checked
+   there: a command line dry run stores its report as a job; a job sent to the
+   worker for an unknown AIP runs, logs the Storage Service 404 and ends in
+   error (messages in pt_BR); plugin pages ask anonymous users to log in; no
+   PHP errors. Test jobs #2459 and #2460 remain in Admin > Jobs. Not checked:
+   the pages as a logged-in user, and any Sync of a real AIP.
+5. Tests on the teaching machines with a real AIP whose `metadata.csv` has
+   `dc.*` and `isad.*` columns: `docs/test-data/` has a sample `metadata.csv`
+   and what to expect.
 
 ## Upstream facts verified in code (useful while implementing)
 

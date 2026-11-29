@@ -1,0 +1,4 @@
+filename,dc.title,dc.creator,dc.date,dc.subject,isad.levelOfDescription,isad.scopeAndContent,isad.arrangement,isad.subjectAccessPoints,isad.placeAccessPoints,isad.language,isad.generalNote,isad.eventTypes,isad.eventDates,isad.eventStartDates,isad.eventEndDates,isad.alternativeIdentifiers,isad.alternativeIdentifierLabels
+objects/,Fotografias de teste,Faculdade de Filosofia e Ciências,1965,,Série,Conjunto de teste do metaIsadSyncPlugin.,Ordem cronológica.,,,por,Nota geral do conjunto.,,,,,,
+objects/foto1.jpg,Formatura de 1965,,,,Item,Cerimônia de formatura | colação de grau.,,Formaturas|Ensino superior,Marília,por|eng,Nota da foto 1.,Reprodução,1990,1990-05-10,1990-05-10,FFC-001|ANT-17,Código atual|Código antigo
+objects/foto2.jpg,Aula inaugural,,,Educação,Item,Aula inaugural no anfiteatro.,,Valor que não existe no AtoM,,xx-invalido,,,,,,,

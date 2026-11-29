@@ -64,12 +64,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `config/gearman.yml`, writing the report to the job output; the Sync button and "Sync affected descriptions" on the
   pending terms page start it; command line runs are also stored in Admin > Jobs. `metaIsadSyncRunner` is shared by
   the command line and the job. Translations extended to 67 strings in `en` and `pt_BR`.
+- `docs/test-data/`: sample `metadata.csv` with `dc.*` and `isad.*` columns for the real-AIP test, and what to expect.
+
 
 ### Fixed
 - metaIsadSyncPlugin settings page was open to anonymous users: its `security.yml` used the key `settings:` (the
   action name in `arStorageServicePlugin`) instead of `all:`. Found on the teaching VM before any setting was saved.
 
 ### Changed
+- Current plugin installed on the teaching VM; the job worker runs `metaIsadSyncJob` (recorded in `docs/HANDOFF.md`).
 - The METS reader splits `|` only in list columns, as AtoM's CSV import does, and keeps a present but empty column as
   "emptied in Archivematica" while ignoring absent columns. Specification updated accordingly.
 - The intermediate (SIP-level) description is found through its AIP relation, since the DIP import gives it no
