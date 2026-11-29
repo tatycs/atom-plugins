@@ -16,7 +16,7 @@ abaixo.
 | Componente | Versão |
 |---|---|
 | AtoM | 2.10.2 (Docker, container Alpine Linux) |
-| PHP | 8.3 |
+| PHP | 8.3.36 |
 | Banco de dados | Percona Server 8.4 (compatível com MySQL 8) |
 | Tema do AtoM | Dominion B5 (`arDominionB5Plugin`) |
 | Archivematica | 1.18.0, Storage Service 0.24 |
@@ -25,16 +25,22 @@ abaixo.
 
 1. **AtoM 2.10.x.** O plugin usa classes e comportamentos verificados no código
    do AtoM 2.10.2.
-2. **MySQL 8 ou Percona 8**, como exige o AtoM 2.10. MariaDB não é suportado: o
+2. **PHP 8.3.36 ou superior** (ou 8.4.27, 8.5.12), ou um pacote da
+   distribuição com as correções aplicadas. Versões anteriores têm duas falhas
+   críticas de execução remota de código (CVE-2026-109618, CVE-2026-109619)
+   que podem ser exploradas sem login, antes de o AtoM ou qualquer plugin
+   rodar; por isso nenhum plugin consegue contorná-las. Veja o
+   [aviso do php.net de 21 de outubro de 2026](https://www.php.net/archive/2026.php#2026-10-21-5).
+3. **MySQL 8 ou Percona 8**, como exige o AtoM 2.10. MariaDB não é suportado: o
    plugin compara nomes com a collation `utf8mb4_0900_as_ci`, que só existe no
    MySQL 8.
-3. **O worker de tarefas do AtoM (Gearman) rodando**, para o botão de
+4. **O worker de tarefas do AtoM (Gearman) rodando**, para o botão de
    sincronização e o "Sincronizar descrições afetadas". A linha de comando
    funciona sem ele.
-4. **`arStorageServicePlugin` ativo e configurado** com o Storage Service do
+5. **`arStorageServicePlugin` ativo e configurado** com o Storage Service do
    Archivematica (endpoint, usuário, chave de API): é por ele que o plugin lê o
    METS do AIP.
-5. **O Archivematica envia DIPs para este AtoM** (envio de DIP configurado no
+6. **O Archivematica envia DIPs para este AtoM** (envio de DIP configurado no
    dashboard do Archivematica), para que as descrições existam antes de uma
    sincronização.
 
