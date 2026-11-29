@@ -131,6 +131,12 @@ machines used for teaching.
    AtoM on the VM builds odd slugs from accented titles ("s-erie-de-teste-
    v-arios-n-iveis", "exerc-icio-04-…"), probably the Alpine container's
    iconv transliteration; not a plugin issue.
+   Custom structMap test: transfer `teste-structmap` (AIP `105b3a7b-…`) with
+   `docs/test-data/structmap/`; AtoM built Série arranjada > Dossiê imagens /
+   Dossiê mídia > items (#2600–#2617), applied Dublin Core to the items, used
+   the file name as title where `dc.title` was missing and created no
+   intermediate description. Plugin dry run: 5 changes on items, `objects` row
+   skipped; no plugin change needed.
    Known issue: AtoM's pt_BR translation names two event types "Produção"
    (Creation, Manufacturing), so that value cannot be resolved reliably.
    The AtoM nginx access log stopped on 2026-11-23, so it cannot tell whether
@@ -149,6 +155,10 @@ machines used for teaching.
 | AtoM's CSV import fills no ISAD field by itself except publication status | Tested on AtoM `v2.10.2`: title-only ISAD CSV imported and exported |
 | Empty `metadata.csv` cells are dropped and never reach the METS | `archivematicaCreateMETSMetadataCSV.py` `parseMetadataCSV()` (`v1.18.0`); seen in a metadata reingest on the VM |
 | A metadata reingest nests `<mets:xmlData><mets:xmlData>` in the new CUSTOM `dmdSec` | `archivematicaCreateMETSReingest.py` `update_metadata_csv()` + metsrw `add_dmdsec()` (`v1.18.0`); seen on the VM |
+| Folder rows of `metadata.csv` are written to the folder's `dmdSec` | `create_mets_v2.py` directory divs get `DMDID` (`v1.18.0`); seen in the multi-level AIP |
+| AtoM's DIP import never applies folder metadata | `qtPackageExtractorMETSArchivematicaDIP::process()`: physical structMap → `addChildrenFromOriginalFileGrp()` (files only); logical structMap → `createInformationObjectFromStructMapDiv()` sets title and level only (`v2.10.2`) |
+| A custom structMap is accepted as `metadata/mets_structmap.xml` (files pointed by `CONTENTIDS`) and copied into the AIP METS | `create_mets_v2.py` `include_custom_structmap()` (`v1.18.0`) |
+| AtoM uses a logical structMap only when `LABEL="Hierarchical"`; each `TYPE` must be an existing level, or the whole DIP upload fails | `QubitMetsParser::getStructMap()`, `getDipUploadMappings()` (`v2.10.2`) |
 | A metadata reingest can be started and fed without credentials from inside the containers | SS `Package.start_reingest(pipeline, 'metadata')`; dashboard `_copy_from_transfer_sources()` and `MCPClient.approve_partial_reingest()` |
 
 ## Notes on the cloud test environment

@@ -142,8 +142,11 @@ class metaIsadSyncMetsReader
 
     /**
      * metadata.csv rows of subfolders of "objects" that carry ISAD metadata.
-     * AtoM creates no description for folders when the DIP has no
-     * arrangement, so these rows are reported, never applied.
+     * Archivematica writes them (create_mets_v2.py), but AtoM's DIP import never
+     * applies folder metadata: without an arrangement it creates no folder
+     * descriptions, and with one it sets only title and level
+     * (qtPackageExtractorMETSArchivematicaDIP, v2.10.2). These rows are
+     * reported, never applied.
      *
      * @return string[] paths such as "objects/imagens/"
      */

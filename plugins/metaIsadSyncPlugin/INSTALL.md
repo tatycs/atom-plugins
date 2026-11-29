@@ -190,6 +190,7 @@ created from the pending terms page stay in AtoM.
 | Texts in English in a Portuguese interface | Run `php symfony cc` after installing or upgrading. |
 | Storage Service "HTTP 401" in the report | Wrong user or API key in Admin > Settings > Storage Service. |
 | The Sync button is above the footer, not in "Tasks" | The theme is not Dominion B5; the button still works. |
+| Folder rows (`objects/folder/`) listed as "Rows skipped" | Expected: Archivematica records folder metadata, but AtoM's DIP import never applies it (with or without an arrangement), so the plugin cannot either. |
 | A language code is "not a valid code" | Use AtoM's codes (`pt`, `en`, `pt_BR`), not ISO 639-2 (`por`). |
 
 More detail: [specification](../../docs/specs/metaIsadSyncPlugin-v1.md),

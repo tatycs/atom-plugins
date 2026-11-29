@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Custom structMap for the metaIsadSyncPlugin test "teste-structmap".
+     AtoM 2.10.2 uses it only with TYPE="logical" LABEL="Hierarchical"; every TYPE
+     must be an existing level of description. -->
+<mets:mets xmlns:mets="http://www.loc.gov/METS/">
+  <mets:structMap TYPE="logical" LABEL="Hierarchical">
+    <mets:div TYPE="Series" LABEL="Série arranjada">
+      <mets:div TYPE="File" LABEL="Dossiê imagens">
+        <mets:div TYPE="Item" LABEL="imagem.png">
+          <mets:fptr CONTENTIDS="objects/imagem.png"/>
+        </mets:div>
+      </mets:div>
+      <mets:div TYPE="File" LABEL="Dossiê mídia">
+        <mets:div TYPE="Item" LABEL="audio.mp3">
+          <mets:fptr CONTENTIDS="objects/audio.mp3"/>
+        </mets:div>
+        <mets:div TYPE="Item" LABEL="video.mp4">
+          <mets:fptr CONTENTIDS="objects/video.mp4"/>
+        </mets:div>
+      </mets:div>
+    </mets:div>
+  </mets:structMap>
+</mets:mets>

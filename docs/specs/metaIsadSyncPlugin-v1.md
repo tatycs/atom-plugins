@@ -83,9 +83,23 @@ The same levels where AtoM applies Dublin Core in a DIP import:
 - the intermediate description created from the SIP-level row (`objects/`), which
   AtoM only creates when the DIP has no arrangement (physical structMap).
 
-Rows of subfolders of `objects/` are not applied: without an arrangement AtoM
-creates no description for folders. They are listed in the report ("Rows
-skipped") whenever the whole AIP or its intermediate description is synced.
+A DIP whose METS has a logical structMap labelled "Hierarchical" (an Archivematica
+arrangement, or a custom `metadata/mets_structmap.xml` with `TYPE="logical"
+LABEL="Hierarchical"`) is imported by AtoM with one description per `div`: title
+from `LABEL`, level from `TYPE` (which must be an existing level of description).
+Items still get their Dublin Core and the `aipUUID`/`objectUUID` properties, so
+they are synced; the structural levels have no metadata and no link to the METS,
+and the `objects/` row has no intermediate description (reported as skipped).
+An item without `dc.title` gets its file name as title in AtoM, so `isad.title`
+replaces it only under "Update from Archivematica".
+
+Rows of subfolders of `objects/` are not applied. Archivematica writes them to
+the folder's `dmdSec`, but AtoM's DIP import never uses folder metadata: without
+an arrangement it creates no folder descriptions, and with one
+(`recursivelyAddChildrenFromStructMap()`) it gives them only a title and a level,
+with no link back to the folder in the METS. They are listed in the report
+("Rows skipped") whenever the whole AIP or its intermediate description is
+synced.
 
 File-level descriptions are matched through the `objectUUID` and `aipUUID`
 properties stored by the DIP import. The intermediate description has no

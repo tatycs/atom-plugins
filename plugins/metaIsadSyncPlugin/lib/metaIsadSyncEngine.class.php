@@ -126,7 +126,7 @@ class metaIsadSyncEngine
             foreach ($reader->getDirectoryRows() as $path) {
                 $report->skippedRows[] = [
                     'row' => $path,
-                    'reason' => 'subfolder: AtoM creates no description for folders unless the DIP has an arrangement',
+                    'reason' => 'subfolder: AtoM never applies folder metadata (no folder descriptions without an arrangement; title and level only with one)',
                 ];
             }
         }

@@ -1,0 +1,5 @@
+filename,dc.title,dc.description,isad.title,isad.scopeAndContent,isad.generalNote,isad.levelOfDescription
+objects/,Conjunto com structMap próprio,Descrição DC do conjunto.,,Âmbito ISAD do conjunto.,,
+objects/imagem.png,Banner (teste structMap),Descrição DC do banner.,,Âmbito ISAD do banner.,Nota do banner.,
+objects/audio.mp3,Áudio (teste structMap),,,Âmbito ISAD do áudio.,,
+objects/video.mp4,,,Vídeo (título só no ISAD),Âmbito ISAD do vídeo.,Nota do vídeo.,

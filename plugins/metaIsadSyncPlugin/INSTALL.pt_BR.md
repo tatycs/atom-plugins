@@ -203,6 +203,7 @@ autoridade criados pela página de termos pendentes continuam no AtoM.
 | Textos em inglês numa interface em português | Rode `php symfony cc` depois de instalar ou atualizar. |
 | Storage Service "HTTP 401" no relatório | Usuário ou chave de API errados em Administração > Definições > Storage Service. |
 | O botão fica acima do rodapé, e não em "Tarefas" | O tema não é o Dominion B5; o botão funciona assim mesmo. |
+| Linhas de pasta (`objects/pasta/`) listadas em "Rows skipped" | Esperado: o Archivematica registra os metadados da pasta, mas a importação de DIP do AtoM nunca os aplica (com ou sem arranjo), então o plugin também não. |
 | Código de idioma "not a valid code" | Use os códigos do AtoM (`pt`, `en`, `pt_BR`), e não ISO 639-2 (`por`). |
 
 Mais detalhes (em inglês): [especificação](../../docs/specs/metaIsadSyncPlugin-v1.md),

@@ -83,9 +83,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - metaIsadSyncPlugin installation guide in English and Brazilian Portuguese (`INSTALL.md`, `INSTALL.pt_BR.md`):
   requirements (tested, required, not tested), step-by-step installation for Docker and traditional installations,
   configuration, command line and cron, upgrading, uninstalling and troubleshooting; linked from both READMEs.
-- metaIsadSyncPlugin report lists `metadata.csv` rows of subfolders as skipped (AtoM creates no description for
-  folders without an arrangement), instead of ignoring them silently. Found in the multi-level test on the teaching
+- metaIsadSyncPlugin report lists `metadata.csv` rows of subfolders as skipped (AtoM's DIP import never applies
+  folder metadata, with or without an arrangement; checked in the code), instead of ignoring them silently. Found in the multi-level test on the teaching
   VM; `docs/test-data/niveis-metadata.csv` added.
+- `docs/test-data/structmap/`: `metadata.csv` and `mets_structmap.xml` of the custom structMap test (Series > File >
+  Item); results and the Archivematica and AtoM behaviour checked in the code are in the specification and the handoff.
 ### Fixed
 - metaIsadSyncPlugin read no ISAD column from a metadata reingest: Archivematica nests `<mets:xmlData>` in the new
   CUSTOM `dmdSec`; the reader now walks through it (test fixture updated to match). A value removed in a reingest is
@@ -118,5 +120,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `aipUUID` property; the Sync button and `--all` use the same rule.
 - Specification: named the three command line overrides (`--on-different`, `--on-empty-in-atom`, `--on-emptied-in-mets`).
 - `docs/HANDOFF.md`: teaching environment confirmed (AtoM `v2.10.2`, Archivematica `v1.18.0`); next step 1 done.
-- `ROADMAP.md` lists per-field conflict rules and translations as later work.
+- `ROADMAP.md` lists per-field conflict rules and translations as later work, and folder rows in arranged DIPs.
 - Specification: resolved the open questions on `revisionHistory` (synced value first, then the plugin's line) and `eventActorHistories` (updates existing authority records under the conflict rules).
