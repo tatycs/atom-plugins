@@ -33,3 +33,32 @@ Applying the current **ISAD metadata** of an **AIP METS** to the AtoM descriptio
 created from that AIP by a **DIP import**, run again whenever the metadata changes in
 Archivematica.
 _Avoid_: re-import, update, refresh
+
+**Conflict**:
+A field whose AtoM value differs from the value expected from the **AIP METS**, or
+which is empty on one side and filled on the other. Equal values are never a
+**Conflict**.
+_Avoid_: divergence, mismatch
+
+**Conflict rule**:
+The administrator's standing choice of how a **Sync** resolves one kind of
+**Conflict** (different values, empty in AtoM, emptied in Archivematica), applied
+without asking anyone at run time.
+_Avoid_: conflict policy, merge strategy
+
+## Controlled vocabularies
+
+**Pending term**:
+A value from **ISAD metadata** that names a term, authority record or level of
+description not found in AtoM, so it was not applied during a **Sync**.
+_Avoid_: missing term, new taxonomy
+
+**Term mapping**:
+A remembered link from a **Pending term**'s value to an existing AtoM term in the same
+taxonomy, applied automatically by later **Syncs**.
+_Avoid_: correspondence, alias, use-for
+
+**Ignored term**:
+A **Pending term** the user chose not to resolve; later **Syncs** skip it silently until
+the choice is undone.
+
