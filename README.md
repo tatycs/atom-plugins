@@ -6,9 +6,9 @@ install on top of upstream AtoM without modifying its base code (`apps/`,
 
 ## Plugins
 
-| Plugin | What it does | Install |
-|---|---|---|
-| [metaIsadSyncPlugin](plugins/metaIsadSyncPlugin/) | Syncs ISAD metadata from Archivematica AIP METS files to AtoM descriptions | [EN](plugins/metaIsadSyncPlugin/INSTALL.md) · [PT-BR](plugins/metaIsadSyncPlugin/INSTALL.pt_BR.md) |
+| Plugin | What it does | Install | Manual |
+|---|---|---|---|
+| [metaIsadSyncPlugin](plugins/metaIsadSyncPlugin/) | Syncs ISAD metadata from Archivematica AIP METS files to AtoM descriptions | [EN](plugins/metaIsadSyncPlugin/INSTALL.md) · [PT-BR](plugins/metaIsadSyncPlugin/INSTALL.pt_BR.md) | [EN](plugins/metaIsadSyncPlugin/MANUAL.md) · [PT-BR](plugins/metaIsadSyncPlugin/MANUAL.pt_BR.md) |
 
 ## Repository layout
 

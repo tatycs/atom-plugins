@@ -1,6 +1,6 @@
 # metaIsadSyncPlugin – installation
 
-[Português](INSTALL.pt_BR.md)
+[Português](INSTALL.pt_BR.md) · User manual: [MANUAL.md](MANUAL.md)
 
 metaIsadSyncPlugin applies the ISAD metadata recorded in Archivematica
 (`isad.*` columns of `metadata.csv`) to the AtoM descriptions created from an

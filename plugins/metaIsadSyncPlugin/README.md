@@ -2,6 +2,8 @@
 
 **Installation and requirements:** [INSTALL.md](INSTALL.md) · [Português: INSTALL.pt_BR.md](INSTALL.pt_BR.md)
 
+**User manual:** [MANUAL.md](MANUAL.md) · [Português: MANUAL.pt_BR.md](MANUAL.pt_BR.md)
+
 Syncs ISAD metadata recorded in an Archivematica AIP METS (`isad.*` columns of
 `metadata.csv`) to the AtoM descriptions created from that AIP by a DIP import.
 Specification: [`docs/specs/metaIsadSyncPlugin-v1.md`](../../docs/specs/metaIsadSyncPlugin-v1.md).

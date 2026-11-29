@@ -88,6 +88,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   VM; `docs/test-data/niveis-metadata.csv` added.
 - `docs/test-data/structmap/`: `metadata.csv` and `mets_structmap.xml` of the custom structMap test (Series > File >
   Item); results and the Archivematica and AtoM behaviour checked in the code are in the specification and the handoff.
+- metaIsadSyncPlugin user manual in Brazilian Portuguese and English (`MANUAL.pt_BR.md`, `MANUAL.md`): preparing
+  `metadata.csv`, Dublin Core precedence, terms and roles, custom structMap, syncing by level, report, metadata reingest,
+  pending terms, settings and known limits; linked from the READMEs and the installation guides.
 ### Fixed
 - metaIsadSyncPlugin read no ISAD column from a metadata reingest: Archivematica nests `<mets:xmlData>` in the new
   CUSTOM `dmdSec`; the reader now walks through it (test fixture updated to match). A value removed in a reingest is
