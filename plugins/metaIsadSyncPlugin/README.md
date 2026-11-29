@@ -68,7 +68,7 @@ enabled in Admin > Plugins, so the plugin has its own entry point (ADR 0008):
 
 ```
 php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=<atom-user> --aip=<uuid>
-php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=<atom-user> --slug=<description-slug>
+php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=<atom-user> --slug=<description-slug>   # the description and its descendants
 php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=<atom-user> --all
 php plugins/metaIsadSyncPlugin/bin/meta-isad help meta-isad:sync
 ```

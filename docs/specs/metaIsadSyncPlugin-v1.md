@@ -141,8 +141,8 @@ already covers it.
   **Ignored term**, undoable). Bulk **Add all** is available.
 - **Add** requires AtoM permission to create terms or authority records; new
   levels of description require an administrator.
-- **Sync affected descriptions** re-runs the **Sync** for the descriptions that had
-  pending terms.
+- **Sync affected descriptions** re-runs the **Sync** for exactly the descriptions
+  that had pending terms (not their whole AIPs).
 - **Term mappings** live in the plugin and are listed and editable on the settings
   page; they are not written to AtoM's "Use for" labels (ADR 0006).
 
@@ -157,13 +157,19 @@ already covers it.
 
 ## Triggers
 
-- **Button** on any description created by a DIP import, shown only to users who
-  can edit it; it syncs every description of that AIP.
-- **Command line**: `--aip=<UUID>`, `--slug=<slug>` (the AIP of that description)
-  or `--all` (every imported AIP, for cron). With `--all`, a stored checksum of each
-  processed METS lets unchanged AIPs be skipped. `--user=<AtoM user>` is required;
-  cron uses a dedicated service user. `--dry-run` prints the report without
-  saving anything.
+- **Button**, in the sidebar Tasks list (ADR 0007), shown to users who can edit
+  the description when it or any of its descendants came from a DIP import. It
+  syncs that description and everything below it, whatever the levels: on an
+  item, only the item; on a file, the file and its items; on a fonds, the whole
+  fonds, across every AIP its descriptions came from (owner's decision,
+  2026-11-29, replacing "every description of that AIP"). Next to it, "Last
+  sync" shows the last Sync started from that description.
+- **Command line**: `--aip=<UUID>` (every description of that AIP),
+  `--slug=<slug>` (that description and its descendants, as the button) or
+  `--all` (every imported AIP, for cron). With `--all`, a stored checksum of each
+  processed METS lets unchanged AIPs be skipped; only a Sync of a whole AIP
+  stores it. `--user=<AtoM user>` is required; cron uses a dedicated service
+  user. `--dry-run` prints the report without saving anything.
 
 ## Recording and reporting
 

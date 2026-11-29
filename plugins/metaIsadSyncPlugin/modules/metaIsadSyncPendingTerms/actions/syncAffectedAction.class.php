@@ -20,9 +20,9 @@
  */
 
 /**
- * "Sync affected descriptions" (POST): starts metaIsadSyncJob for the AIPs of
- * the descriptions that have pending terms and that the user can edit, as
- * the Sync button does for one description.
+ * "Sync affected descriptions" (POST): starts metaIsadSyncJob for exactly the
+ * descriptions that have pending terms and that the user can edit (not their
+ * whole AIPs).
  */
 class metaIsadSyncPendingTermsSyncAffectedAction extends sfAction
 {
@@ -32,6 +32,7 @@ class metaIsadSyncPendingTermsSyncAffectedAction extends sfAction
         metaIsadSyncWeb::requirePost($this, $request);
 
         $aipUuids = [];
+        $descriptionIds = [];
         $notAllowed = 0;
 
         foreach (metaIsadSyncTermStore::affectedDescriptionIds() as $id) {
@@ -47,13 +48,14 @@ class metaIsadSyncPendingTermsSyncAffectedAction extends sfAction
 
             if (null !== $uuid = metaIsadSyncAip::getAipUuid($io)) {
                 $aipUuids[$uuid] = $uuid;
+                $descriptionIds[] = (int) $io->id;
             }
         }
 
         if (0 === count($aipUuids)) {
             $this->getUser()->setFlash('error', $this->context->i18n->__('No description you can edit has pending terms.'));
         } else {
-            metaIsadSyncWeb::startJob($this, array_values($aipUuids));
+            metaIsadSyncWeb::startJob($this, array_values($aipUuids), ['descriptionIds' => $descriptionIds]);
         }
 
         if (0 < $notAllowed) {

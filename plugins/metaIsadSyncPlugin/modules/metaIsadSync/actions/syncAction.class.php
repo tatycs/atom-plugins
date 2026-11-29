@@ -22,8 +22,9 @@
 /**
  * Target of the Sync button: /<slug>/metaIsadSync/sync (POST).
  *
- * Starts metaIsadSyncJob for the AIP of the description, which syncs every
- * description of that AIP (specification, section "Triggers").
+ * Starts metaIsadSyncJob for this description and its descendants: an item
+ * syncs only itself, a file or fonds everything below it, across all the
+ * AIPs those descriptions came from (specification, section "Triggers").
  */
 class metaIsadSyncSyncAction extends sfAction
 {
@@ -39,11 +40,12 @@ class metaIsadSyncSyncAction extends sfAction
 
         metaIsadSyncWeb::requirePost($this, $request);
 
-        $aipUuid = metaIsadSyncAip::getAipUuid($this->resource);
+        // This description and its descendants, from every AIP they came from
+        $aipUuids = metaIsadSyncAip::getAipUuidsFor(metaIsadSyncAip::getSubtreeIds($this->resource));
 
-        $this->forward404Unless(null !== $aipUuid);
+        $this->forward404Unless(0 < count($aipUuids));
 
-        metaIsadSyncWeb::startJob($this, [$aipUuid], $this->resource->id);
+        metaIsadSyncWeb::startJob($this, $aipUuids, ['scopeRootIds' => [$this->resource->id]], $this->resource->id);
 
         $this->redirect([$this->resource, 'module' => 'informationobject']);
     }

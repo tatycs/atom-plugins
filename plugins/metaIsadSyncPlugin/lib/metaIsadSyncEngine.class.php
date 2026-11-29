@@ -80,15 +80,19 @@ class metaIsadSyncEngine
     }
 
     /**
-     * Syncs every description of an AIP.
+     * Syncs the descriptions of an AIP: all of them, or only those in $scope
+     * (the description where the Sync was started and its descendants).
      *
-     * @param string      $aipUuid
+     * @param string     $aipUuid
      * @param null|string $metsXml METS content; fetched from the Storage Service when null
+     * @param null|int[] $scope   description ids to sync; null for the whole AIP
      *
      * @return metaIsadSyncReport
      */
-    public function syncAip($aipUuid, $metsXml = null)
+    public function syncAip($aipUuid, $metsXml = null, array $scope = null)
     {
+        $inScope = null === $scope ? null : array_flip(array_map('intval', $scope));
+
         $aipUuid = strtolower($aipUuid);
         $report = new metaIsadSyncReport($aipUuid, $this->userName, $this->rules, $this->dryRun);
 
@@ -119,6 +123,11 @@ class metaIsadSyncEngine
         foreach ($rows as $row => list($entry, $descriptionId)) {
             if (0 === count($entry['isad']) && 0 === count($entry['unknownIsad'])) {
                 continue; // Dublin Core only: AtoM's DIP import already applied it
+            }
+
+            // Outside the part of the tree where the Sync was started
+            if (null !== $inScope && (null === $descriptionId || !isset($inScope[(int) $descriptionId]))) {
+                continue;
             }
 
             if (null === $descriptionId || null === $io = QubitInformationObject::getById($descriptionId)) {

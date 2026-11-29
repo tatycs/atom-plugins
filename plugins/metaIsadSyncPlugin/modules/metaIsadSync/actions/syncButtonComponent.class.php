@@ -24,8 +24,9 @@
  * metaIsadSyncPluginConfiguration::insertSyncButton(), which passes the
  * page's description as "resource".
  *
- * Renders nothing unless the description was created by a DIP import and the
- * user can edit it (specification, section "Triggers").
+ * Renders nothing unless the user can edit the description and it, or one of
+ * its descendants, came from a DIP import (specification, section
+ * "Triggers"): the button syncs this description and everything below it.
  */
 class metaIsadSyncSyncButtonComponent extends sfComponent
 {
@@ -39,13 +40,24 @@ class metaIsadSyncSyncButtonComponent extends sfComponent
             return sfView::NONE;
         }
 
-        if (null === $aipUuid = metaIsadSyncAip::getAipUuid($this->resource)) {
+        if (!metaIsadSyncAip::hasImportedDescriptions($this->resource)) {
             return sfView::NONE;
         }
 
-        // Shown like "Last run" of AtoM's Calculate dates task
-        $syncedAt = 0 < count(metaIsadSyncSchema::missingTables()) ? null : metaIsadSyncChecksumStore::syncedAt($aipUuid);
-        $this->lastSync = null !== $syncedAt ? $syncedAt : $this->context->i18n->__('Never');
+        // Last sync started from this description, shown like the "Last run"
+        // of AtoM's Calculate dates task (InformationObjectCalculateDatesLinkComponent)
+        $criteria = new Criteria();
+        $criteria->add(QubitJob::NAME, metaIsadSyncJob::NAME);
+        $criteria->add(QubitJob::OBJECT_ID, $this->resource->id);
+        $criteria->addDescendingOrderByColumn(QubitJob::ID);
+
+        if (null === $job = QubitJob::getOne($criteria)) {
+            $this->lastSync = $this->context->i18n->__('Never');
+        } elseif (QubitTerm::JOB_STATUS_IN_PROGRESS_ID == $job->statusId) {
+            $this->lastSync = $this->context->i18n->__('In progress');
+        } else {
+            $this->lastSync = $job->completedAt;
+        }
 
         // Gives the POST a CSRF token when AtoM has one configured
         $this->form = new sfForm();

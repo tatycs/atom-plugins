@@ -116,6 +116,96 @@ class metaIsadSyncAip
     }
 
     /**
+     * Ids of a description and all its descendants (nested set).
+     *
+     * @return int[]
+     */
+    public static function getSubtreeIds(QubitInformationObject $resource)
+    {
+        if (null === $resource->id) {
+            return [];
+        }
+
+        return array_map('intval', QubitPdo::fetchAll(
+            'SELECT io.id FROM '.QubitInformationObject::TABLE_NAME.' io
+            JOIN '.QubitInformationObject::TABLE_NAME.' root ON root.id = ?
+            WHERE io.lft >= root.lft AND io.rgt <= root.rgt',
+            [$resource->id],
+            ['fetchMode' => PDO::FETCH_COLUMN]
+        ));
+    }
+
+    /**
+     * Whether a description or any of its descendants came from a DIP import
+     * (one query, for the Sync button shown on every description page).
+     */
+    public static function hasImportedDescriptions(QubitInformationObject $resource)
+    {
+        if (null === $resource->id) {
+            return false;
+        }
+
+        return false !== QubitPdo::fetchColumn(
+            'SELECT 1 FROM '.QubitInformationObject::TABLE_NAME.' root
+            JOIN '.QubitInformationObject::TABLE_NAME.' io ON io.lft >= root.lft AND io.rgt <= root.rgt
+            WHERE root.id = ? AND (
+                EXISTS (SELECT 1 FROM '.QubitProperty::TABLE_NAME.' p WHERE p.object_id = io.id AND p.name = ?)
+                OR EXISTS (SELECT 1 FROM '.QubitRelation::TABLE_NAME.' r WHERE r.object_id = io.id AND r.type_id = ?)
+            )
+            LIMIT 1',
+            [$resource->id, self::AIP_UUID_PROPERTY, QubitTerm::AIP_RELATION_ID]
+        );
+    }
+
+    /**
+     * UUIDs of the AIPs that descriptions came from: "aipUUID" properties of
+     * file-level descriptions and AIP relations of intermediate descriptions.
+     *
+     * @param int[] $descriptionIds
+     *
+     * @return string[]
+     */
+    public static function getAipUuidsFor(array $descriptionIds)
+    {
+        $descriptionIds = array_values(array_unique(array_map('intval', $descriptionIds)));
+
+        if (0 === count($descriptionIds)) {
+            return [];
+        }
+
+        $uuids = [];
+
+        foreach (array_chunk($descriptionIds, 500) as $chunk) {
+            $in = implode(',', array_fill(0, count($chunk), '?'));
+
+            $values = array_merge(
+                QubitPdo::fetchAll(
+                    'SELECT DISTINCT i18n.value FROM '.QubitProperty::TABLE_NAME.' p
+                    JOIN '.QubitPropertyI18n::TABLE_NAME.' i18n ON i18n.id = p.id AND i18n.culture = p.source_culture
+                    WHERE p.name = ? AND p.object_id IN ('.$in.')',
+                    array_merge([self::AIP_UUID_PROPERTY], $chunk),
+                    ['fetchMode' => PDO::FETCH_COLUMN]
+                ),
+                QubitPdo::fetchAll(
+                    'SELECT DISTINCT a.uuid FROM '.QubitRelation::TABLE_NAME.' r
+                    JOIN '.QubitAip::TABLE_NAME.' a ON a.id = r.subject_id
+                    WHERE r.type_id = ? AND r.object_id IN ('.$in.')',
+                    array_merge([QubitTerm::AIP_RELATION_ID], $chunk),
+                    ['fetchMode' => PDO::FETCH_COLUMN]
+                )
+            );
+
+            foreach ($values as $value) {
+                if (self::isUuid($value)) {
+                    $uuids[strtolower($value)] = true;
+                }
+            }
+        }
+
+        return array_keys($uuids);
+    }
+
+    /**
      * Every AIP UUID known from DIP imports (properties and AIP records).
      *
      * @return string[]

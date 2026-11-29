@@ -77,30 +77,33 @@ class metaIsadSyncWeb
      * link to Admin > Jobs) or the error when no worker can run it.
      *
      * @param string[] $aipUuids
-     * @param null|int $objectId description the job is shown for
+     * @param array    $scope    scopeRootIds or descriptionIds (see metaIsadSyncJob)
+     * @param null|int $objectId description the job is shown for ("Last sync")
      *
      * @return null|QubitJob
      */
-    public static function startJob(sfAction $action, array $aipUuids, $objectId = null)
+    public static function startJob(sfAction $action, array $aipUuids, array $scope = [], $objectId = null)
     {
         $i18n = sfContext::getInstance()->i18n;
         $user = $action->getUser();
 
-        $params = [
+        // The job keeps its class name as name, like AtoM's own jobs, so the
+        // "Last sync" line can find it in any interface language
+        $params = array_merge($scope, [
             'aipUuids' => array_values($aipUuids),
-            'name' => $i18n->__('ISAD sync'),
+            'name' => metaIsadSyncJob::NAME,
             'description' => $i18n->__('Sync of %1% AIP(s): %2%', [
                 '%1%' => count($aipUuids),
                 '%2%' => implode(', ', $aipUuids),
             ]),
-        ];
+        ]);
 
         if (null !== $objectId) {
             $params['objectId'] = $objectId;
         }
 
         try {
-            $job = QubitJob::runJob('metaIsadSyncJob', $params);
+            $job = QubitJob::runJob(metaIsadSyncJob::NAME, $params);
         } catch (Exception $e) {
             $user->setFlash('error', $i18n->__('The sync could not be started: no job worker is available for it. Ask a system administrator to restart the AtoM job worker.'));
 

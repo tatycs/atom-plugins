@@ -97,24 +97,24 @@
         <target>Gênero</target>
       </trans-unit>
       <trans-unit id="24">
-        <source>ISAD sync</source>
-        <target>Sincronização ISAD</target>
-      </trans-unit>
-      <trans-unit id="25">
         <source>ISAD sync settings</source>
         <target>Definições da sincronização ISAD</target>
       </trans-unit>
-      <trans-unit id="26">
+      <trans-unit id="25">
         <source>ISAD sync settings saved.</source>
         <target>As definições da sincronização ISAD foram salvas.</target>
       </trans-unit>
-      <trans-unit id="27">
+      <trans-unit id="26">
         <source>Ignore</source>
         <target>Ignorar</target>
       </trans-unit>
-      <trans-unit id="28">
+      <trans-unit id="27">
         <source>Ignored terms</source>
         <target>Termos ignorados</target>
+      </trans-unit>
+      <trans-unit id="28">
+        <source>In progress</source>
+        <target>Em andamento</target>
       </trans-unit>
       <trans-unit id="29">
         <source>Keep AtoM value</source>

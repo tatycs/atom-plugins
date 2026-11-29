@@ -50,21 +50,6 @@ class metaIsadSyncChecksumStore
         return false === $value || null === $value ? null : $value;
     }
 
-    /**
-     * When the AIP was last synced (dry runs excluded), or null.
-     *
-     * @return null|string "Y-m-d H:i:s"
-     */
-    public static function syncedAt($aipUuid)
-    {
-        $value = QubitPdo::fetchColumn(
-            'SELECT `synced_at` FROM `'.metaIsadSyncSchema::METS_CHECKSUM.'` WHERE `aip_uuid` = ?',
-            [strtolower($aipUuid)]
-        );
-
-        return false === $value || null === $value ? null : $value;
-    }
-
     public static function isUnchanged($aipUuid, $mets)
     {
         return self::get($aipUuid) === self::checksum($mets);

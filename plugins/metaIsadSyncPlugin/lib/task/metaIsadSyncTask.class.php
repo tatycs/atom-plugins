@@ -34,6 +34,9 @@
  */
 class metaIsadSyncTask extends arBaseTask
 {
+    /** @var null|int[] descriptions to sync with --slug; null for whole AIPs */
+    private $scope;
+
     /**
      * @see sfTask
      *
@@ -114,7 +117,7 @@ class metaIsadSyncTask extends arBaseTask
         });
 
         // --all skips AIPs whose METS did not change since the last Sync
-        $failed = $runner->run($aipUuids, !empty($options['all']));
+        $failed = $runner->run($aipUuids, !empty($options['all']), $this->scope);
 
         if (0 < $failed) {
             $job->setStatusError(sprintf('%d of %d AIP(s) could not be synced.', $failed, count($aipUuids)));
@@ -139,7 +142,7 @@ class metaIsadSyncTask extends arBaseTask
             new sfCommandOption('env', null, sfCommandOption::PARAMETER_REQUIRED, 'The environment', 'cli'),
             new sfCommandOption('connection', null, sfCommandOption::PARAMETER_REQUIRED, 'The connection name', 'propel'),
             new sfCommandOption('aip', null, sfCommandOption::PARAMETER_REQUIRED, 'UUID of the AIP whose descriptions are synced'),
-            new sfCommandOption('slug', null, sfCommandOption::PARAMETER_REQUIRED, 'Slug of a description; syncs every description of its AIP'),
+            new sfCommandOption('slug', null, sfCommandOption::PARAMETER_REQUIRED, 'Slug of a description; syncs it and its descendants'),
             new sfCommandOption('all', null, sfCommandOption::PARAMETER_NONE, 'Sync every imported AIP (for cron); unchanged METS files are skipped'),
             new sfCommandOption('user', null, sfCommandOption::PARAMETER_REQUIRED, 'AtoM username recorded as the author of the changes'),
             new sfCommandOption('on-different', null, sfCommandOption::PARAMETER_REQUIRED, 'Override for this run: update|keep'),
@@ -186,11 +189,15 @@ EOF;
                 throw new sfException(sprintf('Description "%s" not found.', $options['slug']));
             }
 
-            if (null === $uuid = metaIsadSyncAip::getAipUuid($resource)) {
-                throw new sfException(sprintf('Description "%s" was not created by a DIP import.', $options['slug']));
+            // Same rule as the button: this description and its descendants
+            $this->scope = metaIsadSyncAip::getSubtreeIds($resource);
+            $uuids = metaIsadSyncAip::getAipUuidsFor($this->scope);
+
+            if (0 === count($uuids)) {
+                throw new sfException(sprintf('Neither "%s" nor its descendants came from a DIP import.', $options['slug']));
             }
 
-            return [$uuid];
+            return $uuids;
         }
 
         // --all: every AIP known from DIP imports

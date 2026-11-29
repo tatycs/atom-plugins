@@ -86,6 +86,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   action name in `arStorageServicePlugin`) instead of `all:`. Found on the teaching VM before any setting was saved.
 
 ### Changed
+- metaIsadSyncPlugin: the Sync button now syncs the description where it is used and its descendants (an item only
+  itself, a fonds everything below it, across all its AIPs) instead of the whole AIP, and shows on any description
+  with imported descendants; "Last sync" shows the last Sync started there; "Sync affected descriptions" syncs only
+  those descriptions; `--slug` follows the button. Only a Sync of a whole AIP stores its METS checksum. The job keeps
+  its class name `metaIsadSyncJob` as name, like AtoM's jobs. Specification updated (owner's decision).
 - Current plugin installed on the teaching VM; the job worker runs `metaIsadSyncJob` (recorded in `docs/HANDOFF.md`).
 - The METS reader splits `|` only in list columns, as AtoM's CSV import does, and keeps a present but empty column as
   "emptied in Archivematica" while ignoring absent columns. Specification updated accordingly.

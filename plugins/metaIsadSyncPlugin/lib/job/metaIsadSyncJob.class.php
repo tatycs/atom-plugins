@@ -27,15 +27,35 @@
  * worker reads its abilities when it starts, so it must be restarted once
  * after the plugin is installed.
  *
- * Parameters: aipUuids (string[]). The conflict rules are read from the
- * settings when the job runs; the job's user is the author of the changes.
+ * Parameters: aipUuids (string[]) and, to sync part of the tree only,
+ * scopeRootIds (int[]: these descriptions and their descendants, as when the
+ * button is used on a description) or descriptionIds (int[]: exactly these
+ * descriptions, as "Sync affected descriptions" does). The conflict rules
+ * are read from the settings when the job runs; the job's user is the author
+ * of the changes.
  */
 class metaIsadSyncJob extends arBaseJob
 {
+    public const NAME = 'metaIsadSyncJob';
+
     protected $extraRequiredParameters = ['aipUuids'];
 
     public function runJob($parameters)
     {
+        $scope = null;
+
+        if (!empty($parameters['scopeRootIds'])) {
+            $scope = [];
+
+            foreach ((array) $parameters['scopeRootIds'] as $id) {
+                if (null !== $root = QubitInformationObject::getById((int) $id)) {
+                    $scope = array_merge($scope, metaIsadSyncAip::getSubtreeIds($root));
+                }
+            }
+        } elseif (!empty($parameters['descriptionIds'])) {
+            $scope = array_map('intval', (array) $parameters['descriptionIds']);
+        }
+
         $aipUuids = array_values(array_filter((array) $parameters['aipUuids'], ['metaIsadSyncAip', 'isUuid']));
 
         if (0 === count($aipUuids)) {
@@ -51,7 +71,7 @@ class metaIsadSyncJob extends arBaseJob
             $this->info($line);
         });
 
-        $failed = $runner->run($aipUuids);
+        $failed = $runner->run($aipUuids, false, null === $scope ? null : array_values(array_unique($scope)));
 
         if (0 < $failed) {
             $this->error($this->i18n->__('%1% of %2% AIP(s) could not be synced; see the output.', [

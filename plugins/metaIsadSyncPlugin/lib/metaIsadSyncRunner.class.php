@@ -47,12 +47,13 @@ class metaIsadSyncRunner
     }
 
     /**
-     * @param string[] $aipUuids
-     * @param bool     $skipUnchanged skip AIPs whose METS checksum did not change
+     * @param string[]   $aipUuids
+     * @param bool       $skipUnchanged skip AIPs whose METS checksum did not change
+     * @param null|int[] $scope         description ids to sync; null for whole AIPs
      *
      * @return int number of AIPs that failed
      */
-    public function run(array $aipUuids, $skipUnchanged = false)
+    public function run(array $aipUuids, $skipUnchanged = false, array $scope = null)
     {
         if (0 < count($missing = metaIsadSyncSchema::missingTables())) {
             $this->log('Plugin tables missing; run meta-isad:install first: '.implode(', ', $missing));
@@ -79,7 +80,11 @@ class metaIsadSyncRunner
                 continue;
             }
 
-            $report = $engine->syncAip($aipUuid, $mets);
+            $report = $engine->syncAip($aipUuid, $mets, $scope);
+
+            if (null !== $scope) {
+                $this->log(sprintf('Scope: %d description(s) where the sync was started', count($scope)));
+            }
 
             foreach (explode(PHP_EOL, rtrim($report->toText())) as $line) {
                 $this->log($line);
@@ -87,7 +92,9 @@ class metaIsadSyncRunner
 
             if (0 < count($report->errors)) {
                 ++$failed;
-            } elseif (!$this->dryRun) {
+            } elseif (!$this->dryRun && null === $scope) {
+                // Only a sync of the whole AIP marks its METS as processed;
+                // otherwise --all would skip parts that were never synced
                 metaIsadSyncChecksumStore::set($aipUuid, $mets);
             }
         }
