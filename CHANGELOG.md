@@ -26,6 +26,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   action, task `meta-isad:sync` validating `--aip`/`--slug`/`--all`, `--user` and the rule overrides, lists of the 44
   synced and 12 excluded ISAD columns (checked against AtoM `v2.10.2`'s ISAD template), plugin `README.md`.
 - ADR 0007: the Sync button is rendered through the `footer` component slot.
+- `plugins/metaIsadSyncPlugin/bin/meta-isad`: command line entry point, because AtoM's `symfony` script does not
+  discover tasks of plugins enabled in Admin > Plugins (ADR 0008).
+- ADR 0008: the command line entry point lives in the plugin.
+- metaIsadSyncPlugin translations in `i18n/en/messages.xml` and `i18n/pt_BR/messages.xml` (XLIFF, same format as
+  AtoM's plugins), covering the 20 interface strings; checked on the teaching VM in both cultures.
+- `GLOSSARY.md`: Brazilian Portuguese equivalents of the domain terms, used by the translations.
+
+### Fixed
+- metaIsadSyncPlugin settings page was open to anonymous users: its `security.yml` used the key `settings:` (the
+  action name in `arStorageServicePlugin`) instead of `all:`. Found on the teaching VM before any setting was saved.
 
 ### Changed
 - Specification: named the three command line overrides (`--on-different`, `--on-empty-in-atom`, `--on-emptied-in-mets`).

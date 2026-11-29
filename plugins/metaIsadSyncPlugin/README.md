@@ -20,7 +20,8 @@ but do not change any description yet.
 | `lib/metaIsadSyncFields.class.php` | The 44 synced and 12 excluded ISAD template columns; METS element name mapping |
 | `lib/metaIsadSyncConflictRules.class.php` | The three conflict rules, their defaults and command line overrides |
 | `lib/metaIsadSyncAip.class.php` | AIP UUID of a description (`aipUUID` property) |
-| `lib/task/metaIsadSyncTask.class.php` | `php symfony meta-isad:sync` |
+| `lib/task/metaIsadSyncTask.class.php` | The `meta-isad:sync` task |
+| `bin/meta-isad` | Command line entry point that loads the task (ADR 0008) |
 | `modules/metaIsadSyncSettings/` | Settings page, administrators only: `/metaIsadSyncSettings` |
 | `modules/metaIsadSyncPendingTerms/` | Pending terms page: `/metaIsadSyncPendingTerms` |
 | `modules/metaIsadSync/` | Sync button component and its `/<slug>/metaIsadSync/sync` action |
@@ -33,10 +34,14 @@ but do not change any description yet.
 
 ## Command line
 
+Run from the AtoM root. AtoM's `symfony` script does not see tasks of plugins
+enabled in Admin > Plugins, so the plugin has its own entry point (ADR 0008):
+
 ```
-php symfony meta-isad:sync --user=<atom-user> --aip=<uuid>
-php symfony meta-isad:sync --user=<atom-user> --slug=<description-slug>
-php symfony meta-isad:sync --user=<atom-user> --all
+php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=<atom-user> --aip=<uuid>
+php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=<atom-user> --slug=<description-slug>
+php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=<atom-user> --all
+php plugins/metaIsadSyncPlugin/bin/meta-isad help meta-isad:sync
 ```
 
 Options `--on-different=update|keep`, `--on-empty-in-atom=fill|skip` and

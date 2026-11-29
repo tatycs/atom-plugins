@@ -62,3 +62,19 @@ _Avoid_: correspondence, alias, use-for
 A **Pending term** the user chose not to resolve; later **Syncs** skip it silently until
 the choice is undone.
 
+## Brazilian Portuguese (pt_BR)
+
+Equivalents used in the plugins' `i18n/pt_BR/messages.xml`. "Settings" follows AtoM's
+own pt_BR translation ("Definições").
+
+| Term | pt_BR |
+|---|---|
+| Sync (noun / verb) | sincronização / sincronizar |
+| Conflict | conflito |
+| Conflict rule | regra de conflito |
+| Pending term | termo pendente |
+| Term mapping | mapeamento de termo |
+| Ignored term | termo ignorado |
+| ISAD metadata | metadados ISAD |
+| Settings | definições |
+

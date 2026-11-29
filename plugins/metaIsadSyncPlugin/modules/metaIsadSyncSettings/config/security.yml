@@ -1,3 +1,4 @@
-settings:
+# Keys are action names; "all" covers every action of the module.
+all:
   is_secure: true
   credentials: administrator

@@ -30,8 +30,20 @@ machines used for teaching.
   the AtoM checkout is at `v2.10.2-2` (net zero: a commit and its revert) and
   Archivematica at `v1.18.0-7`. Access details and working rules are kept
   outside the repository.
-- Step 1 below done: plugin 0.1.0 scaffold, linted with the AtoM container's
-  PHP. Not yet installed or run on AtoM.
+- Step 1 below done: plugin 0.1.0 scaffold, installed and enabled on the
+  teaching VM. Checked there: `bin/meta-isad meta-isad:sync` validates its
+  options and `--all` runs; anonymous users get the login page on the settings
+  and pending terms pages; description pages still render; the owner saved the
+  conflict rules as an administrator; interface strings render in `en` and
+  `pt_BR` (AtoM's default culture on the VM is `pt_BR`). Not checked: the Sync
+  button (the VM has no description with an `aipUUID` yet).
+- Every new interface string needs an entry in both `i18n/en/messages.xml` and
+  `i18n/pt_BR/messages.xml`, using the pt_BR terms in `GLOSSARY.md`.
+- `php symfony meta-isad:sync` does not work for database-enabled plugins;
+  use `bin/meta-isad` (ADR 0008).
+- `arStorageServicePlugin` is enabled on the VM and its settings point to the
+  Storage Service with a dedicated user `atom`. Authentication from AtoM not
+  yet tested.
 - Conflict rules are stored as AtoM settings (`meta_isad_sync_on_*`), saved by
   `SettingsEditAction` like `arStorageServicePlugin`; no table needed for them.
 - The button uses the `footer` component slot (ADR 0007).

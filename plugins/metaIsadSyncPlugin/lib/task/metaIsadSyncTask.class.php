@@ -22,7 +22,10 @@
 /**
  * Command line Sync (specification, section "Triggers").
  *
- *   php symfony meta-isad:sync --user=<user> (--aip=<uuid> | --slug=<slug> | --all)
+ *   php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync \n *       --user=<user> (--aip=<uuid> | --slug=<slug> | --all)
+ *
+ * AtoM's own "symfony" script does not discover tasks of plugins enabled in
+ * Admin > Plugins; bin/meta-isad does (ADR 0008).
  *
  * Scaffold: resolves and validates the options, then stops. The sync engine
  * is added in the handoff's next step 4.
@@ -117,9 +120,9 @@ class metaIsadSyncTask extends arBaseTask
 Applies the ISAD metadata recorded in an Archivematica AIP METS to the AtoM
 descriptions created from that AIP by a DIP import.
 
-  php symfony meta-isad:sync --user=sync-bot --aip=<uuid>
-  php symfony meta-isad:sync --user=sync-bot --slug=<description-slug>
-  php symfony meta-isad:sync --user=sync-bot --all
+  php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=sync-bot --aip=<uuid>
+  php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=sync-bot --slug=<description-slug>
+  php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=sync-bot --all
 
 The conflict rules come from the plugin settings page; --on-different,
 --on-empty-in-atom and --on-emptied-in-mets override them for one run.
