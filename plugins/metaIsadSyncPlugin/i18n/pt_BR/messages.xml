@@ -178,7 +178,7 @@
       </trans-unit>
       <trans-unit id="44">
         <source>Pending terms</source>
-        <target>Termos pendentes</target>
+        <target>Termos pendentes de avaliação</target>
       </trans-unit>
       <trans-unit id="45">
         <source>Permissions</source>
@@ -266,7 +266,7 @@
       </trans-unit>
       <trans-unit id="66">
         <source>There are no pending terms.</source>
-        <target>Não há termos pendentes.</target>
+        <target>Não há termos pendentes de avaliação.</target>
       </trans-unit>
       <trans-unit id="67">
         <source>Update from Archivematica</source>

@@ -3,6 +3,8 @@
 <?php slot('sidebar'); ?>
 
   <?php echo get_component('settings', 'menu'); ?>
+  <?php // The settings menu component sets the page title from the action name ("Index setting"); replace it. ?>
+  <?php $sf_response->setTitle(__('ISAD sync settings').' - '.sfConfig::get('app_siteTitle')); ?>
 
 <?php end_slot(); ?>
 

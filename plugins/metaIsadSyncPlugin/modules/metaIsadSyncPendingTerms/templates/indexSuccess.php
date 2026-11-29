@@ -1,5 +1,7 @@
 <?php decorate_with('layout_1col.php'); ?>
 
+<?php $sf_response->setTitle(__('Pending terms').' - '.sfConfig::get('app_siteTitle')); ?>
+
 <?php slot('title'); ?>
 
   <h1><?php echo __('Pending terms'); ?></h1>

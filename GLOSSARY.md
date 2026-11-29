@@ -72,7 +72,7 @@ own pt_BR translation ("Definições").
 | Sync (noun / verb) | sincronização / sincronizar |
 | Conflict | conflito |
 | Conflict rule | regra de conflito |
-| Pending term | termo pendente |
+| Pending term | termo pendente (de avaliação) |
 | Term mapping | mapeamento de termo |
 | Ignored term | termo ignorado |
 | ISAD metadata | metadados ISAD |

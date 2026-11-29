@@ -180,7 +180,7 @@ No Docker, rode o mesmo comando com
 
 1. **Administração > Plugins**: desmarque **metaIsadSyncPlugin**, **Salvar**;
    depois `php symfony cc`.
-2. **Administração > Menus**: apague "Sincronização ISAD" e "Termos pendentes
+2. **Administração > Menus**: apague "Sincronização ISAD" e "Termos pendentes de avaliação
    (ISAD)".
 3. Remova `<atom>/plugins/metaIsadSyncPlugin`.
 4. Opcional, para apagar os dados do plugin (não dá para desfazer): apague as

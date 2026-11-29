@@ -143,9 +143,9 @@ Para **remover** um valor, tire-o do `metadata.csv` da reingestão. O plugin
 percebe a coluna que sumiu. O AtoM só apaga se a regra "Preenchido no AtoM,
 esvaziado no Archivematica" estiver em **Apagar no AtoM**.
 
-## 5. Termos pendentes
+## 5. Termos pendentes de avaliação
 
-**Gerenciar → Termos pendentes (ISAD)**:
+**Gerenciar → Termos pendentes de avaliação (ISAD)**:
 
 | Ação | Faz |
 |---|---|

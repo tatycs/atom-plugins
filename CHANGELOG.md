@@ -92,6 +92,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `metadata.csv`, Dublin Core precedence, terms and roles, custom structMap, syncing by level, report, metadata reingest,
   pending terms, settings and known limits; linked from the READMEs and the installation guides.
 ### Fixed
+- metaIsadSyncPlugin settings page showed the browser title "Index setting": AtoM's settings menu component
+  (`apps/qubit/modules/settings/actions/menuComponent.class.php`, 2.10.2) builds it from the action name. The settings
+  and pending terms pages now set their own translated title.
 - metaIsadSyncPlugin read no ISAD column from a metadata reingest: Archivematica nests `<mets:xmlData>` in the new
   CUSTOM `dmdSec`; the reader now walks through it (test fixture updated to match). A value removed in a reingest is
   now detected by comparing with the superseded `dmdSec`, since Archivematica drops empty cells (ADR 0010); the
@@ -111,6 +114,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   action name in `arStorageServicePlugin`) instead of `all:`. Found on the teaching VM before any setting was saved.
 
 ### Changed
+- metaIsadSyncPlugin pt_BR: "Pending terms" is now "Termos pendentes de avaliação" (page title, empty-list
+  message, menu label, manual, install guide and glossary).
 - metaIsadSyncPlugin: the Sync button now syncs the description where it is used and its descendants (an item only
   itself, a fonds everything below it, across all its AIPs) instead of the whole AIP, and shows on any description
   with imported descendants; "Last sync" shows the last Sync started there; "Sync affected descriptions" syncs only

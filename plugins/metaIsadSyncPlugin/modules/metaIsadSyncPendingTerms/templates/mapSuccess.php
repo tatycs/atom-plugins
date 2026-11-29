@@ -1,5 +1,7 @@
 <?php decorate_with('layout_1col.php'); ?>
 
+<?php $sf_response->setTitle(__('Use existing term for "%1%"', ['%1%' => $pending['value']]).' - '.sfConfig::get('app_siteTitle')); ?>
+
 <?php slot('title'); ?>
 
   <h1><?php echo __('Use existing term for "%1%"', ['%1%' => $pending['value']]); ?></h1>

@@ -48,7 +48,7 @@ class metaIsadSyncMenus
                 'name' => 'metaIsadSyncPendingTerms',
                 'parentId' => QubitMenu::MANAGE_ID,
                 'path' => 'metaIsadSyncPendingTerms/index',
-                'labels' => ['en' => 'Pending terms (ISAD)', 'pt_BR' => 'Termos pendentes (ISAD)'],
+                'labels' => ['en' => 'Pending terms (ISAD)', 'pt_BR' => 'Termos pendentes de avaliação (ISAD)'],
             ],
         ];
     }
