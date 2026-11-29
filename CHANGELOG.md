@@ -47,6 +47,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   conflict rules, with Dublin Core precedence (ADR 0003); `metaIsadSyncFieldMap` (column to AtoM field, after AtoM's
   CSV import and DIP import); `metaIsadSyncReport` (changes, conflicts kept, skipped rows, unknown and not yet synced
   columns). `meta-isad:sync` now syncs, with `--dry-run`. Test `test/engine.php` (33 checks pass on the teaching VM).
+- metaIsadSyncPlugin sync engine, second part: controlled vocabularies. `metaIsadSyncTermResolver` resolves values
+  through term mappings, ignored terms and exact names (case-insensitive, accent-sensitive) and never creates terms;
+  the engine applies subject, place, genre and name access points, level of description (ADR 0004), description
+  status and level of detail, and records unknown values as pending terms. Pending terms page with Add, Add all, Use
+  existing term (suggestions ignoring case and accents) and Ignore; the settings page lists term mappings and ignored
+  terms with Remove and Stop ignoring. Translations extended to 58 strings in `en` and `pt_BR`. Test
+  `test/vocabulary.php` (19 checks pass on the teaching VM).
 
 ### Fixed
 - metaIsadSyncPlugin settings page was open to anonymous users: its `security.yml` used the key `settings:` (the

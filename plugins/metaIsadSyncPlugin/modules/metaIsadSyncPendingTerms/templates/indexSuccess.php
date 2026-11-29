@@ -8,10 +8,76 @@
 
 <?php slot('content'); ?>
 
-  <?php if (0 === count($pendingTerms)) { ?>
+  <?php if (0 < count($missingTables)) { ?>
+    <div class="alert alert-danger" role="alert">
+      <?php echo __('The plugin tables are missing. Ask a system administrator to run: %1%', [
+          '%1%' => '<code>php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:install</code>',
+      ]); ?>
+    </div>
+  <?php } elseif (0 === count($pendingTerms)) { ?>
     <div class="alert alert-info" role="alert">
       <?php echo __('There are no pending terms.'); ?>
     </div>
+  <?php } else { ?>
+
+    <p><?php echo __('Values from Archivematica that were not found in AtoM. They are not applied until they are added, linked to an existing term or ignored.'); ?></p>
+
+    <div class="table-responsive mb-3">
+      <table class="table table-bordered mb-0">
+        <thead>
+          <tr>
+            <th><?php echo __('Value'); ?></th>
+            <th><?php echo __('Vocabulary'); ?></th>
+            <th><?php echo __('Descriptions'); ?></th>
+            <th><?php echo __('Actions'); ?></th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($pendingTerms as $term) { ?>
+            <tr>
+              <td><?php echo $term['value']; ?></td>
+              <td><?php echo $term['vocabulary']; ?></td>
+              <td>
+                <?php foreach ($term['descriptions'] as $description) { ?>
+                  <?php echo link_to(render_title($description), [$description, 'module' => 'informationobject']); ?><br>
+                <?php } ?>
+                <?php if ($term['count'] > count($term['descriptions'])) { ?>
+                  <?php echo __('and %1% more', ['%1%' => $term['count'] - count($term['descriptions'])]); ?>
+                <?php } ?>
+              </td>
+              <td>
+                <div class="d-flex flex-wrap gap-2">
+                  <?php if ($term['canCreate']) { ?>
+                    <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncPendingTerms', 'action' => 'add']); ?>">
+                      <?php echo $form->renderHiddenFields(); ?>
+                      <input type="hidden" name="id" value="<?php echo $term['id']; ?>">
+                      <button type="submit" class="btn btn-sm atom-btn-outline-light"><?php echo __('Add'); ?></button>
+                    </form>
+                  <?php } ?>
+                  <?php echo link_to(__('Use existing term'), ['module' => 'metaIsadSyncPendingTerms', 'action' => 'map', 'id' => $term['id']], ['class' => 'btn btn-sm atom-btn-outline-light']); ?>
+                  <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncPendingTerms', 'action' => 'ignore']); ?>">
+                    <?php echo $form->renderHiddenFields(); ?>
+                    <input type="hidden" name="id" value="<?php echo $term['id']; ?>">
+                    <button type="submit" class="btn btn-sm atom-btn-outline-light"><?php echo __('Ignore'); ?></button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <?php } ?>
+        </tbody>
+      </table>
+    </div>
+
+    <?php if ($canCreateAny) { ?>
+      <section class="actions mb-3">
+        <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncPendingTerms', 'action' => 'add']); ?>">
+          <?php echo $form->renderHiddenFields(); ?>
+          <input type="hidden" name="all" value="1">
+          <button type="submit" class="btn atom-btn-outline-light"><?php echo __('Add all'); ?></button>
+        </form>
+      </section>
+    <?php } ?>
+
   <?php } ?>
 
 <?php end_slot(); ?>

@@ -119,6 +119,19 @@ and the other taxonomy-backed fields (`descriptionStatus`, `levelOfDetail`,
 AtoM becomes a **Pending term**, unless a **Term mapping** or an **Ignored term**
 already covers it.
 
+- A value matches a term (or, for names, an authority record's authorised form
+  of name) of the same taxonomy by exact name in any culture, ignoring case but
+  not accents: "brasília" finds "Brasília", "Brasilia" does not. Joining
+  spellings is left to a Term mapping.
+- Access point columns are compared as sets. "Update from Archivematica"
+  replaces the access points of that kind with the values found; values still
+  pending are left out until they are resolved. When every value of a column is
+  pending or ignored, the column is not compared.
+- Dublin Core `subject` and `coverage` prevail over `subjectAccessPoints` and
+  `placeAccessPoints` (ADR 0003).
+- A single-term column (`levelOfDescription`, `descriptionStatus`,
+  `levelOfDetail`) with several values keeps the last one.
+
 ### Pending terms page
 
 - Lists each **Pending term** with its taxonomy and the affected descriptions.

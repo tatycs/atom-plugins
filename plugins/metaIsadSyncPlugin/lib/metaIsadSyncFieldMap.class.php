@@ -89,9 +89,72 @@ class metaIsadSyncFieldMap
         'rights' => 'accessConditions',
     ];
 
+    /**
+     * Access point columns stored as object_term_relation rows.
+     *
+     * @var string[]
+     */
+    public static $TERM_ACCESS_POINTS = ['subjectAccessPoints', 'placeAccessPoints', 'genreAccessPoints'];
+
+    /**
+     * Name access points: QubitRelation of type NAME_ACCESS_POINT_ID from the
+     * description (subject) to the authority record (object).
+     */
+    public const NAME_ACCESS_POINTS = 'nameAccessPoints';
+
+    /**
+     * Single-term columns => QubitInformationObject foreign key.
+     *
+     * @var array<string, string>
+     */
+    public static $TERM_FIELDS = [
+        'levelOfDescription' => 'levelOfDescriptionId',
+        'descriptionStatus' => 'descriptionStatusId',
+        'levelOfDetail' => 'descriptionDetailId',
+    ];
+
+    /**
+     * Dublin Core elements that add access points in AtoM's DIP import
+     * (QubitMetsParser::processDmdSec()): when present, they are the
+     * expected value of the column (ADR 0003).
+     *
+     * @var array<string, string>
+     */
+    public static $DC_TO_LIST = [
+        'subject' => 'subjectAccessPoints',
+        'coverage' => 'placeAccessPoints',
+    ];
+
     public static function isText($column)
     {
         return isset(self::$TEXT[$column]);
+    }
+
+    public static function isVocabulary($column)
+    {
+        return in_array($column, self::$TERM_ACCESS_POINTS, true)
+            || self::NAME_ACCESS_POINTS === $column
+            || isset(self::$TERM_FIELDS[$column]);
+    }
+
+    /**
+     * Dublin Core values that prevail over a list column, or null.
+     *
+     * @param array<string, string[]> $dc
+     *
+     * @return null|string[]
+     */
+    public static function dcValuesFor($column, array $dc)
+    {
+        $values = [];
+
+        foreach (self::$DC_TO_LIST as $element => $target) {
+            if ($target === $column && !empty($dc[$element])) {
+                $values = array_merge($values, $dc[$element]);
+            }
+        }
+
+        return 0 < count($values) ? $values : null;
     }
 
     public static function isNote($column)
@@ -106,7 +169,13 @@ class metaIsadSyncFieldMap
      */
     public static function supportedColumns()
     {
-        return array_merge(array_keys(self::$TEXT), array_keys(self::notes()));
+        return array_merge(
+            array_keys(self::$TEXT),
+            array_keys(self::notes()),
+            self::$TERM_ACCESS_POINTS,
+            [self::NAME_ACCESS_POINTS],
+            array_keys(self::$TERM_FIELDS)
+        );
     }
 
     /**

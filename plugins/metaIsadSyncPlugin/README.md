@@ -8,9 +8,11 @@ Targets AtoM 2.10 and Archivematica 1.18. License: AGPL-3.0-or-later.
 
 ## Status
 
-Work in progress. The command line syncs free-text columns and notes under the
-conflict rules (`--dry-run` shows the report without saving). Controlled
-vocabularies, events, languages, the revision-history line, the AtoM job and
+Work in progress. The command line syncs free-text columns, notes and
+controlled vocabularies (access points, level of description, description
+status, level of detail) under the conflict rules; unknown values go to the
+pending terms page (`--dry-run` shows the report without saving). Events,
+languages, alternative identifiers, the revision-history line, the AtoM job and
 the Sync button are not finished yet; columns not synced yet are listed in the
 report.
 
@@ -31,11 +33,14 @@ report.
 | `lib/metaIsadSyncFieldMap.class.php` | ISAD column to AtoM field, and the Dublin Core elements that prevail |
 | `lib/metaIsadSyncEngine.class.php` | Applies a METS to the descriptions of an AIP under the conflict rules |
 | `lib/metaIsadSyncReport.class.php` | Result of a Sync |
+| `lib/metaIsadSyncTermResolver.class.php` | Finds terms and authority records; creates them only from the pending terms page |
+| `lib/metaIsadSyncWeb.class.php` | Helpers for the web actions (POST and CSRF check, vocabulary labels) |
 | `lib/task/metaIsadSyncInstallTask.class.php` | The `meta-isad:install` task |
 | `i18n/` | Translations: `en` and `pt_BR` |
 | `test/storeRoundTrip.php` | Round-trip test of the tables |
 | `test/metsReader.php`, `test/fixtures/` | Test of the METS reader (no database, no network) |
 | `test/engine.php` | Test of the sync engine (reads the database, saves nothing) |
+| `test/vocabulary.php` | Test of controlled vocabularies (rolled-back transaction, creates no term) |
 | `lib/task/metaIsadSyncTask.class.php` | The `meta-isad:sync` task |
 | `bin/meta-isad` | Command line entry point that loads the task (ADR 0008) |
 | `modules/metaIsadSyncSettings/` | Settings page, administrators only: `/metaIsadSyncSettings` |

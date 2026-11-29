@@ -67,8 +67,10 @@ machines used for teaching.
    In three parts:
    - ~~Part 1~~ (done, tested with unsaved descriptions and a dry run): free-text
      columns, notes, conflict rules, DC precedence, `--dry-run`.
-   - Part 2: controlled vocabularies (access points, level of description,
-     description status, level of detail) and pending terms; pending terms page.
+   - ~~Part 2~~ (done; engine and resolver tested on the VM, web pages not yet
+     tried there): controlled vocabularies, pending terms, pending terms page,
+     mapping and ignored lists on the settings page. "Sync affected
+     descriptions" needs the AtoM job and comes with part 3.
    - Part 3: events, languages and scripts, alternative identifiers,
      `eventActorHistories`, revision-history line, AtoM job and report, Sync
      button.

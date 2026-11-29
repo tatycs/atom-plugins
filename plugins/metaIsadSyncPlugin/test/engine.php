@@ -151,12 +151,12 @@ $io = $newDescription([]);
 $report = new metaIsadSyncReport('test', 'test', $defaults);
 (new metaIsadSyncEngine($defaults, 'test'))->applyEntry($io, [
     'dc' => [],
-    'isad' => ['generalNote' => ['Nota A', 'Nota B'], 'subjectAccessPoints' => ['Formaturas']],
+    'isad' => ['generalNote' => ['Nota A', 'Nota B'], 'eventDates' => ['1965']],
     'unknownIsad' => [],
 ], $report);
 $check(metaIsadSyncReport::FILLED === $outcomes($report)['generalNote'], 'notes filled');
 $check(['Nota A', 'Nota B'] === $report->fields[0]['new'], 'one note per value');
-$check(['subjectAccessPoints'] === $report->deferredColumns[0]['columns'], 'access points reported as not synced yet');
+$check(['eventDates'] === $report->deferredColumns[0]['columns'], 'event columns reported as not synced yet');
 
 // Full run, dry: fixture METS for an AIP without descriptions
 $report = (new metaIsadSyncEngine($defaults, 'test', true))->syncAip(

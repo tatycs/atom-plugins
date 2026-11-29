@@ -20,22 +20,72 @@
  */
 
 /**
- * Pending terms page (specification, section "Pending terms page").
- *
- * Scaffold: the list is empty until the plugin storage exists (handoff, next
- * step 2). The actions Add, Use existing term, Ignore, Add all and Sync
- * affected descriptions are added with it.
+ * Pending terms page (specification, section "Pending terms page"): each
+ * Pending term with its vocabulary, the affected descriptions and the actions
+ * Add, Use existing term and Ignore; Add all for the terms the user may create.
  */
 class metaIsadSyncPendingTermsIndexAction extends sfAction
 {
+    // Descriptions listed per pending term; the rest are counted
+    public const DESCRIPTIONS_SHOWN = 5;
+
     public function execute($request)
     {
-        // Same rule as AtoM's own term and actor creation screens
-        if (!QubitAcl::check(QubitTerm::getById(QubitTerm::ROOT_ID), 'create')
-            && !QubitAcl::check(QubitActor::getById(QubitActor::ROOT_ID), 'create')) {
-            QubitAcl::forwardUnauthorized();
+        self::checkAccess();
+
+        $this->missingTables = metaIsadSyncSchema::missingTables();
+        $this->pendingTerms = [];
+        $this->canCreateAny = false;
+        $this->form = new sfForm();
+
+        if (0 < count($this->missingTables)) {
+            return;
         }
 
-        $this->pendingTerms = [];
+        foreach (metaIsadSyncTermStore::listPending() as $row) {
+            $descriptions = [];
+
+            foreach (metaIsadSyncTermStore::pendingOccurrences($row['id']) as $occurrence) {
+                $id = (int) $occurrence['information_object_id'];
+
+                if (!isset($descriptions[$id]) && count($descriptions) < self::DESCRIPTIONS_SHOWN
+                    && null !== $io = QubitInformationObject::getById($id)) {
+                    $descriptions[$id] = $io;
+                }
+            }
+
+            $canCreate = metaIsadSyncTermResolver::canCreate($row['vocabulary']);
+            $this->canCreateAny = $this->canCreateAny || $canCreate;
+
+            $this->pendingTerms[] = [
+                'id' => (int) $row['id'],
+                'vocabulary' => metaIsadSyncWeb::vocabularyLabel($row['vocabulary']),
+                'value' => $row['value'],
+                'count' => (int) $row['descriptions'],
+                'descriptions' => array_values($descriptions),
+                'canCreate' => $canCreate,
+            ];
+        }
+    }
+
+    /**
+     * Same rule as AtoM's term and authority record creation screens: the
+     * user can create terms in some taxonomy or create authority records.
+     */
+    public static function checkAccess()
+    {
+        $user = sfContext::getInstance()->getUser();
+
+        if ($user->isAdministrator()) {
+            return;
+        }
+
+        foreach (metaIsadSyncVocabulary::$TAXONOMIES as $vocabulary => $taxonomyId) {
+            if (metaIsadSyncTermResolver::canCreate($vocabulary)) {
+                return;
+            }
+        }
+
+        QubitAcl::forwardUnauthorized();
     }
 }

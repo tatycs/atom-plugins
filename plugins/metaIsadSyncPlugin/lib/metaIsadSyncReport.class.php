@@ -47,6 +47,9 @@ class metaIsadSyncReport
     /** @var array[] description, field, value, reason */
     public $invalidValues = [];
 
+    /** @var array[] description, field, vocabulary, value (values not found in AtoM) */
+    public $pendingTerms = [];
+
     /** @var array[] description, columns (synced columns not handled yet) */
     public $deferredColumns = [];
 
@@ -136,6 +139,11 @@ class metaIsadSyncReport
                     self::shorten($entry['new'])
                 );
             }
+        }
+
+        $lines[] = sprintf('Pending terms: %d', count($this->pendingTerms));
+        foreach ($this->pendingTerms as $entry) {
+            $lines[] = sprintf('  [%s] %s: "%s" (%s)', $entry['description'], $entry['field'], $entry['value'], $entry['vocabulary']);
         }
 
         $lines[] = sprintf('Invalid values: %d', count($this->invalidValues));

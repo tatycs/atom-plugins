@@ -53,6 +53,32 @@ class metaIsadSyncSettingsIndexAction extends SettingsEditAction
 
         // Plugin tables are created by meta-isad:install (ADR 0009)
         $this->missingTables = metaIsadSyncSchema::missingTables();
+        $this->mappings = [];
+        $this->ignoredTerms = [];
+        $this->listForm = new sfForm();
+
+        if (0 < count($this->missingTables)) {
+            return;
+        }
+
+        foreach (metaIsadSyncTermStore::listMappings() as $row) {
+            $names = metaIsadSyncTermResolver::names($row['vocabulary'], [(int) $row['target_id']]);
+
+            $this->mappings[] = [
+                'id' => (int) $row['id'],
+                'vocabulary' => metaIsadSyncWeb::vocabularyLabel($row['vocabulary']),
+                'value' => $row['value'],
+                'target' => $names[0],
+            ];
+        }
+
+        foreach (metaIsadSyncTermStore::listIgnored() as $row) {
+            $this->ignoredTerms[] = [
+                'id' => (int) $row['id'],
+                'vocabulary' => metaIsadSyncWeb::vocabularyLabel($row['vocabulary']),
+                'value' => $row['value'],
+            ];
+        }
     }
 
     private function readSetting($name)

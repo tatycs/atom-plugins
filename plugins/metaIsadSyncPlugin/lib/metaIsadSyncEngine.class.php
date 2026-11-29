@@ -46,6 +46,12 @@ class metaIsadSyncEngine
     /** @var array<string, QubitNote[]> description object hash => notes to create on save */
     private $notesToCreate = [];
 
+    /** @var array<string, object[]> description object hash => access point relations to delete on save */
+    private $relationsToDelete = [];
+
+    /** @var array<string, array[]> description object hash => [column, target id] to create on save */
+    private $relationsToCreate = [];
+
     /**
      * @param array<string, string> $rules    metaIsadSyncConflictRules values
      * @param string                $userName AtoM user recorded as the author
@@ -136,11 +142,19 @@ class metaIsadSyncEngine
         $changed = false;
         $deferred = [];
 
+        // Occurrences are recorded again below; values fixed in Archivematica
+        // or resolved since the last Sync stop being pending
+        if (null !== $io->id && !$this->dryRun) {
+            metaIsadSyncTermStore::clearOccurrences($io->id);
+        }
+
         foreach ($entry['isad'] as $column => $values) {
             if (metaIsadSyncFieldMap::isText($column)) {
                 $changed = $this->applyText($io, $column, $values, $entry['dc'], $report, $label) || $changed;
             } elseif (metaIsadSyncFieldMap::isNote($column)) {
                 $changed = $this->applyNotes($io, $column, $values, $report, $label) || $changed;
+            } elseif (metaIsadSyncFieldMap::isVocabulary($column)) {
+                $changed = $this->applyVocabulary($io, $column, $values, $entry['dc'], $report, $label) || $changed;
             } else {
                 $deferred[] = $column;
             }
@@ -278,12 +292,166 @@ class metaIsadSyncEngine
         return true;
     }
 
+    /**
+     * Controlled-vocabulary columns (ADR 0005): values are resolved to
+     * existing terms or authority records; unknown values become Pending
+     * terms and are left out. Level of description follows ADR 0004.
+     */
+    private function applyVocabulary(QubitInformationObject $io, $column, array $values, array $dc, metaIsadSyncReport $report, $label)
+    {
+        $vocabulary = metaIsadSyncVocabulary::forField($column);
+        $single = isset(metaIsadSyncFieldMap::$TERM_FIELDS[$column]);
+
+        // ADR 0003: Dublin Core subjects and coverage prevail
+        if (null !== $dcValues = metaIsadSyncFieldMap::dcValuesFor($column, $dc)) {
+            $values = $dcValues;
+        }
+
+        // A single-term field keeps the last value, as AtoM's imports do
+        if ($single && 1 < count($values)) {
+            $values = [end($values)];
+        }
+
+        $expected = [];
+        $unresolved = 0;
+
+        foreach ($values as $value) {
+            $resolution = metaIsadSyncTermResolver::resolve($vocabulary, $value);
+
+            if (null !== $resolution['id']) {
+                $expected[$resolution['id']] = $resolution['id'];
+
+                continue;
+            }
+
+            ++$unresolved;
+
+            if (metaIsadSyncTermResolver::PENDING === $resolution['status']) {
+                $report->pendingTerms[] = [
+                    'description' => $label,
+                    'field' => $column,
+                    'vocabulary' => $vocabulary,
+                    'value' => $value,
+                ];
+
+                if (null !== $io->id && !$this->dryRun) {
+                    metaIsadSyncTermStore::recordPending($vocabulary, $value, $io->id, $column);
+                }
+            }
+        }
+
+        $expected = array_values($expected);
+
+        // Values given but none resolved: nothing to compare until they are
+        // added, mapped or ignored
+        if (0 === count($expected) && 0 < $unresolved) {
+            return false;
+        }
+
+        list($current, $relations) = $this->currentVocabulary($io, $column, $vocabulary);
+
+        $sortedCurrent = $current;
+        $sortedExpected = $expected;
+        sort($sortedCurrent);
+        sort($sortedExpected);
+
+        if ('levelOfDescription' === $column && 0 < count($expected)) {
+            // ADR 0004: a non-empty level always replaces the AtoM value
+            $outcome = $sortedCurrent === $sortedExpected
+                ? null
+                : (0 === count($current) ? metaIsadSyncReport::FILLED : metaIsadSyncReport::UPDATED);
+        } else {
+            $outcome = $this->decide(0 === count($current), 0 === count($expected), $sortedCurrent === $sortedExpected);
+        }
+
+        if (null === $outcome) {
+            return false;
+        }
+
+        $report->addField(
+            $label,
+            $column,
+            $outcome,
+            metaIsadSyncTermResolver::names($vocabulary, $current),
+            metaIsadSyncTermResolver::names($vocabulary, $expected)
+        );
+
+        if (!metaIsadSyncReport::isChange($outcome)) {
+            return false;
+        }
+
+        if ($single) {
+            $io->__set(metaIsadSyncFieldMap::$TERM_FIELDS[$column], 0 < count($expected) ? $expected[0] : null);
+
+            return true;
+        }
+
+        // Replace the access points of this kind with the expected ones
+        $key = spl_object_hash($io);
+
+        foreach ($relations as $id => $relation) {
+            if (!in_array($id, $expected)) {
+                $this->relationsToDelete[$key][] = $relation;
+            }
+        }
+
+        foreach ($expected as $id) {
+            if (!in_array($id, $current)) {
+                $this->relationsToCreate[$key][] = [$column, $id];
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Current ids of a vocabulary column and, for access points, the
+     * relation objects by target id.
+     *
+     * @return array{0: int[], 1: array<int, object>}
+     */
+    private function currentVocabulary(QubitInformationObject $io, $column, $vocabulary)
+    {
+        if (isset(metaIsadSyncFieldMap::$TERM_FIELDS[$column])) {
+            $id = $io->__get(metaIsadSyncFieldMap::$TERM_FIELDS[$column]);
+
+            return [null === $id ? [] : [(int) $id], []];
+        }
+
+        if (null === $io->id) {
+            return [[], []];
+        }
+
+        $relations = [];
+
+        if (metaIsadSyncFieldMap::NAME_ACCESS_POINTS === $column) {
+            foreach ($io->getNameAccessPoints() as $relation) {
+                $relations[(int) $relation->objectId] = $relation;
+            }
+        } else {
+            $criteria = new Criteria();
+            $criteria->add(QubitObjectTermRelation::OBJECT_ID, $io->id);
+            $criteria->addJoin(QubitObjectTermRelation::TERM_ID, QubitTerm::ID);
+            $criteria->add(QubitTerm::TAXONOMY_ID, metaIsadSyncVocabulary::taxonomyId($vocabulary));
+
+            foreach (QubitObjectTermRelation::get($criteria) as $relation) {
+                $relations[(int) $relation->termId] = $relation;
+            }
+        }
+
+        return [array_keys($relations), $relations];
+    }
+
     private function save(QubitInformationObject $io)
     {
         $key = spl_object_hash($io);
 
         foreach (isset($this->notesToDelete[$key]) ? $this->notesToDelete[$key] : [] as $note) {
             $note->delete();
+        }
+
+        foreach (isset($this->relationsToDelete[$key]) ? $this->relationsToDelete[$key] : [] as $relation) {
+            $relation->delete();
         }
 
         $io->save();
@@ -293,7 +461,29 @@ class metaIsadSyncEngine
             $note->save();
         }
 
-        unset($this->notesToDelete[$key], $this->notesToCreate[$key]);
+        foreach (isset($this->relationsToCreate[$key]) ? $this->relationsToCreate[$key] : [] as list($column, $id)) {
+            if (metaIsadSyncFieldMap::NAME_ACCESS_POINTS === $column) {
+                $relation = new QubitRelation();
+                $relation->subjectId = $io->id;
+                $relation->objectId = $id;
+                $relation->typeId = QubitTerm::NAME_ACCESS_POINT_ID;
+            } else {
+                $relation = new QubitObjectTermRelation();
+                $relation->objectId = $io->id;
+                $relation->termId = $id;
+            }
+
+            $relation->save();
+        }
+
+        // QubitObjectTermRelation and QubitRelation update the search index of
+        // the description themselves on save() and delete() (AtoM v2.10.2)
+        unset(
+            $this->notesToDelete[$key],
+            $this->notesToCreate[$key],
+            $this->relationsToDelete[$key],
+            $this->relationsToCreate[$key]
+        );
     }
 
     private static function label(QubitInformationObject $io)

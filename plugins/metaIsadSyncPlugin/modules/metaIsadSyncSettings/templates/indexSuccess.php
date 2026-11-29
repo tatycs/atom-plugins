@@ -69,4 +69,72 @@
 
   </form>
 
+  <h2 class="h5 mt-4"><?php echo __('Term mappings'); ?></h2>
+  <?php if (0 === count($mappings)) { ?>
+    <p><?php echo __('No term mappings.'); ?></p>
+  <?php } else { ?>
+    <div class="table-responsive mb-3">
+      <table class="table table-bordered mb-0">
+        <thead>
+          <tr>
+            <th><?php echo __('Value'); ?></th>
+            <th><?php echo __('Vocabulary'); ?></th>
+            <th><?php echo __('AtoM term'); ?></th>
+            <th><?php echo __('Actions'); ?></th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($mappings as $mapping) { ?>
+            <tr>
+              <td><?php echo $mapping['value']; ?></td>
+              <td><?php echo $mapping['vocabulary']; ?></td>
+              <td><?php echo $mapping['target']; ?></td>
+              <td>
+                <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncSettings', 'action' => 'deleteMapping']); ?>">
+                  <?php echo $listForm->renderHiddenFields(); ?>
+                  <input type="hidden" name="id" value="<?php echo $mapping['id']; ?>">
+                  <button type="submit" class="btn btn-sm atom-btn-outline-danger"><?php echo __('Remove'); ?></button>
+                </form>
+              </td>
+            </tr>
+          <?php } ?>
+        </tbody>
+      </table>
+    </div>
+  <?php } ?>
+
+  <h2 class="h5 mt-4"><?php echo __('Ignored terms'); ?></h2>
+  <?php if (0 === count($ignoredTerms)) { ?>
+    <p><?php echo __('No ignored terms.'); ?></p>
+  <?php } else { ?>
+    <div class="table-responsive mb-3">
+      <table class="table table-bordered mb-0">
+        <thead>
+          <tr>
+            <th><?php echo __('Value'); ?></th>
+            <th><?php echo __('Vocabulary'); ?></th>
+            <th><?php echo __('Actions'); ?></th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($ignoredTerms as $ignored) { ?>
+            <tr>
+              <td><?php echo $ignored['value']; ?></td>
+              <td><?php echo $ignored['vocabulary']; ?></td>
+              <td>
+                <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncSettings', 'action' => 'unignore']); ?>">
+                  <?php echo $listForm->renderHiddenFields(); ?>
+                  <input type="hidden" name="id" value="<?php echo $ignored['id']; ?>">
+                  <button type="submit" class="btn btn-sm atom-btn-outline-light"><?php echo __('Stop ignoring'); ?></button>
+                </form>
+              </td>
+            </tr>
+          <?php } ?>
+        </tbody>
+      </table>
+    </div>
+  <?php } ?>
+
+  <p><?php echo link_to(__('Pending terms'), ['module' => 'metaIsadSyncPendingTerms', 'action' => 'index']); ?></p>
+
 <?php end_slot(); ?>
