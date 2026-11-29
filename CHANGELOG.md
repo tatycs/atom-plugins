@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- ADR 0012: all plugins live in this repository, one directory per plugin, with per-plugin versions and tags.
 - metaIsadSyncPlugin `test/webPermissions.php`: requests the plugin pages in-process as a passwordless
   non-administrator user and checks the Sync button, pending terms and settings access against the group settings.
 
