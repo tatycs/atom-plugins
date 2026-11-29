@@ -10,3 +10,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Initial repository layout: `plugins/`, `docs/adr/`, `README.md`, `CHANGELOG.md`, `METADOC.md`.
 - ADR 0001: all plugins are licensed AGPL-3.0-or-later.
 - English adopted as the project language for code and documentation.
+- ADR 0002: read the METS from the AIP in the Storage Service after the DIP import.
+- `ROADMAP.md`: version 1 targets ISAD(G); AtoM's other CSV templates are deferred.
