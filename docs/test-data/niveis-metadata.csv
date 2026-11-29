@@ -1,0 +1,8 @@
+filename,dc.title,dc.date,isad.levelOfDescription,isad.scopeAndContent,isad.arrangement,isad.generalNote
+objects/,Dossiê de teste (vários níveis),2024,Dossiê,Conjunto com subpastas para testar o escopo por nível.,Subpastas imagens e midia.,
+objects/imagens/,Pasta de imagens,,Dossiê,Metadados de subpasta (o AtoM não cria descrição para pastas sem arranjo).,,
+objects/midia/,Pasta de mídia,,Dossiê,Metadados de subpasta (o AtoM não cria descrição para pastas sem arranjo).,,
+objects/imagens/imagem.png,Banner (teste de níveis),,Item,Imagem na subpasta imagens.,,Nota do banner.
+objects/imagens/logo_fundo_branco.png,Logotipo (teste de níveis),,Item,Logotipo na subpasta imagens.,,
+objects/midia/audio.mp3,Áudio (teste de níveis),,Item,Áudio na subpasta midia.,,
+objects/midia/video.mp4,Vídeo (teste de níveis),,Item,Vídeo na subpasta midia.,,Nota do vídeo.

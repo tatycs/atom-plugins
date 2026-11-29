@@ -83,6 +83,10 @@ The same levels where AtoM applies Dublin Core in a DIP import:
 - the intermediate description created from the SIP-level row (`objects/`), which
   AtoM only creates when the DIP has no arrangement (physical structMap).
 
+Rows of subfolders of `objects/` are not applied: without an arrangement AtoM
+creates no description for folders. They are listed in the report ("Rows
+skipped") whenever the whole AIP or its intermediate description is synced.
+
 File-level descriptions are matched through the `objectUUID` and `aipUUID`
 properties stored by the DIP import. The intermediate description has no
 properties; it is matched through its relation of type `AIP_RELATION_ID` to the

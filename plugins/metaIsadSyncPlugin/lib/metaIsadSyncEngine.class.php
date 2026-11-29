@@ -120,6 +120,17 @@ class metaIsadSyncEngine
             $rows[$fileUuid] = [$entry, isset($descriptions['files'][$fileUuid]) ? $descriptions['files'][$fileUuid] : null];
         }
 
+        // Subfolder rows: reported when the whole AIP or its intermediate
+        // description is synced, so the archivist knows they were not applied
+        if (null === $inScope || (null !== $descriptions['sipLevel'] && isset($inScope[$descriptions['sipLevel']]))) {
+            foreach ($reader->getDirectoryRows() as $path) {
+                $report->skippedRows[] = [
+                    'row' => $path,
+                    'reason' => 'subfolder: AtoM creates no description for folders unless the DIP has an arrangement',
+                ];
+            }
+        }
+
         foreach ($rows as $row => list($entry, $descriptionId)) {
             if (0 === count($entry['isad']) && 0 === count($entry['unknownIsad'])) {
                 continue; // Dublin Core only: AtoM's DIP import already applied it

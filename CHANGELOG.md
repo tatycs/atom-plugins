@@ -83,6 +83,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - metaIsadSyncPlugin installation guide in English and Brazilian Portuguese (`INSTALL.md`, `INSTALL.pt_BR.md`):
   requirements (tested, required, not tested), step-by-step installation for Docker and traditional installations,
   configuration, command line and cron, upgrading, uninstalling and troubleshooting; linked from both READMEs.
+- metaIsadSyncPlugin report lists `metadata.csv` rows of subfolders as skipped (AtoM creates no description for
+  folders without an arrangement), instead of ignoring them silently. Found in the multi-level test on the teaching
+  VM; `docs/test-data/niveis-metadata.csv` added.
 ### Fixed
 - metaIsadSyncPlugin read no ISAD column from a metadata reingest: Archivematica nests `<mets:xmlData>` in the new
   CUSTOM `dmdSec`; the reader now walks through it (test fixture updated to match). A value removed in a reingest is

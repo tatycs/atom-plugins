@@ -88,6 +88,9 @@ $check(['Segunda nota (vence o empate)'] === $files[$foto2]['isad']['generalNote
 $check('dmdSec_5' === $files[$foto2]['dmdSecIds']['dc'], 'foto2: deleted DC dmdSec ignored');
 $check(['Marília'] === $files[$foto2]['dc']['spatial'], 'foto2: dcterms element read');
 
+// Subfolder rows: the fixture's "sub" folder has no metadata
+$check([] === $reader->getDirectoryRows(), 'no subfolder row with metadata in the fixture');
+
 // Splitting helper
 $check(['a', 'b', 'c'] === metaIsadSyncMetsReader::splitValues([' a |b', '', ' | c ']), 'splitValues');
 

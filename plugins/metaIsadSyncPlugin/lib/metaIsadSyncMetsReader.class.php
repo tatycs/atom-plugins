@@ -141,6 +141,41 @@ class metaIsadSyncMetsReader
     }
 
     /**
+     * metadata.csv rows of subfolders of "objects" that carry ISAD metadata.
+     * AtoM creates no description for folders when the DIP has no
+     * arrangement, so these rows are reported, never applied.
+     *
+     * @return string[] paths such as "objects/imagens/"
+     */
+    public function getDirectoryRows()
+    {
+        $rows = [];
+        $objects = $this->xpath->query('//m:structMap[@TYPE="physical"]/m:div/m:div')->item(0);
+
+        if (null === $objects) {
+            return $rows;
+        }
+
+        foreach ($this->xpath->query('.//m:div[not(m:fptr)][@DMDID]', $objects) as $div) {
+            $entry = $this->entry($div);
+
+            if (null === $entry || (0 === count($entry['isad']) && 0 === count($entry['unknownIsad']))) {
+                continue;
+            }
+
+            // Path from the labels of the divs between "objects" and this one
+            $labels = [];
+            for ($node = $div; null !== $node && $node !== $objects; $node = $node->parentNode) {
+                array_unshift($labels, $node->getAttribute('LABEL'));
+            }
+
+            $rows[] = 'objects/'.implode('/', $labels).'/';
+        }
+
+        return $rows;
+    }
+
+    /**
      * Current dmdSec of each type among the ids of a DMDID attribute.
      *
      * @param string $dmdIds space-separated ids

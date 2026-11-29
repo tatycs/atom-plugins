@@ -119,6 +119,18 @@ machines used for teaching.
    Permissions by group (ADR 0011), the Sync progress indicator and the menu
    entries (Admin > ISAD sync #69, Manage > Pending terms (ISAD) #70) are
    installed on the VM; not yet seen logged in.
+   `--all` checked as cron would run it (jobs #2552, #2553): the first run
+   skipped the AIP whose METS was unchanged and synced the reingested one
+   (0 changes, checksum stored); the second run skipped both.
+   Multi-level test: series "Série de teste (vários níveis)" #2554 under the
+   fonds, DIP of transfer `teste-niveis` (AIP `efad1003-…`) with subfolders;
+   AtoM put the 4 items directly under the intermediate file #2557 (no folder
+   descriptions). Dry runs by level: item 1 description, file 5, series 6,
+   fonds 13 across 3 AIPs. Subfolder rows are now reported as skipped. The
+   real sync of this AIP has not been run yet.
+   AtoM on the VM builds odd slugs from accented titles ("s-erie-de-teste-
+   v-arios-n-iveis", "exerc-icio-04-…"), probably the Alpine container's
+   iconv transliteration; not a plugin issue.
    Known issue: AtoM's pt_BR translation names two event types "Produção"
    (Creation, Manufacturing), so that value cannot be resolved reliably.
    The AtoM nginx access log stopped on 2026-11-23, so it cannot tell whether
