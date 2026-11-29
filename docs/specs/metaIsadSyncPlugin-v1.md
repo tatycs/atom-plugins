@@ -159,14 +159,14 @@ Administrators only. Holds the **Conflict rules**, the **Term mappings** and the
 - Translations (cultures other than the source culture).
 - AtoM CSV templates other than ISAD (see `ROADMAP.md`).
 
-## Open questions
+## Fields with special handling
 
-- `revisionHistory` is both a synced field and the field where the plugin appends
-  its own line: decide the order (apply the synced value first, then append) or
-  exclude it from synchronisation.
-- `eventActorHistories` would change the history of an existing authority record,
-  which ADR 0005 otherwise protects: decide whether to sync it, skip it, or fill it
-  only when empty.
+- `revisionHistory`: the synced value is applied first (following the
+  **Conflict rules**); the plugin's own line is appended afterwards.
+- `eventActorHistories`: updates the history of an authority record that already
+  exists, following the **Conflict rules**; authority records are never created
+  (ADR 0005). The authority record is shared, so an update changes the history shown
+  for every description linked to it.
 
 ## Known upstream behaviour to document for users
 

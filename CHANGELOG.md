@@ -22,3 +22,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - `ROADMAP.md` lists per-field conflict rules and translations as later work.
+- Specification: resolved the open questions on `revisionHistory` (synced value first, then the plugin's line) and `eventActorHistories` (updates existing authority records under the conflict rules).
