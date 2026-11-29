@@ -80,6 +80,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - metaIsadSyncPlugin menu entries: `meta-isad:install` adds Admin > "ISAD sync" and Manage > "Pending terms (ISAD)"
   to AtoM's menus (editable in Admin > Menus; existing entries are kept), and the pending terms page links to the
   settings for users who may manage them. Before, the plugin pages were reachable only by URL.
+- metaIsadSyncPlugin installation guide in English and Brazilian Portuguese (`INSTALL.md`, `INSTALL.pt_BR.md`):
+  requirements (tested, required, not tested), step-by-step installation for Docker and traditional installations,
+  configuration, command line and cron, upgrading, uninstalling and troubleshooting; linked from both READMEs.
 ### Fixed
 - metaIsadSyncPlugin read no ISAD column from a metadata reingest: Archivematica nests `<mets:xmlData>` in the new
   CUSTOM `dmdSec`; the reader now walks through it (test fixture updated to match). A value removed in a reingest is
