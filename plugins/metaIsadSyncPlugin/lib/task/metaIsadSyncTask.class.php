@@ -98,36 +98,33 @@ class metaIsadSyncTask extends arBaseTask
             throw new sfException('Plugin tables missing; run meta-isad:install first.');
         }
 
-        $engine = new metaIsadSyncEngine($rules, $user->username, $dryRun);
-        $failed = 0;
+        // Specification, "Recording and reporting": the report of a command
+        // line run is also stored in Admin > Jobs
+        $job = new QubitJob();
+        $job->name = $dryRun ? 'metaIsadSync (command line, dry run)' : 'metaIsadSync (command line)';
+        $job->userId = $user->id;
+        $job->statusId = QubitTerm::JOB_STATUS_IN_PROGRESS_ID;
+        $job->save();
 
-        foreach ($aipUuids as $aipUuid) {
-            try {
-                $mets = (new metaIsadSyncStorageService())->fetchAipMets($aipUuid);
-            } catch (Exception $e) {
-                $this->logSection('meta-isad', sprintf('AIP %s: %s', $aipUuid, $e->getMessage()), null, 'ERROR');
-                ++$failed;
+        $jobLogger = new arJobLogger($this->dispatcher, ['level' => sfLogger::INFO, 'job' => $job]);
 
-                continue;
-            }
+        $runner = new metaIsadSyncRunner($rules, $user->username, $dryRun, function ($line) use ($jobLogger) {
+            echo $line.PHP_EOL;
+            $jobLogger->info($line);
+        });
 
-            // --all skips AIPs whose METS did not change since the last Sync
-            if (!empty($options['all']) && metaIsadSyncChecksumStore::isUnchanged($aipUuid, $mets)) {
-                $this->logSection('meta-isad', sprintf('AIP %s: METS unchanged, skipped', $aipUuid));
+        // --all skips AIPs whose METS did not change since the last Sync
+        $failed = $runner->run($aipUuids, !empty($options['all']));
 
-                continue;
-            }
-
-            $report = $engine->syncAip($aipUuid, $mets);
-
-            echo $report->toText();
-
-            if (0 < count($report->errors)) {
-                ++$failed;
-            } elseif (!$dryRun) {
-                metaIsadSyncChecksumStore::set($aipUuid, $mets);
-            }
+        if (0 < $failed) {
+            $job->setStatusError(sprintf('%d of %d AIP(s) could not be synced.', $failed, count($aipUuids)));
+        } else {
+            $job->setStatusCompleted();
         }
+
+        $job->save();
+
+        $this->logSection('meta-isad', sprintf('Report stored as job #%d (Admin > Jobs).', $job->id));
 
         return 0 === $failed ? 0 : 1;
     }

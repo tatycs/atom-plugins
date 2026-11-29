@@ -13,226 +13,262 @@
         <target>"%1%" será ignorado nas próximas sincronizações. Para desfazer, use a página de definições da sincronização ISAD.</target>
       </trans-unit>
       <trans-unit id="3">
+        <source>%1% affected description(s) left out: you cannot edit them.</source>
+        <target>%1% descrição(ões) afetada(s) deixada(s) de fora: você não pode editá-las.</target>
+      </trans-unit>
+      <trans-unit id="4">
+        <source>%1% of %2% AIP(s) could not be synced; see the output.</source>
+        <target>%1% de %2% AIP(s) não puderam ser sincronizados; veja a saída.</target>
+      </trans-unit>
+      <trans-unit id="5">
         <source>%1% term(s) added. Sync the affected descriptions to apply them.</source>
         <target>%1% termo(s) adicionado(s). Sincronize as descrições afetadas para aplicá-los.</target>
       </trans-unit>
-      <trans-unit id="4">
+      <trans-unit id="6">
         <source>%1% term(s) not added: you are not allowed to create them.</source>
         <target>%1% termo(s) não adicionado(s): você não tem permissão para criá-los.</target>
       </trans-unit>
-      <trans-unit id="5">
+      <trans-unit id="7">
         <source>Actions</source>
         <target>Ações</target>
       </trans-unit>
-      <trans-unit id="6">
+      <trans-unit id="8">
         <source>Add</source>
         <target>Adicionar</target>
       </trans-unit>
-      <trans-unit id="7">
+      <trans-unit id="9">
         <source>Add all</source>
         <target>Adicionar todos</target>
       </trans-unit>
-      <trans-unit id="8">
+      <trans-unit id="10">
         <source>Applied to every Sync (button, command line and cron). Equal values are never changed.</source>
         <target>Aplicadas a toda sincronização (botão, linha de comando e cron). Valores iguais nunca são alterados.</target>
       </trans-unit>
-      <trans-unit id="9">
+      <trans-unit id="11">
         <source>AtoM term</source>
         <target>Termo do AtoM</target>
       </trans-unit>
-      <trans-unit id="10">
+      <trans-unit id="12">
         <source>Cancel</source>
         <target>Cancelar</target>
       </trans-unit>
-      <trans-unit id="11">
+      <trans-unit id="13">
         <source>Clear in AtoM</source>
         <target>Apagar no AtoM</target>
       </trans-unit>
-      <trans-unit id="12">
+      <trans-unit id="14">
         <source>Conflict rules</source>
         <target>Regras de conflito</target>
       </trans-unit>
-      <trans-unit id="13">
+      <trans-unit id="15">
         <source>Description status</source>
         <target>Status da descrição</target>
       </trans-unit>
-      <trans-unit id="14">
+      <trans-unit id="16">
         <source>Descriptions</source>
         <target>Descrições</target>
       </trans-unit>
-      <trans-unit id="15">
+      <trans-unit id="17">
         <source>Do not fill</source>
         <target>Não preencher</target>
       </trans-unit>
-      <trans-unit id="16">
+      <trans-unit id="18">
         <source>Empty in AtoM, filled in Archivematica</source>
         <target>Vazio no AtoM, preenchido no Archivematica</target>
       </trans-unit>
-      <trans-unit id="17">
+      <trans-unit id="19">
         <source>Event type</source>
         <target>Tipo de evento</target>
       </trans-unit>
-      <trans-unit id="18">
+      <trans-unit id="20">
         <source>Fill</source>
         <target>Preencher</target>
       </trans-unit>
-      <trans-unit id="19">
+      <trans-unit id="21">
         <source>Filled in AtoM, emptied in Archivematica</source>
         <target>Preenchido no AtoM, esvaziado no Archivematica</target>
       </trans-unit>
-      <trans-unit id="20">
+      <trans-unit id="22">
         <source>Genre</source>
         <target>Gênero</target>
       </trans-unit>
-      <trans-unit id="21">
-        <source>ISAD sync is not implemented yet (AIP %1%).</source>
-        <target>A sincronização ISAD ainda não está implementada (AIP %1%).</target>
+      <trans-unit id="23">
+        <source>ISAD sync</source>
+        <target>Sincronização ISAD</target>
       </trans-unit>
-      <trans-unit id="22">
+      <trans-unit id="24">
         <source>ISAD sync settings</source>
         <target>Definições da sincronização ISAD</target>
       </trans-unit>
-      <trans-unit id="23">
+      <trans-unit id="25">
         <source>ISAD sync settings saved.</source>
         <target>As definições da sincronização ISAD foram salvas.</target>
       </trans-unit>
-      <trans-unit id="24">
+      <trans-unit id="26">
         <source>Ignore</source>
         <target>Ignorar</target>
       </trans-unit>
-      <trans-unit id="25">
+      <trans-unit id="27">
         <source>Ignored terms</source>
         <target>Termos ignorados</target>
       </trans-unit>
-      <trans-unit id="26">
+      <trans-unit id="28">
         <source>Keep AtoM value</source>
         <target>Manter o valor do AtoM</target>
       </trans-unit>
-      <trans-unit id="27">
+      <trans-unit id="29">
         <source>Level of description</source>
         <target>Nível de descrição</target>
       </trans-unit>
-      <trans-unit id="28">
+      <trans-unit id="30">
         <source>Level of detail</source>
         <target>Nível de detalhamento</target>
       </trans-unit>
-      <trans-unit id="29">
+      <trans-unit id="31">
         <source>Name (authority record)</source>
         <target>Nome (registro de autoridade)</target>
       </trans-unit>
-      <trans-unit id="30">
+      <trans-unit id="32">
+        <source>No description you can edit has pending terms.</source>
+        <target>Nenhuma descrição que você pode editar tem termos pendentes.</target>
+      </trans-unit>
+      <trans-unit id="33">
         <source>No ignored terms.</source>
         <target>Nenhum termo ignorado.</target>
       </trans-unit>
-      <trans-unit id="31">
+      <trans-unit id="34">
         <source>No matching terms. Try another search.</source>
         <target>Nenhum termo encontrado. Tente outra busca.</target>
       </trans-unit>
-      <trans-unit id="32">
+      <trans-unit id="35">
         <source>No term mappings.</source>
         <target>Nenhum mapeamento de termo.</target>
       </trans-unit>
-      <trans-unit id="33">
+      <trans-unit id="36">
+        <source>No valid AIP UUID given.</source>
+        <target>Nenhum UUID de AIP válido foi informado.</target>
+      </trans-unit>
+      <trans-unit id="37">
         <source>Pending terms</source>
         <target>Termos pendentes</target>
       </trans-unit>
-      <trans-unit id="34">
+      <trans-unit id="38">
         <source>Place</source>
         <target>Local</target>
       </trans-unit>
-      <trans-unit id="35">
+      <trans-unit id="39">
         <source>Remove</source>
         <target>Remover</target>
       </trans-unit>
-      <trans-unit id="36">
+      <trans-unit id="40">
         <source>Save</source>
         <target>Salvar</target>
       </trans-unit>
-      <trans-unit id="37">
+      <trans-unit id="41">
         <source>Search</source>
         <target>Buscar</target>
       </trans-unit>
-      <trans-unit id="38">
+      <trans-unit id="42">
+        <source>See the report in Manage jobs.</source>
+        <target>Veja o relatório em Gerenciar tarefas.</target>
+      </trans-unit>
+      <trans-unit id="43">
         <source>Stop ignoring</source>
         <target>Deixar de ignorar</target>
       </trans-unit>
-      <trans-unit id="39">
+      <trans-unit id="44">
         <source>Storage Service connection: %1% (user "%2%").</source>
         <target>Conexão com o Storage Service: %1% (usuário "%2%").</target>
       </trans-unit>
-      <trans-unit id="40">
+      <trans-unit id="45">
         <source>Storage Service settings</source>
         <target>Definições do Storage Service</target>
       </trans-unit>
-      <trans-unit id="41">
+      <trans-unit id="46">
         <source>Subject</source>
         <target>Assunto</target>
       </trans-unit>
-      <trans-unit id="42">
+      <trans-unit id="47">
         <source>Sync ISAD metadata from Archivematica</source>
         <target>Sincronizar metadados ISAD do Archivematica</target>
       </trans-unit>
-      <trans-unit id="43">
+      <trans-unit id="48">
+        <source>Sync affected descriptions</source>
+        <target>Sincronizar descrições afetadas</target>
+      </trans-unit>
+      <trans-unit id="49">
+        <source>Sync of %1% AIP(s): %2%</source>
+        <target>Sincronização de %1% AIP(s): %2%</target>
+      </trans-unit>
+      <trans-unit id="50">
+        <source>Sync started for %1% AIP(s). %2%</source>
+        <target>Sincronização iniciada para %1% AIP(s). %2%</target>
+      </trans-unit>
+      <trans-unit id="51">
         <source>Term mapping removed.</source>
         <target>Mapeamento de termo removido.</target>
       </trans-unit>
-      <trans-unit id="44">
+      <trans-unit id="52">
         <source>Term mappings</source>
         <target>Mapeamentos de termos</target>
       </trans-unit>
-      <trans-unit id="45">
+      <trans-unit id="53">
         <source>The Storage Service connection is not configured. The Sync reads the AIP METS through it.</source>
         <target>A conexão com o Storage Service não está configurada. A sincronização lê o METS do AIP por meio dela.</target>
       </trans-unit>
-      <trans-unit id="46">
+      <trans-unit id="54">
         <source>The plugin tables are missing. Ask a system administrator to run: %1%</source>
         <target>As tabelas do plugin não existem. Peça a um administrador do sistema para executar: %1%</target>
       </trans-unit>
-      <trans-unit id="47">
+      <trans-unit id="55">
+        <source>The sync could not be started: no job worker is available for it. Ask a system administrator to restart the AtoM job worker.</source>
+        <target>Não foi possível iniciar a sincronização: nenhum processador de tarefas está disponível. Peça a um administrador do sistema para reiniciar o worker de tarefas do AtoM.</target>
+      </trans-unit>
+      <trans-unit id="56">
         <source>The term is no longer ignored. It becomes pending again at the next sync if it is still not found.</source>
         <target>O termo deixou de ser ignorado. Ele volta a ficar pendente na próxima sincronização se ainda não for encontrado.</target>
       </trans-unit>
-      <trans-unit id="48">
+      <trans-unit id="57">
         <source>There are no pending terms.</source>
         <target>Não há termos pendentes.</target>
       </trans-unit>
-      <trans-unit id="49">
+      <trans-unit id="58">
         <source>Update from Archivematica</source>
         <target>Atualizar a partir do Archivematica</target>
       </trans-unit>
-      <trans-unit id="50">
+      <trans-unit id="59">
         <source>Use existing term</source>
         <target>Usar termo existente</target>
       </trans-unit>
-      <trans-unit id="51">
+      <trans-unit id="60">
         <source>Use existing term for "%1%"</source>
         <target>Usar termo existente para "%1%"</target>
       </trans-unit>
-      <trans-unit id="52">
+      <trans-unit id="61">
         <source>Use this term</source>
         <target>Usar este termo</target>
       </trans-unit>
-      <trans-unit id="53">
+      <trans-unit id="62">
         <source>Value</source>
         <target>Valor</target>
       </trans-unit>
-      <trans-unit id="54">
+      <trans-unit id="63">
         <source>Values differ</source>
         <target>Valores diferentes</target>
       </trans-unit>
-      <trans-unit id="55">
+      <trans-unit id="64">
         <source>Values from Archivematica that were not found in AtoM. They are not applied until they are added, linked to an existing term or ignored.</source>
         <target>Valores do Archivematica que não foram encontrados no AtoM. Eles só são aplicados depois de adicionados, ligados a um termo existente ou ignorados.</target>
       </trans-unit>
-      <trans-unit id="56">
+      <trans-unit id="65">
         <source>Vocabulary</source>
         <target>Vocabulário</target>
       </trans-unit>
-      <trans-unit id="57">
+      <trans-unit id="66">
         <source>Vocabulary: %1%. The link is remembered and applied by later syncs.</source>
         <target>Vocabulário: %1%. A ligação fica registrada e é aplicada nas próximas sincronizações.</target>
       </trans-unit>
-      <trans-unit id="58">
+      <trans-unit id="67">
         <source>and %1% more</source>
         <target>e mais %1%</target>
       </trans-unit>

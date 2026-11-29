@@ -1,0 +1,7 @@
+# Merged with AtoM's config/gearman.yml (arGearman::getConfiguration() reads
+# config/gearman.yml through the config cache, which includes the plugins'
+# config directories). Restart the job worker once after installing the plugin.
+all:
+  worker_types:
+    meta_isad_sync:
+      - metaIsadSyncJob

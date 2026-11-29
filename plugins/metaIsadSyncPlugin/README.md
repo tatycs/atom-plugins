@@ -12,8 +12,9 @@ Work in progress. The command line syncs all 44 ISAD columns under the conflict
 rules (free text, notes, access points and other controlled vocabularies,
 languages and scripts, alternative identifiers, events, actor histories) and
 appends a line to the revision history; unknown values go to the pending terms
-page (`--dry-run` shows the report without saving). The AtoM job, the Sync
-button and "Sync affected descriptions" are not finished yet.
+page (`--dry-run` shows the report without saving). The Sync button and "Sync
+affected descriptions" run the AtoM job `metaIsadSyncJob`; every run's report
+is stored in Admin > Jobs. Not yet tried on a real AIP.
 
 ## Layout
 
@@ -32,6 +33,8 @@ button and "Sync affected descriptions" are not finished yet.
 | `lib/metaIsadSyncFieldMap.class.php` | ISAD column to AtoM field, and the Dublin Core elements that prevail |
 | `lib/metaIsadSyncEngine.class.php` | Applies a METS to the descriptions of an AIP under the conflict rules |
 | `lib/metaIsadSyncReport.class.php` | Result of a Sync |
+| `lib/metaIsadSyncRunner.class.php` | Runs a Sync over a list of AIPs (command line and job) |
+| `lib/job/metaIsadSyncJob.class.php`, `config/gearman.yml` | AtoM job behind the Sync button |
 | `lib/metaIsadSyncTermResolver.class.php` | Finds terms and authority records; creates them only from the pending terms page |
 | `lib/metaIsadSyncWeb.class.php` | Helpers for the web actions (POST and CSRF check, vocabulary labels) |
 | `lib/task/metaIsadSyncInstallTask.class.php` | The `meta-isad:install` task |
@@ -54,7 +57,9 @@ button and "Sync affected descriptions" are not finished yet.
 3. Clear the symfony cache (`php symfony cc`) when nobody is using the system.
 4. Create the plugin tables (safe to run again after an upgrade):
    `php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:install`
-5. Optional check: `php symfony tools:run plugins/metaIsadSyncPlugin/test/storeRoundTrip.php`
+5. Restart the AtoM job worker (it reads the plugin's `config/gearman.yml` when
+   it starts), so the Sync button can start `metaIsadSyncJob`.
+6. Optional check: `php symfony tools:run plugins/metaIsadSyncPlugin/test/storeRoundTrip.php`
 
 ## Command line
 

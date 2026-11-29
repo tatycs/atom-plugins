@@ -60,6 +60,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   sync on <date> by <user>"), whose earlier occurrences are ignored when comparing. All 44 synced columns are now
   handled. The METS reader keeps empty positions in aligned columns (events, alternative identifiers). Test
   `test/fields.php` passes on the teaching VM (actor checks skipped: no authority record there).
+- metaIsadSyncPlugin sync engine, third part (b): AtoM job `metaIsadSyncJob`, registered through the plugin's
+  `config/gearman.yml`, writing the report to the job output; the Sync button and "Sync affected descriptions" on the
+  pending terms page start it; command line runs are also stored in Admin > Jobs. `metaIsadSyncRunner` is shared by
+  the command line and the job. Translations extended to 67 strings in `en` and `pt_BR`.
 
 ### Fixed
 - metaIsadSyncPlugin settings page was open to anonymous users: its `security.yml` used the key `settings:` (the

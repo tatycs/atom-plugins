@@ -22,16 +22,13 @@
 /**
  * Target of the Sync button: /<slug>/metaIsadSync/sync (POST).
  *
- * Syncs every description of the AIP the description belongs to. Scaffold:
- * validates the request and redirects back; the sync engine and the AtoM job
- * are added in the handoff's next step 4.
+ * Starts metaIsadSyncJob for the AIP of the description, which syncs every
+ * description of that AIP (specification, section "Triggers").
  */
 class metaIsadSyncSyncAction extends sfAction
 {
     public function execute($request)
     {
-        $this->forward404Unless($request->isMethod('post'));
-
         $this->resource = $this->getRoute()->resource;
 
         $this->forward404Unless($this->resource instanceof QubitInformationObject);
@@ -40,21 +37,13 @@ class metaIsadSyncSyncAction extends sfAction
             QubitAcl::forwardUnauthorized();
         }
 
-        $form = new sfForm();
-        $form->bind($request->getPostParameters());
-
-        if (!$form->isValid()) {
-            $this->forward404();
-        }
+        metaIsadSyncWeb::requirePost($this, $request);
 
         $aipUuid = metaIsadSyncAip::getAipUuid($this->resource);
 
         $this->forward404Unless(null !== $aipUuid);
 
-        $this->getUser()->setFlash('notice', $this->context->i18n->__(
-            'ISAD sync is not implemented yet (AIP %1%).',
-            ['%1%' => $aipUuid]
-        ));
+        metaIsadSyncWeb::startJob($this, [$aipUuid], $this->resource->id);
 
         $this->redirect([$this->resource, 'module' => 'informationobject']);
     }

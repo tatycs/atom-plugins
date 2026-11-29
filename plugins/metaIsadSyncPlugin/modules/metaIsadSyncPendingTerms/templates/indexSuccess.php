@@ -68,15 +68,19 @@
       </table>
     </div>
 
-    <?php if ($canCreateAny) { ?>
-      <section class="actions mb-3">
+    <section class="actions mb-3 d-flex flex-wrap gap-2">
+      <?php if ($canCreateAny) { ?>
         <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncPendingTerms', 'action' => 'add']); ?>">
           <?php echo $form->renderHiddenFields(); ?>
           <input type="hidden" name="all" value="1">
           <button type="submit" class="btn atom-btn-outline-light"><?php echo __('Add all'); ?></button>
         </form>
-      </section>
-    <?php } ?>
+      <?php } ?>
+      <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncPendingTerms', 'action' => 'syncAffected']); ?>">
+        <?php echo $form->renderHiddenFields(); ?>
+        <button type="submit" class="btn atom-btn-outline-light"><?php echo __('Sync affected descriptions'); ?></button>
+      </form>
+    </section>
 
   <?php } ?>
 

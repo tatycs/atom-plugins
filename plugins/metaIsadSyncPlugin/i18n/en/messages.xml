@@ -13,226 +13,262 @@
         <target>"%1%" will be ignored by later syncs. Undo it on the ISAD sync settings page.</target>
       </trans-unit>
       <trans-unit id="3">
+        <source>%1% affected description(s) left out: you cannot edit them.</source>
+        <target>%1% affected description(s) left out: you cannot edit them.</target>
+      </trans-unit>
+      <trans-unit id="4">
+        <source>%1% of %2% AIP(s) could not be synced; see the output.</source>
+        <target>%1% of %2% AIP(s) could not be synced; see the output.</target>
+      </trans-unit>
+      <trans-unit id="5">
         <source>%1% term(s) added. Sync the affected descriptions to apply them.</source>
         <target>%1% term(s) added. Sync the affected descriptions to apply them.</target>
       </trans-unit>
-      <trans-unit id="4">
+      <trans-unit id="6">
         <source>%1% term(s) not added: you are not allowed to create them.</source>
         <target>%1% term(s) not added: you are not allowed to create them.</target>
       </trans-unit>
-      <trans-unit id="5">
+      <trans-unit id="7">
         <source>Actions</source>
         <target>Actions</target>
       </trans-unit>
-      <trans-unit id="6">
+      <trans-unit id="8">
         <source>Add</source>
         <target>Add</target>
       </trans-unit>
-      <trans-unit id="7">
+      <trans-unit id="9">
         <source>Add all</source>
         <target>Add all</target>
       </trans-unit>
-      <trans-unit id="8">
+      <trans-unit id="10">
         <source>Applied to every Sync (button, command line and cron). Equal values are never changed.</source>
         <target>Applied to every Sync (button, command line and cron). Equal values are never changed.</target>
       </trans-unit>
-      <trans-unit id="9">
+      <trans-unit id="11">
         <source>AtoM term</source>
         <target>AtoM term</target>
       </trans-unit>
-      <trans-unit id="10">
+      <trans-unit id="12">
         <source>Cancel</source>
         <target>Cancel</target>
       </trans-unit>
-      <trans-unit id="11">
+      <trans-unit id="13">
         <source>Clear in AtoM</source>
         <target>Clear in AtoM</target>
       </trans-unit>
-      <trans-unit id="12">
+      <trans-unit id="14">
         <source>Conflict rules</source>
         <target>Conflict rules</target>
       </trans-unit>
-      <trans-unit id="13">
+      <trans-unit id="15">
         <source>Description status</source>
         <target>Description status</target>
       </trans-unit>
-      <trans-unit id="14">
+      <trans-unit id="16">
         <source>Descriptions</source>
         <target>Descriptions</target>
       </trans-unit>
-      <trans-unit id="15">
+      <trans-unit id="17">
         <source>Do not fill</source>
         <target>Do not fill</target>
       </trans-unit>
-      <trans-unit id="16">
+      <trans-unit id="18">
         <source>Empty in AtoM, filled in Archivematica</source>
         <target>Empty in AtoM, filled in Archivematica</target>
       </trans-unit>
-      <trans-unit id="17">
+      <trans-unit id="19">
         <source>Event type</source>
         <target>Event type</target>
       </trans-unit>
-      <trans-unit id="18">
+      <trans-unit id="20">
         <source>Fill</source>
         <target>Fill</target>
       </trans-unit>
-      <trans-unit id="19">
+      <trans-unit id="21">
         <source>Filled in AtoM, emptied in Archivematica</source>
         <target>Filled in AtoM, emptied in Archivematica</target>
       </trans-unit>
-      <trans-unit id="20">
+      <trans-unit id="22">
         <source>Genre</source>
         <target>Genre</target>
       </trans-unit>
-      <trans-unit id="21">
-        <source>ISAD sync is not implemented yet (AIP %1%).</source>
-        <target>ISAD sync is not implemented yet (AIP %1%).</target>
+      <trans-unit id="23">
+        <source>ISAD sync</source>
+        <target>ISAD sync</target>
       </trans-unit>
-      <trans-unit id="22">
+      <trans-unit id="24">
         <source>ISAD sync settings</source>
         <target>ISAD sync settings</target>
       </trans-unit>
-      <trans-unit id="23">
+      <trans-unit id="25">
         <source>ISAD sync settings saved.</source>
         <target>ISAD sync settings saved.</target>
       </trans-unit>
-      <trans-unit id="24">
+      <trans-unit id="26">
         <source>Ignore</source>
         <target>Ignore</target>
       </trans-unit>
-      <trans-unit id="25">
+      <trans-unit id="27">
         <source>Ignored terms</source>
         <target>Ignored terms</target>
       </trans-unit>
-      <trans-unit id="26">
+      <trans-unit id="28">
         <source>Keep AtoM value</source>
         <target>Keep AtoM value</target>
       </trans-unit>
-      <trans-unit id="27">
+      <trans-unit id="29">
         <source>Level of description</source>
         <target>Level of description</target>
       </trans-unit>
-      <trans-unit id="28">
+      <trans-unit id="30">
         <source>Level of detail</source>
         <target>Level of detail</target>
       </trans-unit>
-      <trans-unit id="29">
+      <trans-unit id="31">
         <source>Name (authority record)</source>
         <target>Name (authority record)</target>
       </trans-unit>
-      <trans-unit id="30">
+      <trans-unit id="32">
+        <source>No description you can edit has pending terms.</source>
+        <target>No description you can edit has pending terms.</target>
+      </trans-unit>
+      <trans-unit id="33">
         <source>No ignored terms.</source>
         <target>No ignored terms.</target>
       </trans-unit>
-      <trans-unit id="31">
+      <trans-unit id="34">
         <source>No matching terms. Try another search.</source>
         <target>No matching terms. Try another search.</target>
       </trans-unit>
-      <trans-unit id="32">
+      <trans-unit id="35">
         <source>No term mappings.</source>
         <target>No term mappings.</target>
       </trans-unit>
-      <trans-unit id="33">
+      <trans-unit id="36">
+        <source>No valid AIP UUID given.</source>
+        <target>No valid AIP UUID given.</target>
+      </trans-unit>
+      <trans-unit id="37">
         <source>Pending terms</source>
         <target>Pending terms</target>
       </trans-unit>
-      <trans-unit id="34">
+      <trans-unit id="38">
         <source>Place</source>
         <target>Place</target>
       </trans-unit>
-      <trans-unit id="35">
+      <trans-unit id="39">
         <source>Remove</source>
         <target>Remove</target>
       </trans-unit>
-      <trans-unit id="36">
+      <trans-unit id="40">
         <source>Save</source>
         <target>Save</target>
       </trans-unit>
-      <trans-unit id="37">
+      <trans-unit id="41">
         <source>Search</source>
         <target>Search</target>
       </trans-unit>
-      <trans-unit id="38">
+      <trans-unit id="42">
+        <source>See the report in Manage jobs.</source>
+        <target>See the report in Manage jobs.</target>
+      </trans-unit>
+      <trans-unit id="43">
         <source>Stop ignoring</source>
         <target>Stop ignoring</target>
       </trans-unit>
-      <trans-unit id="39">
+      <trans-unit id="44">
         <source>Storage Service connection: %1% (user "%2%").</source>
         <target>Storage Service connection: %1% (user "%2%").</target>
       </trans-unit>
-      <trans-unit id="40">
+      <trans-unit id="45">
         <source>Storage Service settings</source>
         <target>Storage Service settings</target>
       </trans-unit>
-      <trans-unit id="41">
+      <trans-unit id="46">
         <source>Subject</source>
         <target>Subject</target>
       </trans-unit>
-      <trans-unit id="42">
+      <trans-unit id="47">
         <source>Sync ISAD metadata from Archivematica</source>
         <target>Sync ISAD metadata from Archivematica</target>
       </trans-unit>
-      <trans-unit id="43">
+      <trans-unit id="48">
+        <source>Sync affected descriptions</source>
+        <target>Sync affected descriptions</target>
+      </trans-unit>
+      <trans-unit id="49">
+        <source>Sync of %1% AIP(s): %2%</source>
+        <target>Sync of %1% AIP(s): %2%</target>
+      </trans-unit>
+      <trans-unit id="50">
+        <source>Sync started for %1% AIP(s). %2%</source>
+        <target>Sync started for %1% AIP(s). %2%</target>
+      </trans-unit>
+      <trans-unit id="51">
         <source>Term mapping removed.</source>
         <target>Term mapping removed.</target>
       </trans-unit>
-      <trans-unit id="44">
+      <trans-unit id="52">
         <source>Term mappings</source>
         <target>Term mappings</target>
       </trans-unit>
-      <trans-unit id="45">
+      <trans-unit id="53">
         <source>The Storage Service connection is not configured. The Sync reads the AIP METS through it.</source>
         <target>The Storage Service connection is not configured. The Sync reads the AIP METS through it.</target>
       </trans-unit>
-      <trans-unit id="46">
+      <trans-unit id="54">
         <source>The plugin tables are missing. Ask a system administrator to run: %1%</source>
         <target>The plugin tables are missing. Ask a system administrator to run: %1%</target>
       </trans-unit>
-      <trans-unit id="47">
+      <trans-unit id="55">
+        <source>The sync could not be started: no job worker is available for it. Ask a system administrator to restart the AtoM job worker.</source>
+        <target>The sync could not be started: no job worker is available for it. Ask a system administrator to restart the AtoM job worker.</target>
+      </trans-unit>
+      <trans-unit id="56">
         <source>The term is no longer ignored. It becomes pending again at the next sync if it is still not found.</source>
         <target>The term is no longer ignored. It becomes pending again at the next sync if it is still not found.</target>
       </trans-unit>
-      <trans-unit id="48">
+      <trans-unit id="57">
         <source>There are no pending terms.</source>
         <target>There are no pending terms.</target>
       </trans-unit>
-      <trans-unit id="49">
+      <trans-unit id="58">
         <source>Update from Archivematica</source>
         <target>Update from Archivematica</target>
       </trans-unit>
-      <trans-unit id="50">
+      <trans-unit id="59">
         <source>Use existing term</source>
         <target>Use existing term</target>
       </trans-unit>
-      <trans-unit id="51">
+      <trans-unit id="60">
         <source>Use existing term for "%1%"</source>
         <target>Use existing term for "%1%"</target>
       </trans-unit>
-      <trans-unit id="52">
+      <trans-unit id="61">
         <source>Use this term</source>
         <target>Use this term</target>
       </trans-unit>
-      <trans-unit id="53">
+      <trans-unit id="62">
         <source>Value</source>
         <target>Value</target>
       </trans-unit>
-      <trans-unit id="54">
+      <trans-unit id="63">
         <source>Values differ</source>
         <target>Values differ</target>
       </trans-unit>
-      <trans-unit id="55">
+      <trans-unit id="64">
         <source>Values from Archivematica that were not found in AtoM. They are not applied until they are added, linked to an existing term or ignored.</source>
         <target>Values from Archivematica that were not found in AtoM. They are not applied until they are added, linked to an existing term or ignored.</target>
       </trans-unit>
-      <trans-unit id="56">
+      <trans-unit id="65">
         <source>Vocabulary</source>
         <target>Vocabulary</target>
       </trans-unit>
-      <trans-unit id="57">
+      <trans-unit id="66">
         <source>Vocabulary: %1%. The link is remembered and applied by later syncs.</source>
         <target>Vocabulary: %1%. The link is remembered and applied by later syncs.</target>
       </trans-unit>
-      <trans-unit id="58">
+      <trans-unit id="67">
         <source>and %1% more</source>
         <target>and %1% more</target>
       </trans-unit>

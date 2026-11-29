@@ -75,8 +75,13 @@ machines used for teaching.
      the VM has no authority record): events, languages and scripts,
      alternative identifiers, `eventActorHistories`, revision-history line.
      All 44 columns handled.
-   - Part 3b: AtoM job and report in Admin > Jobs, Sync button, "Sync affected
-     descriptions" on the pending terms page.
+   - ~~Part 3b~~ (done in the repository; runner and job class checked on the
+     VM, job not yet run by the worker): AtoM job and report in Admin > Jobs,
+     Sync button, "Sync affected descriptions". The job worker
+     (`atom-atom_worker-1`) must be restarted once to learn the new ability.
+   Before step 5: copy the plugin to the VM (checkpoint first), clear the cache
+   and restart the job worker when nobody is using AtoM, then open the settings
+   and pending terms pages.
    The code after step 2 is not yet copied to the plugin on the VM.
 5. Tests on the teaching machines with a real AIP whose `metadata.csv` has `dc.*`
    and `isad.*` columns.
