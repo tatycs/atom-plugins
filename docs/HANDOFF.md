@@ -42,8 +42,10 @@ machines used for teaching.
 - `php symfony meta-isad:sync` does not work for database-enabled plugins;
   use `bin/meta-isad` (ADR 0008).
 - `arStorageServicePlugin` is enabled on the VM and its settings point to the
-  Storage Service with a dedicated user `atom`. Authentication from AtoM not
-  yet tested.
+  Storage Service with a dedicated user `atom`. Authentication checked with the
+  plugin's client: the configured key gets 404 for an unknown package, a wrong
+  key gets 401.
+- The Storage Service on the VM has no AIP yet (checked 2026-11-29).
 - Conflict rules are stored as AtoM settings (`meta_isad_sync_on_*`), saved by
   `SettingsEditAction` like `arStorageServicePlugin`; no table needed for them.
 - The button uses the `footer` component slot (ADR 0007).
@@ -56,10 +58,10 @@ machines used for teaching.
    `test/storeRoundTrip.php` passes there. The tables are still empty. The
    pending terms page and the mapping and ignored lists on the settings page do
    not use them yet; that comes with step 4.
-3. METS reader: fetch `METS.<aip-uuid>.xml` through the Storage Service
-   `extract_file` endpoint (as `arStorageServicePlugin/.../extractFileAction.class.php`
-   does), pick the most recent non-superseded DC and CUSTOM `dmdSec`s, map
-   `isad_<lowercase>` elements back to the ISAD template columns.
+3. ~~METS reader~~ (done in the repository, tested with the fixture; not yet
+   copied to the VM and not yet tried on a real AIP). `metaIsadSyncStorageService`
+   and `metaIsadSyncMetsReader`; the `dmdSec` rules follow metsrw 0.6.1
+   (`original`, `update`, `*-superseded`, `deleted`).
 4. Sync engine applying the precedence, conflict rules and controlled-vocabulary
    rules of the specification; revision-history line; report stored as an AtoM job.
 5. Tests on the teaching machines with a real AIP whose `metadata.csv` has `dc.*`

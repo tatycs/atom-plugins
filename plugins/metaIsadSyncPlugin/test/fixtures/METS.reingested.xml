@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Test fixture for metaIsadSyncMetsReader. Hand-written after the structure of
+  Archivematica v1.18.0 (create_mets_v2.py) and metsrw 0.6.1 (reingest).
+
+  objects/            SIP-level row: DC dmdSec_1, CUSTOM dmdSec_2
+  objects/foto1.jpg   created with dmdSec_3 (DC) and dmdSec_4 (CUSTOM), both
+                      superseded by a metadata reingest (dmdSec_7, dmdSec_8)
+  objects/foto2.jpg   DC dmdSec_5; two CUSTOM dmdSecs with the same CREATED
+                      (dmdSec_6, dmdSec_9: the later in DMDID wins); a newer DC
+                      dmdSec_10 with STATUS="deleted" (ignored)
+  objects/sub/doc.pdf no metadata
+  The logical structMap points "objects" to dmdSec_11, which must be ignored.
+-->
+<mets:mets xmlns:mets="http://www.loc.gov/METS/" xmlns:premis="http://www.loc.gov/premis/v3" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <mets:metsHdr CREATEDATE="2026-11-29T10:00:00" LASTMODDATE="2026-11-30T09:00:00"/>
+
+  <mets:dmdSec ID="dmdSec_1" CREATED="2026-11-29T10:00:00" STATUS="original">
+    <mets:mdWrap MDTYPE="DC">
+      <mets:xmlData>
+        <dcterms:dublincore xsi:schemaLocation="http://purl.org/dc/terms/ https://dublincore.org/schemas/xmls/qdc/2008/02/11/dcterms.xsd">
+          <dc:title>Fotografias da Faculdade</dc:title>
+          <dc:creator>Faculdade de Filosofia e Ciências</dc:creator>
+        </dcterms:dublincore>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="dmdSec_2" CREATED="2026-11-29T10:00:00" STATUS="original">
+    <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="CUSTOM">
+      <mets:xmlData>
+        <isad_levelofdescription>Série</isad_levelofdescription>
+        <isad_scopeandcontent>Fotografias de eventos acadêmicos.</isad_scopeandcontent>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+
+  <mets:dmdSec ID="dmdSec_3" CREATED="2026-11-29T10:00:01" STATUS="original-superseded" GROUPID="g-foto1-dc">
+    <mets:mdWrap MDTYPE="DC">
+      <mets:xmlData>
+        <dcterms:dublincore>
+          <dc:title>Foto 1 (antigo)</dc:title>
+        </dcterms:dublincore>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="dmdSec_4" CREATED="2026-11-29T10:00:01" STATUS="original-superseded" GROUPID="g-foto1-custom">
+    <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="CUSTOM">
+      <mets:xmlData>
+        <isad_title>Título antigo</isad_title>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+
+  <mets:dmdSec ID="dmdSec_5" CREATED="2026-11-29T10:00:02" STATUS="original">
+    <mets:mdWrap MDTYPE="DC">
+      <mets:xmlData>
+        <dcterms:dublincore>
+          <dc:title>Foto 2</dc:title>
+          <dcterms:spatial>Marília</dcterms:spatial>
+        </dcterms:dublincore>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="dmdSec_6" CREATED="2026-11-29T10:00:02" STATUS="original">
+    <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="CUSTOM">
+      <mets:xmlData>
+        <isad_generalnote>Primeira nota (perde o empate)</isad_generalnote>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+
+  <mets:dmdSec ID="dmdSec_7" CREATED="2026-11-30T09:00:00" STATUS="update" GROUPID="g-foto1-dc">
+    <mets:mdWrap MDTYPE="DC">
+      <mets:xmlData>
+        <dcterms:dublincore>
+          <dc:title>Foto 1</dc:title>
+          <dc:date>1965</dc:date>
+          <dc:subject>Formaturas</dc:subject>
+        </dcterms:dublincore>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="dmdSec_8" CREATED="2026-11-30T09:00:00" STATUS="update" GROUPID="g-foto1-custom">
+    <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="CUSTOM">
+      <mets:xmlData>
+        <isad_title>Formatura de 1965</isad_title>
+        <isad_subjectaccesspoints>Formaturas</isad_subjectaccesspoints>
+        <isad_subjectaccesspoints>Ensino superior | Universidades</isad_subjectaccesspoints>
+        <isad_placeaccesspoints>Marília</isad_placeaccesspoints>
+        <isad_eventstartdates>1965-12-10</isad_eventstartdates>
+        <isad_legacyid>123</isad_legacyid>
+        <isad_scopeandcontnt>typo in the column name</isad_scopeandcontnt>
+        <notas_internas>not an ISAD column</notas_internas>
+        <isad_generalnote>   </isad_generalnote>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+
+  <mets:dmdSec ID="dmdSec_9" CREATED="2026-11-29T10:00:02" STATUS="original">
+    <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="CUSTOM">
+      <mets:xmlData>
+        <isad_generalnote>Segunda nota (vence o empate)</isad_generalnote>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="dmdSec_10" CREATED="2026-11-30T09:00:00" STATUS="deleted">
+    <mets:mdWrap MDTYPE="DC">
+      <mets:xmlData>
+        <dcterms:dublincore>
+          <dc:title>Apagado</dc:title>
+        </dcterms:dublincore>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="dmdSec_11" CREATED="2026-12-01T00:00:00" STATUS="original">
+    <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="CUSTOM">
+      <mets:xmlData>
+        <isad_title>From the logical structMap (must be ignored)</isad_title>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+
+  <mets:amdSec ID="amdSec_1">
+    <mets:techMD ID="techMD_1">
+      <mets:mdWrap MDTYPE="PREMIS:OBJECT">
+        <mets:xmlData>
+          <premis:object xsi:type="premis:file">
+            <premis:objectIdentifier>
+              <premis:objectIdentifierType>UUID</premis:objectIdentifierType>
+              <premis:objectIdentifierValue>11111111-1111-4111-8111-111111111111</premis:objectIdentifierValue>
+            </premis:objectIdentifier>
+          </premis:object>
+        </mets:xmlData>
+      </mets:mdWrap>
+    </mets:techMD>
+  </mets:amdSec>
+  <mets:amdSec ID="amdSec_2">
+    <mets:techMD ID="techMD_2">
+      <mets:mdWrap MDTYPE="PREMIS:OBJECT">
+        <mets:xmlData>
+          <premis:object xsi:type="premis:file">
+            <premis:objectIdentifier>
+              <premis:objectIdentifierType>UUID</premis:objectIdentifierType>
+              <premis:objectIdentifierValue>22222222-2222-4222-8222-222222222222</premis:objectIdentifierValue>
+            </premis:objectIdentifier>
+          </premis:object>
+        </mets:xmlData>
+      </mets:mdWrap>
+    </mets:techMD>
+  </mets:amdSec>
+  <mets:amdSec ID="amdSec_3">
+    <mets:techMD ID="techMD_3">
+      <mets:mdWrap MDTYPE="PREMIS:OBJECT">
+        <mets:xmlData>
+          <premis:object xsi:type="premis:file">
+            <premis:objectIdentifier>
+              <premis:objectIdentifierType>UUID</premis:objectIdentifierType>
+              <premis:objectIdentifierValue>33333333-3333-4333-8333-333333333333</premis:objectIdentifierValue>
+            </premis:objectIdentifier>
+          </premis:object>
+        </mets:xmlData>
+      </mets:mdWrap>
+    </mets:techMD>
+  </mets:amdSec>
+  <mets:amdSec ID="amdSec_4">
+    <mets:techMD ID="techMD_4">
+      <mets:mdWrap MDTYPE="PREMIS:OBJECT">
+        <mets:xmlData>
+          <premis:object xsi:type="premis:file">
+            <premis:objectIdentifier>
+              <premis:objectIdentifierType>UUID</premis:objectIdentifierType>
+              <premis:objectIdentifierValue>44444444-4444-4444-8444-444444444444</premis:objectIdentifierValue>
+            </premis:objectIdentifier>
+          </premis:object>
+        </mets:xmlData>
+      </mets:mdWrap>
+    </mets:techMD>
+  </mets:amdSec>
+
+  <mets:fileSec>
+    <mets:fileGrp USE="original">
+      <mets:file ID="file-11111111-1111-4111-8111-111111111111" GROUPID="Group-11111111-1111-4111-8111-111111111111" ADMID="amdSec_1">
+        <mets:FLocat xlink:href="objects/foto1.jpg" LOCTYPE="OTHER" OTHERLOCTYPE="SYSTEM"/>
+      </mets:file>
+      <mets:file ID="file-22222222-2222-4222-8222-222222222222" GROUPID="Group-22222222-2222-4222-8222-222222222222" ADMID="amdSec_2">
+        <mets:FLocat xlink:href="objects/foto2.jpg" LOCTYPE="OTHER" OTHERLOCTYPE="SYSTEM"/>
+      </mets:file>
+      <mets:file ID="file-33333333-3333-4333-8333-333333333333" GROUPID="Group-33333333-3333-4333-8333-333333333333" ADMID="amdSec_3">
+        <mets:FLocat xlink:href="objects/sub/doc.pdf" LOCTYPE="OTHER" OTHERLOCTYPE="SYSTEM"/>
+      </mets:file>
+    </mets:fileGrp>
+    <mets:fileGrp USE="preservation">
+      <mets:file ID="file-44444444-4444-4444-8444-444444444444" GROUPID="Group-11111111-1111-4111-8111-111111111111" ADMID="amdSec_4">
+        <mets:FLocat xlink:href="objects/foto1-44444444-4444-4444-8444-444444444444.tif" LOCTYPE="OTHER" OTHERLOCTYPE="SYSTEM"/>
+      </mets:file>
+    </mets:fileGrp>
+  </mets:fileSec>
+
+  <mets:structMap TYPE="physical" ID="structMap_1" LABEL="Archivematica default">
+    <mets:div TYPE="Directory" LABEL="fotos-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa">
+      <mets:div TYPE="Directory" LABEL="objects" DMDID="dmdSec_1 dmdSec_2">
+        <mets:div LABEL="foto1.jpg" TYPE="Item" DMDID="dmdSec_3 dmdSec_4 dmdSec_7 dmdSec_8">
+          <mets:fptr FILEID="file-11111111-1111-4111-8111-111111111111"/>
+        </mets:div>
+        <mets:div LABEL="foto1-44444444-4444-4444-8444-444444444444.tif" TYPE="Item" DMDID="dmdSec_11">
+          <mets:fptr FILEID="file-44444444-4444-4444-8444-444444444444"/>
+        </mets:div>
+        <mets:div LABEL="foto2.jpg" TYPE="Item" DMDID="dmdSec_5 dmdSec_6 dmdSec_9 dmdSec_10">
+          <mets:fptr FILEID="file-22222222-2222-4222-8222-222222222222"/>
+        </mets:div>
+        <mets:div TYPE="Directory" LABEL="sub">
+          <mets:div LABEL="doc.pdf" TYPE="Item">
+            <mets:fptr FILEID="file-33333333-3333-4333-8333-333333333333"/>
+          </mets:div>
+        </mets:div>
+      </mets:div>
+    </mets:div>
+  </mets:structMap>
+  <mets:structMap TYPE="logical" ID="structMap_2" LABEL="Normative Directory Structure">
+    <mets:div TYPE="Directory" LABEL="fotos-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa">
+      <mets:div TYPE="Directory" LABEL="objects" DMDID="dmdSec_11"/>
+    </mets:div>
+  </mets:structMap>
+</mets:mets>

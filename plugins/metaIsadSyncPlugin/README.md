@@ -24,9 +24,12 @@ line validate their input but do not change any description yet.
 | `lib/metaIsadSyncVocabulary.class.php` | Controlled vocabularies of the synced fields |
 | `lib/metaIsadSyncTermStore.class.php` | Pending terms, term mappings and ignored terms |
 | `lib/metaIsadSyncChecksumStore.class.php` | METS checksums used by `--all` |
+| `lib/metaIsadSyncStorageService.class.php` | Fetches the AIP METS from the Storage Service |
+| `lib/metaIsadSyncMetsReader.class.php` | Reads the current DC and ISAD metadata of each file and of the SIP level |
 | `lib/task/metaIsadSyncInstallTask.class.php` | The `meta-isad:install` task |
 | `i18n/` | Translations: `en` and `pt_BR` |
 | `test/storeRoundTrip.php` | Round-trip test of the tables |
+| `test/metsReader.php`, `test/fixtures/` | Test of the METS reader (no database, no network) |
 | `lib/task/metaIsadSyncTask.class.php` | The `meta-isad:sync` task |
 | `bin/meta-isad` | Command line entry point that loads the task (ADR 0008) |
 | `modules/metaIsadSyncSettings/` | Settings page, administrators only: `/metaIsadSyncSettings` |

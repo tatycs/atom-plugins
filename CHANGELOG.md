@@ -37,6 +37,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `metaIsadSyncChecksumStore` and `metaIsadSyncVocabulary`, a warning on the settings page while the tables are
   missing, and `test/storeRoundTrip.php` (runs in a rolled-back transaction). Created and tested on the teaching VM.
 - ADR 0009: plugin tables without Propel.
+- metaIsadSyncPlugin METS reader: `metaIsadSyncStorageService` fetches `METS.<uuid>.xml` through the Storage Service
+  `extract_file` endpoint (AIP directory name from the package's `current_path`); `metaIsadSyncMetsReader` picks,
+  for each original file and for the SIP-level `objects` directory, the current DC and CUSTOM `dmdSec` (not
+  superseded or deleted, latest `CREATED`, later `DMDID` on a tie) and maps `isad_*` elements back to the template
+  columns, splitting `|` values and reporting unknown `isad_*` names. Test `test/metsReader.php` with the fixture
+  `test/fixtures/METS.reingested.xml` (28 checks pass).
 
 ### Fixed
 - metaIsadSyncPlugin settings page was open to anonymous users: its `security.yml` used the key `settings:` (the
