@@ -20,11 +20,13 @@
  */
 
 /**
- * Settings page (administrators only; see config/security.yml).
+ * Settings page, for administrators and the groups chosen on this page
+ * (metaIsadSyncPermissions, ADR 0011).
  *
- * Holds the Conflict rules. Term mappings and Ignored terms are added with the
- * plugin storage (handoff, next step 2). The Storage Service connection is only
- * shown, never duplicated: it belongs to arStorageServicePlugin.
+ * Holds the Conflict rules, the groups that may manage the settings and run
+ * the plugin, and the lists of Term mappings and Ignored terms. The Storage
+ * Service connection is only shown, never duplicated: it belongs to
+ * arStorageServicePlugin.
  *
  * Saving is done by SettingsEditAction (apps/qubit/modules/settings/actions/
  * editAction.class.php, AtoM v2.10.2), the same base as arStorageServicePlugin.
@@ -36,10 +38,16 @@ class metaIsadSyncSettingsIndexAction extends SettingsEditAction
         metaIsadSyncConflictRules::ON_DIFFERENT,
         metaIsadSyncConflictRules::ON_EMPTY_IN_ATOM,
         metaIsadSyncConflictRules::ON_EMPTIED_IN_METS,
+        metaIsadSyncPermissions::MANAGE,
+        metaIsadSyncPermissions::RUN,
     ];
 
     public function execute($request)
     {
+        if (!metaIsadSyncPermissions::canManage($this->getUser())) {
+            QubitAcl::forwardUnauthorized();
+        }
+
         parent::execute($request);
 
         // Read the same settings arStorageServicePlugin uses
@@ -103,8 +111,67 @@ class metaIsadSyncSettingsIndexAction extends SettingsEditAction
         }
     }
 
+    /**
+     * Group lists are stored as JSON in the setting (metaIsadSyncPermissions).
+     *
+     * @param mixed $field
+     */
+    protected function processField($field)
+    {
+        $name = $field->getName();
+
+        if (!in_array($name, [metaIsadSyncPermissions::MANAGE, metaIsadSyncPermissions::RUN], true)) {
+            parent::processField($field);
+
+            return;
+        }
+
+        if (null === $this->settings[$name]->id) {
+            $this->settings[$name]->name = $name;
+            $this->settings[$name]->sourceCulture = $this->culture;
+            $this->settings[$name]->culture = $this->culture;
+        }
+
+        // No box ticked: only administrators
+        $value = $field->getValue();
+        $groups = array_intersect(
+            array_map('intval', is_array($value) ? $value : []),
+            array_keys(metaIsadSyncPermissions::selectableGroups())
+        );
+
+        $this->settings[$name]->setValue(metaIsadSyncPermissions::encode($groups), ['sourceCulture' => true]);
+        $this->settings[$name]->save();
+    }
+
+    protected function setFormFieldDefault($name)
+    {
+        if (in_array($name, [metaIsadSyncPermissions::MANAGE, metaIsadSyncPermissions::RUN], true)) {
+            $this->form->setDefault($name, metaIsadSyncPermissions::groups($name));
+
+            return;
+        }
+
+        parent::setFormFieldDefault($name);
+    }
+
     protected function addField($name)
     {
+        if (in_array($name, [metaIsadSyncPermissions::MANAGE, metaIsadSyncPermissions::RUN], true)) {
+            $groups = metaIsadSyncPermissions::selectableGroups();
+
+            $this->form->setValidator($name, new sfValidatorChoice([
+                'choices' => array_keys($groups),
+                'multiple' => true,
+                'required' => false,
+            ]));
+            $this->form->setWidget($name, new sfWidgetFormSelectCheckbox(
+                ['choices' => $groups],
+                ['class' => 'checkbox']
+            ));
+
+            return;
+        }
+
         $labels = [
             'update' => $this->i18n->__('Update from Archivematica'),
             'keep' => $this->i18n->__('Keep AtoM value'),

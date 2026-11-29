@@ -105,6 +105,22 @@ machines used for teaching.
    #2518, which applied it to "Video do Susto". The Sync button now shows in
    the sidebar Tasks list (seen by the owner). Not yet tried: clicking it,
    Use existing term, Ignore and the settings lists.
+   Authority and role test (2026-11-29): transfer `teste-autoridade` (AIP
+   `595b87eb-…`, description "Video do Susto (teste de autoridade)" #2527) with
+   `isad.eventActors`/`eventTypes`/`eventActorHistories`/`nameAccessPoints`;
+   actor and role were pending, the owner added them (Marina Okada Ferreira
+   #2538, role "Filmagem" #2539), and the button sync (job #2541) created the
+   event, the history and the name access point. A metadata-only reingest with
+   `isad.nameAccessPoints` removed (`docs/test-data/autoridade-reingest-metadata.csv`)
+   then exposed two upstream behaviours (nested xmlData, dropped empty cells;
+   ADR 0010); after the fix and a worker restart the button sync (job #2550)
+   removed the access point and kept the event. The conflict rule "emptied in
+   Archivematica" was set to "Clear in AtoM" by the owner for this test.
+   Permissions by group (ADR 0011), the Sync progress indicator and the menu
+   entries (Admin > ISAD sync #69, Manage > Pending terms (ISAD) #70) are
+   installed on the VM; not yet seen logged in.
+   Known issue: AtoM's pt_BR translation names two event types "Produção"
+   (Creation, Manufacturing), so that value cannot be resolved reliably.
    The AtoM nginx access log stopped on 2026-11-23, so it cannot tell whether
    someone is using AtoM; ask the owner before clearing the cache.
 
@@ -119,6 +135,9 @@ machines used for teaching.
 | The DIP import has no extension point and deletes the package at the end | `qtPackageExtractorFactory::build()`, `qtPackageExtractorBase::__destruct()` (AtoM `v2.10.2`) |
 | Imported descriptions keep `objectUUID`, `aipUUID`, `relativePathWithinAip` | `qtPackageExtractorMETSArchivematicaDIP::addRelatedMetadata()` (AtoM `v2.10.2`) |
 | AtoM's CSV import fills no ISAD field by itself except publication status | Tested on AtoM `v2.10.2`: title-only ISAD CSV imported and exported |
+| Empty `metadata.csv` cells are dropped and never reach the METS | `archivematicaCreateMETSMetadataCSV.py` `parseMetadataCSV()` (`v1.18.0`); seen in a metadata reingest on the VM |
+| A metadata reingest nests `<mets:xmlData><mets:xmlData>` in the new CUSTOM `dmdSec` | `archivematicaCreateMETSReingest.py` `update_metadata_csv()` + metsrw `add_dmdsec()` (`v1.18.0`); seen on the VM |
+| A metadata reingest can be started and fed without credentials from inside the containers | SS `Package.start_reingest(pipeline, 'metadata')`; dashboard `_copy_from_transfer_sources()` and `MCPClient.approve_partial_reingest()` |
 
 ## Notes on the cloud test environment
 

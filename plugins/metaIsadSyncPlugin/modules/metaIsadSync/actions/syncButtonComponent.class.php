@@ -36,7 +36,8 @@ class metaIsadSyncSyncButtonComponent extends sfComponent
             return sfView::NONE;
         }
 
-        if (!QubitAcl::check($this->resource, 'update')) {
+        // Groups chosen by the institution (ADR 0011) and AtoM's edit permission
+        if (!metaIsadSyncPermissions::canRun($this->getUser()) || !QubitAcl::check($this->resource, 'update')) {
             return sfView::NONE;
         }
 
@@ -51,10 +52,14 @@ class metaIsadSyncSyncButtonComponent extends sfComponent
         $criteria->add(QubitJob::OBJECT_ID, $this->resource->id);
         $criteria->addDescendingOrderByColumn(QubitJob::ID);
 
+        // A running job is shown with a timer and polled until it ends
+        $this->runningJobId = null;
+
         if (null === $job = QubitJob::getOne($criteria)) {
             $this->lastSync = $this->context->i18n->__('Never');
         } elseif (QubitTerm::JOB_STATUS_IN_PROGRESS_ID == $job->statusId) {
             $this->lastSync = $this->context->i18n->__('In progress');
+            $this->runningJobId = (int) $job->id;
         } else {
             $this->lastSync = $job->completedAt;
         }

@@ -47,6 +47,7 @@
     <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="CUSTOM">
       <mets:xmlData>
         <isad_title>Título antigo</isad_title>
+        <isad_arrangement>Removed in the reingest</isad_arrangement>
       </mets:xmlData>
     </mets:mdWrap>
   </mets:dmdSec>
@@ -80,8 +81,10 @@
       </mets:xmlData>
     </mets:mdWrap>
   </mets:dmdSec>
+  <!-- A metadata reingest (Archivematica v1.18.0) nests xmlData in the new CUSTOM dmdSec -->
   <mets:dmdSec ID="dmdSec_8" CREATED="2026-11-30T09:00:00" STATUS="update" GROUPID="g-foto1-custom">
     <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="CUSTOM">
+      <mets:xmlData>
       <mets:xmlData>
         <isad_title>Formatura de 1965</isad_title>
         <isad_subjectaccesspoints>Formaturas</isad_subjectaccesspoints>
@@ -93,6 +96,7 @@
         <isad_scopeandcontent>Cerimônia | colação de grau</isad_scopeandcontent>
         <notas_internas>not an ISAD column</notas_internas>
         <isad_generalnote>   </isad_generalnote>
+      </mets:xmlData>
       </mets:xmlData>
     </mets:mdWrap>
   </mets:dmdSec>

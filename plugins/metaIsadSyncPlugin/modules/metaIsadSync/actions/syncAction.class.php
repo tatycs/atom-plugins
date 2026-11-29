@@ -34,7 +34,7 @@ class metaIsadSyncSyncAction extends sfAction
 
         $this->forward404Unless($this->resource instanceof QubitInformationObject);
 
-        if (!QubitAcl::check($this->resource, 'update')) {
+        if (!metaIsadSyncPermissions::canRun($this->getUser()) || !QubitAcl::check($this->resource, 'update')) {
             QubitAcl::forwardUnauthorized();
         }
 

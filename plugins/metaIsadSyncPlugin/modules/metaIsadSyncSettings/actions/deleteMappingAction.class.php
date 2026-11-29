@@ -20,13 +20,17 @@
  */
 
 /**
- * Removes a Term mapping (POST id; administrators only, see security.yml).
+ * Removes a Term mapping (POST id; groups allowed to manage the settings, ADR 0011).
  * The value becomes pending again at the next Sync if it is still not found.
  */
 class metaIsadSyncSettingsDeleteMappingAction extends sfAction
 {
     public function execute($request)
     {
+        if (!metaIsadSyncPermissions::canManage($this->getUser())) {
+            QubitAcl::forwardUnauthorized();
+        }
+
         metaIsadSyncWeb::requirePost($this, $request);
 
         metaIsadSyncTermStore::deleteMapping($request->getParameter('id'));

@@ -37,6 +37,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `metaIsadSyncChecksumStore` and `metaIsadSyncVocabulary`, a warning on the settings page while the tables are
   missing, and `test/storeRoundTrip.php` (runs in a rolled-back transaction). Created and tested on the teaching VM.
 - ADR 0009: plugin tables without Propel.
+- ADR 0010: removed values come from superseded dmdSecs.
+- ADR 0011: institutions choose who manages and who runs the plugin.
 - metaIsadSyncPlugin METS reader: `metaIsadSyncStorageService` fetches `METS.<uuid>.xml` through the Storage Service
   `extract_file` endpoint (AIP directory name from the package's `current_path`); `metaIsadSyncMetsReader` picks,
   for each original file and for the SIP-level `objects` directory, the current DC and CUSTOM `dmdSec` (not
@@ -70,7 +72,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 
+- metaIsadSyncPlugin permissions chosen by each institution: the settings page lists AtoM user groups that may change
+  the settings and groups that may run the plugin; administrators always can, and AtoM's own permissions still apply
+  (ADR 0011, `metaIsadSyncPermissions`, `test/permissions.php`). The Sync button shows "Syncing… m:ss" with a
+  spinner while its job runs, is disabled meanwhile, and reloads the page when the job ends (new action
+  `metaIsadSync/status`). Translations: 77 strings in `en` and `pt_BR`.
+- metaIsadSyncPlugin menu entries: `meta-isad:install` adds Admin > "ISAD sync" and Manage > "Pending terms (ISAD)"
+  to AtoM's menus (editable in Admin > Menus; existing entries are kept), and the pending terms page links to the
+  settings for users who may manage them. Before, the plugin pages were reachable only by URL.
 ### Fixed
+- metaIsadSyncPlugin read no ISAD column from a metadata reingest: Archivematica nests `<mets:xmlData>` in the new
+  CUSTOM `dmdSec`; the reader now walks through it (test fixture updated to match). A value removed in a reingest is
+  now detected by comparing with the superseded `dmdSec`, since Archivematica drops empty cells (ADR 0010); the
+  report lists removed columns. Found while removing a name access point by metadata reingest on the teaching VM.
 - The Sync button never showed on ISAD description pages: AtoM replaces the route's resource with the logged-in user
   while building the page. It is now inserted through `response.filter_content` with the description taken from the
   page's action, and placed in the sidebar Tasks list under Calculate dates, on two lines, with "Last sync: <date>"

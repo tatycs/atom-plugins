@@ -61,6 +61,22 @@
           </div>
         </div>
       </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="permissions-heading">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#permissions-collapse" aria-expanded="true" aria-controls="permissions-collapse">
+            <?php echo __('Permissions'); ?>
+          </button>
+        </h2>
+        <div id="permissions-collapse" class="accordion-collapse collapse show" aria-labelledby="permissions-heading">
+          <div class="accordion-body">
+            <p><?php echo __('Administrators can always do both. Running the plugin also needs AtoM permission to edit the description, and adding pending terms needs AtoM permission to create terms or authority records.'); ?></p>
+
+            <?php echo render_field($form->meta_isad_sync_groups_manage->label(__('Groups that can change these settings'))); ?>
+
+            <?php echo render_field($form->meta_isad_sync_groups_run->label(__('Groups that can run the plugin (Sync button, pending terms)'))->help(__('"authenticated" means every logged-in user.'))); ?>
+          </div>
+        </div>
+      </div>
     </div>
 
     <section class="actions mb-3">

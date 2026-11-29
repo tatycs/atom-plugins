@@ -47,9 +47,10 @@ class metaIsadSyncWeb
     }
 
     /**
-     * Access rule of the pending terms pages: administrators, or users who
-     * can create terms in some taxonomy or create authority records (as on
-     * AtoM's own term and authority record screens).
+     * Access rule of the pending terms pages: administrators, or users in a
+     * group allowed to run the plugin (ADR 0011) who can also create terms in
+     * some taxonomy or create authority records (as on AtoM's own term and
+     * authority record screens).
      *
      * Lives here, not in an action class, because symfony only loads the
      * file of the action being executed: an action cannot call another
@@ -61,6 +62,11 @@ class metaIsadSyncWeb
 
         if ($user->isAdministrator()) {
             return;
+        }
+
+        // Groups chosen by the institution (ADR 0011)
+        if (!metaIsadSyncPermissions::canRun($user)) {
+            QubitAcl::forwardUnauthorized();
         }
 
         foreach (array_keys(metaIsadSyncVocabulary::$TAXONOMIES) as $vocabulary) {

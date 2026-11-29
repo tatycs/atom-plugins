@@ -36,6 +36,8 @@ is stored in Admin > Jobs. Not yet tried on a real AIP.
 | `lib/metaIsadSyncRunner.class.php` | Runs a Sync over a list of AIPs (command line and job) |
 | `lib/job/metaIsadSyncJob.class.php`, `config/gearman.yml` | AtoM job behind the Sync button |
 | `lib/metaIsadSyncTermResolver.class.php` | Finds terms and authority records; creates them only from the pending terms page |
+| `lib/metaIsadSyncMenus.class.php` | Menu entries for the plugin pages, created by `meta-isad:install` |
+| `lib/metaIsadSyncPermissions.class.php` | Groups allowed to manage and to run the plugin (ADR 0011) |
 | `lib/metaIsadSyncWeb.class.php` | Helpers for the web actions (POST and CSRF check, vocabulary labels) |
 | `lib/task/metaIsadSyncInstallTask.class.php` | The `meta-isad:install` task |
 | `i18n/` | Translations: `en` and `pt_BR` |
@@ -43,6 +45,7 @@ is stored in Admin > Jobs. Not yet tried on a real AIP.
 | `test/metsReader.php`, `test/fixtures/` | Test of the METS reader (no database, no network) |
 | `test/engine.php` | Test of the sync engine (reads the database, saves nothing) |
 | `test/vocabulary.php` | Test of controlled vocabularies (rolled-back transaction, creates no term) |
+| `test/permissions.php` | Test of the group permissions |
 | `test/fields.php` | Test of languages, identifiers, events and the revision-history line |
 | `lib/task/metaIsadSyncTask.class.php` | The `meta-isad:sync` task |
 | `bin/meta-isad` | Command line entry point that loads the task (ADR 0008) |
@@ -55,8 +58,11 @@ is stored in Admin > Jobs. Not yet tried on a real AIP.
 1. Copy or link this directory to `plugins/metaIsadSyncPlugin` in the AtoM root.
 2. Enable it in Admin > Plugins.
 3. Clear the symfony cache (`php symfony cc`) when nobody is using the system.
-4. Create the plugin tables (safe to run again after an upgrade):
+4. Create the plugin tables and menu entries (safe to run again after an upgrade),
+   then clear the cache again so the menus show:
    `php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:install`
+   Menu entries: Admin > "ISAD sync" (settings) and Manage > "Pending terms
+   (ISAD)"; they can be moved, renamed or deleted in Admin > Menus.
 5. Restart the AtoM job worker (it reads the plugin's `config/gearman.yml` when
    it starts), so the Sync button can start `metaIsadSyncJob`.
 6. Optional check: `php symfony tools:run plugins/metaIsadSyncPlugin/test/storeRoundTrip.php`

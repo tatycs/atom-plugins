@@ -1,4 +1,5 @@
 # Keys are action names; "all" covers every action of the module.
+# Who may manage the settings is chosen on the settings page itself
+# (metaIsadSyncPermissions, ADR 0011); the actions check it.
 all:
   is_secure: true
-  credentials: administrator

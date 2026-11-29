@@ -84,4 +84,8 @@
 
   <?php } ?>
 
+  <?php if ($canManage) { ?>
+    <p><?php echo link_to(__('ISAD sync settings'), ['module' => 'metaIsadSyncSettings', 'action' => 'index']); ?></p>
+  <?php } ?>
+
 <?php end_slot(); ?>

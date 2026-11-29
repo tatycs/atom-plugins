@@ -2,3 +2,6 @@
 # for users who cannot edit the description.
 sync:
   is_secure: true
+
+status:
+  is_secure: true

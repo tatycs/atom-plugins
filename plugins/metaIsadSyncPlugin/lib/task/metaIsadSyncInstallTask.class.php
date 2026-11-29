@@ -49,6 +49,21 @@ class metaIsadSyncInstallTask extends arBaseTask
         if (0 < count($missing = metaIsadSyncSchema::missingTables())) {
             throw new sfException('Tables still missing: '.implode(', ', $missing));
         }
+
+        // Admin > ISAD sync and Manage > Pending terms (ISAD)
+        $menus = metaIsadSyncMenus::install();
+
+        foreach (metaIsadSyncMenus::entries() as $entry) {
+            $this->logSection('meta-isad', sprintf(
+                'menu %s: %s',
+                $entry['name'],
+                in_array($entry['name'], $menus) ? 'created' : 'already present'
+            ));
+        }
+
+        if (0 < count($menus)) {
+            $this->logSection('meta-isad', 'Clear the cache (php symfony cc) to show the new menu entries.');
+        }
     }
 
     /**
@@ -67,8 +82,10 @@ class metaIsadSyncInstallTask extends arBaseTask
         $this->briefDescription = 'Create the metaIsadSyncPlugin tables (safe to run again)';
         $this->detailedDescription = <<<'EOF'
 Creates the tables of metaIsadSyncPlugin (pending terms, term mappings, ignored
-terms and METS checksums) when they do not exist. Existing tables and rows are
-kept. Run it after installing or upgrading the plugin.
+terms and METS checksums) and its menu entries (Admin > ISAD sync, Manage >
+Pending terms (ISAD)) when they do not exist. Existing tables, rows and menu
+entries are kept. Run it after installing or upgrading the plugin, then clear
+the cache.
 EOF;
     }
 }

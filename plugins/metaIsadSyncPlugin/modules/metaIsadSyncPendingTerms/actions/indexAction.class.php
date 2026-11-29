@@ -37,6 +37,7 @@ class metaIsadSyncPendingTermsIndexAction extends sfAction
         $this->pendingTerms = [];
         $this->canCreateAny = false;
         $this->form = new sfForm();
+        $this->canManage = metaIsadSyncPermissions::canManage($this->getUser());
 
         if (0 < count($this->missingTables)) {
             return;

@@ -57,9 +57,16 @@ note column gives one note per value.
 
 ### Present and absent columns
 
-A column absent from a row's CUSTOM `dmdSec` is ignored for that row. A column
-present with an empty value is "emptied in Archivematica" for the conflict
-rules. So "Clear in AtoM" never touches fields that were not in `metadata.csv`.
+A column absent from a row's CUSTOM `dmdSec` is ignored for that row, so "Clear
+in AtoM" never touches fields that were not in `metadata.csv`. Archivematica
+drops empty cells, so a removed value shows only after a metadata reingest: an
+ISAD column that the superseded CUSTOM `dmdSec` had and the current one lacks is
+"emptied in Archivematica" for the conflict rules (ADR 0010). (A column present
+with an empty value would count the same way, but Archivematica never writes
+one.)
+
+A metadata reingest writes the new CUSTOM `dmdSec` with a nested
+`<mets:xmlData><mets:xmlData>`; the plugin reads through it.
 
 ### Source of the METS
 
@@ -182,9 +189,16 @@ already covers it.
 
 ## Settings page
 
-Administrators only. Holds the **Conflict rules**, the **Term mappings** and the
-**Ignored terms**, and shows whether AtoM's Storage Service connection
-(`storage_service_api_url` and credentials) is configured, without duplicating it.
+Holds the **Conflict rules**, the **Term mappings** and the **Ignored terms**, and
+shows whether AtoM's Storage Service connection (`storage_service_api_url` and
+credentials) is configured, without duplicating it.
+
+It also holds two lists of AtoM user groups, chosen by each institution (ADR 0011):
+groups that may change the settings and groups that may run the plugin (button,
+pending terms page, "Sync affected descriptions"). Administrators can always do
+both. Running still needs AtoM permission to edit the description, and adding a
+pending term needs AtoM permission to create terms or authority records.
+Defaults: settings for administrators; running for every logged-in user.
 
 ## Out of scope for version 1
 

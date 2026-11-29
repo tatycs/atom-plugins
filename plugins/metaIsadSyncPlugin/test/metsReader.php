@@ -68,6 +68,12 @@ $check(['Marília'] === $files[$foto1]['isad']['placeAccessPoints'], 'foto1: acc
 $check(['1965-12-10'] === $files[$foto1]['isad']['eventStartDates'], 'foto1: eventStartDates');
 $check([] === $files[$foto1]['isad']['generalNote'], 'foto1: blank column kept as [] (emptied in Archivematica)');
 $check(!isset($files[$foto1]['isad']['archivalHistory']), 'foto1: absent column not in the result');
+
+// ADR 0010: a column of the superseded dmdSec missing from the update is emptied
+$check([] === $files[$foto1]['isad']['arrangement'], 'foto1: column removed in the reingest counts as emptied');
+$check(['arrangement'] === $files[$foto1]['removedIsad'], 'foto1: removed column listed');
+$check(['Formatura de 1965'] === $files[$foto1]['isad']['title'], 'foto1: column kept in the reingest keeps the new value');
+$check([] === $files[$foto2]['removedIsad'], 'foto2: nothing removed');
 $check(['Cerimônia | colação de grau'] === $files[$foto1]['isad']['scopeAndContent'], 'foto1: "|" kept in free text');
 
 // Unknown isad_* elements reported, other custom columns ignored

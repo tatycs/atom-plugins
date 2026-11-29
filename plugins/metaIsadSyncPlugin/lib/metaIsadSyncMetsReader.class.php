@@ -219,6 +219,23 @@ class metaIsadSyncMetsReader
             ? $this->readIsad($current[self::TYPE_CUSTOM])
             : [[], []];
 
+        // ADR 0010: Archivematica drops empty metadata.csv cells, so a value
+        // removed in a metadata reingest shows only as a column that the
+        // superseded CUSTOM dmdSec had and the current one lacks. Such a column
+        // counts as emptied in Archivematica ([]), under the conflict rules.
+        $removed = [];
+        if (null !== $current[self::TYPE_CUSTOM]
+            && null !== $previous = $this->previousCustomDmdSec($div->getAttribute('DMDID'), $current[self::TYPE_CUSTOM])) {
+            list($previousIsad) = $this->readIsad($previous);
+
+            foreach (array_keys($previousIsad) as $column) {
+                if (!array_key_exists($column, $isad)) {
+                    $isad[$column] = [];
+                    $removed[] = $column;
+                }
+            }
+        }
+
         if (0 === count($dc) && 0 === count($isad) && 0 === count($unknown)) {
             return null;
         }
@@ -226,12 +243,45 @@ class metaIsadSyncMetsReader
         return [
             'dc' => $dc,
             'isad' => $isad,
+            'removedIsad' => $removed,
             'unknownIsad' => $unknown,
             'dmdSecIds' => [
                 self::TYPE_DC => null !== $current[self::TYPE_DC] ? $current[self::TYPE_DC]->getAttribute('ID') : null,
                 self::TYPE_CUSTOM => null !== $current[self::TYPE_CUSTOM] ? $current[self::TYPE_CUSTOM]->getAttribute('ID') : null,
             ],
         ];
+    }
+
+    /**
+     * The CUSTOM dmdSec the current one replaced: the most recent superseded
+     * CUSTOM dmdSec among the div's DMDIDs, created no later than the current
+     * one. Null when the current dmdSec is the first one.
+     *
+     * @return null|DOMElement
+     */
+    private function previousCustomDmdSec($dmdIds, DOMElement $current)
+    {
+        $previous = null;
+
+        foreach (preg_split('/\s+/', trim((string) $dmdIds), -1, PREG_SPLIT_NO_EMPTY) as $id) {
+            if (!isset($this->dmdSecs[$id]) || $this->dmdSecs[$id] === $current) {
+                continue;
+            }
+
+            $dmdSec = $this->dmdSecs[$id];
+
+            if ('-superseded' !== substr(strtolower($dmdSec->getAttribute('STATUS')), -11)
+                || self::TYPE_CUSTOM !== $this->dmdSecType($dmdSec)
+                || $dmdSec->getAttribute('CREATED') > $current->getAttribute('CREATED')) {
+                continue;
+            }
+
+            if (null === $previous || $dmdSec->getAttribute('CREATED') >= $previous->getAttribute('CREATED')) {
+                $previous = $dmdSec;
+            }
+        }
+
+        return $previous;
     }
 
     /**
@@ -299,7 +349,7 @@ class metaIsadSyncMetsReader
         $values = [];
         $unknown = [];
 
-        foreach ($this->xpath->query('m:mdWrap/m:xmlData/*', $dmdSec) as $element) {
+        foreach ($this->customElements($dmdSec) as $element) {
             $name = $element->localName;
 
             if (0 !== strpos(strtolower($name), metaIsadSyncFields::ELEMENT_PREFIX)) {
@@ -338,6 +388,37 @@ class metaIsadSyncMetsReader
         }
 
         return [$values, array_values(array_unique($unknown))];
+    }
+
+    /**
+     * Child elements of a CUSTOM dmdSec's xmlData.
+     *
+     * A metadata reingest in Archivematica v1.18.0 writes the new CUSTOM
+     * dmdSec with a nested <mets:xmlData><mets:xmlData>...: update_metadata_csv()
+     * (archivematicaCreateMETSReingest.py) passes the xmlData element itself to
+     * metsrw's FSEntry.add_dmdsec(), which wraps it in another xmlData. Seen on
+     * the teaching VM, 2026-11-29. Nested xmlData levels are walked through.
+     *
+     * @return DOMElement[]
+     */
+    private function customElements(DOMElement $dmdSec)
+    {
+        $elements = [];
+        $queue = iterator_to_array($this->xpath->query('m:mdWrap/m:xmlData/*', $dmdSec));
+
+        while (null !== $element = array_shift($queue)) {
+            if (self::NS_METS === $element->namespaceURI && 'xmlData' === $element->localName) {
+                foreach ($this->xpath->query('*', $element) as $child) {
+                    $queue[] = $child;
+                }
+
+                continue;
+            }
+
+            $elements[] = $element;
+        }
+
+        return $elements;
     }
 
     /**

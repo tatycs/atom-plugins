@@ -56,6 +56,9 @@ class metaIsadSyncReport
     /** @var array[] description, columns (synced columns not handled yet) */
     public $deferredColumns = [];
 
+    /** @var array[] description, columns (removed in a metadata reingest, ADR 0010) */
+    public $removedColumns = [];
+
     /** @var array[] description, elements (unknown isad_* names) */
     public $unknownElements = [];
 
@@ -161,6 +164,10 @@ class metaIsadSyncReport
         $lines[] = sprintf('Rows skipped: %d', count($this->skippedRows));
         foreach ($this->skippedRows as $entry) {
             $lines[] = sprintf('  %s (%s)', $entry['row'], $entry['reason']);
+        }
+
+        foreach ($this->removedColumns as $entry) {
+            $lines[] = sprintf('Removed in Archivematica (reingest) in [%s]: %s', $entry['description'], implode(', ', $entry['columns']));
         }
 
         foreach ($this->unknownElements as $entry) {

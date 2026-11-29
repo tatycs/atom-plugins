@@ -20,12 +20,16 @@
  */
 
 /**
- * Undoes an Ignore (POST id; administrators only, see security.yml).
+ * Undoes an Ignore (POST id; groups allowed to manage the settings, ADR 0011).
  */
 class metaIsadSyncSettingsUnignoreAction extends sfAction
 {
     public function execute($request)
     {
+        if (!metaIsadSyncPermissions::canManage($this->getUser())) {
+            QubitAcl::forwardUnauthorized();
+        }
+
         metaIsadSyncWeb::requirePost($this, $request);
 
         metaIsadSyncTermStore::unignore($request->getParameter('id'));

@@ -44,7 +44,8 @@ try {
     $user = QubitPdo::fetchColumn('SELECT id FROM user LIMIT 1');
     $user = false === $user ? null : (int) $user;
 
-    // Pending terms
+    // Pending terms (counts are relative: real pending terms may exist)
+    $base = count(metaIsadSyncTermStore::listPending());
     $first = metaIsadSyncTermStore::recordPending('subject', '  Brasilia ', $io, 'subjectAccessPoints');
     $second = metaIsadSyncTermStore::recordPending('subject', 'Brasilia', $io, 'subjectAccessPoints');
     $check($first === $second, 'same value (trimmed) gives the same pending term');
@@ -52,8 +53,8 @@ try {
     metaIsadSyncTermStore::recordPending('subject', 'Brasília', $io, 'subjectAccessPoints');
     metaIsadSyncTermStore::recordPending('place', 'Marília', $io, 'placeAccessPoints');
     $pending = count(metaIsadSyncTermStore::listPending());
-    $check(3 === $pending, 'accents keep values apart: 3 pending terms');
-    $check([$io] === metaIsadSyncTermStore::affectedDescriptionIds(), 'affected descriptions');
+    $check($base + 3 === $pending, 'accents keep values apart: 3 pending terms');
+    $check(in_array($io, metaIsadSyncTermStore::affectedDescriptionIds(), true), 'affected descriptions');
 
     // Term mappings
     metaIsadSyncTermStore::addMapping('subject', 'Brasilia', $term, $user);
@@ -83,7 +84,7 @@ try {
 
     // Re-sync of a description
     metaIsadSyncTermStore::clearOccurrences($io);
-    $check(0 === count(metaIsadSyncTermStore::listPending()), 'clearOccurrences drops orphan pending terms');
+    $check($base === count(metaIsadSyncTermStore::listPending()), 'clearOccurrences drops orphan pending terms');
 
     try {
         metaIsadSyncTermStore::recordPending('unknown', 'x', $io, 'subjectAccessPoints');

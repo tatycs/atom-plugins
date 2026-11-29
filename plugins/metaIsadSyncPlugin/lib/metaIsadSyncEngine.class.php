@@ -209,6 +209,11 @@ class metaIsadSyncEngine
             $report->unknownElements[] = ['description' => $label, 'elements' => $entry['unknownIsad']];
         }
 
+        // ADR 0010: columns removed in a metadata reingest
+        if (!empty($entry['removedIsad'])) {
+            $report->removedColumns[] = ['description' => $label, 'columns' => $entry['removedIsad']];
+        }
+
         // Specification, "Recording and reporting": one line per Sync that
         // changed the description, after the synced revisionHistory value
         if ($changed) {
