@@ -50,6 +50,20 @@ machines used for teaching.
   `SettingsEditAction` like `arStorageServicePlugin`; no table needed for them.
 - The button uses the `footer` component slot (ADR 0007).
 
+## Release 1.0.0, 2026-11-29
+
+- Version 1.0.0 closed (tag `metaIsadSyncPlugin-v1.0.0`).
+- Screens tested logged in as an administrator on the teaching VM: settings
+  page with the permissions section (defaults: no group may change settings,
+  "autenticado" may run the plugin); menu entries #69 and #70; pending terms
+  page: Use existing term ("Exercícios" → subject "Animais"), Ignore
+  ("Áudio"), both listed on the settings page and undone with Remove and Stop
+  ignoring. Both values return as pending terms at the next sync of "Audio de
+  exercício". Browser titles of the plugin pages fixed; pt_BR label changed
+  to "Termos pendentes de avaliação".
+- Not tested: permissions with a non-administrator user (skipped by the
+  owner), and the Sync button timer in the browser.
+
 ## Next steps
 
 1. ~~Scaffold `plugins/metaIsadSyncPlugin/`~~ (done, 0.1.0).

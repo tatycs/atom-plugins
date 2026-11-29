@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- metaIsadSyncPlugin version 1.0.0; `docs/HANDOFF.md` records the screens tested on the teaching VM and the
+  untested permissions check.
+
+## [metaIsadSyncPlugin 1.0.0] - 2026-11-29
+
+First release of metaIsadSyncPlugin (tag `metaIsadSyncPlugin-v1.0.0`).
+
 ### Added
 - `LICENSE` with the AGPL-3.0 text (repository creation on GitHub).
 - Initial repository layout: `plugins/`, `docs/adr/`, `README.md`, `CHANGELOG.md`, `METADOC.md`.

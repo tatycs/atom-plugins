@@ -27,7 +27,7 @@
 class metaIsadSyncPluginConfiguration extends sfPluginConfiguration
 {
     public static $summary = 'Syncs ISAD metadata from Archivematica AIP METS files to AtoM descriptions created by a DIP import.';
-    public static $version = '0.1.0';
+    public static $version = '1.0.0';
 
     public function initialize()
     {
