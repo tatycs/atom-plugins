@@ -71,6 +71,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 ### Fixed
+- The Sync button never showed on ISAD description pages: AtoM replaces the route's resource with the logged-in user
+  while building the page. It is now inserted through `response.filter_content` with the description taken from the
+  page's action, and placed in the sidebar Tasks list under Calculate dates, on two lines, with "Last sync: <date>"
+  (owner's choice; ADR 0007 rewritten). Translations: 71 strings in `en` and `pt_BR`.
 - metaIsadSyncPlugin buttons on light backgrounds (pending terms rows, Stop ignoring, Search, the Sync button outside
   the actions bar) used the dark-bar style `atom-btn-outline-light` and were invisible; they now use `atom-btn-white`.
 - Pending terms actions called a method of another action class, which symfony does not load; the access check now

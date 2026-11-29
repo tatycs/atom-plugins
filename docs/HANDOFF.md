@@ -102,8 +102,9 @@ machines used for teaching.
    Screens tested by the owner (logged in) on 2026-11-29 after three fixes
    (invisible buttons, cross-action call, `add` route): Add created the
    place "Marília" (#2517); "Sync affected descriptions" started job
-   #2518, which applied it to "Video do Susto". Not yet tried: the Sync
-   button on a description, Use existing term, Ignore and the settings lists.
+   #2518, which applied it to "Video do Susto". The Sync button now shows in
+   the sidebar Tasks list (seen by the owner). Not yet tried: clicking it,
+   Use existing term, Ignore and the settings lists.
    The AtoM nginx access log stopped on 2026-11-23, so it cannot tell whether
    someone is using AtoM; ask the owner before clearing the cache.
 

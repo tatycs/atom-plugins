@@ -1,30 +1,35 @@
+<?php // Rendered before </footer>; the script below moves the items into the sidebar "Tasks" list, next to Calculate dates ?>
 <div id="meta-isad-sync" class="container-xxl mb-3">
-  <form method="post" action="<?php echo url_for([$resource, 'module' => 'metaIsadSync', 'action' => 'sync']); ?>">
-    <?php echo $form->renderHiddenFields(); ?>
-    <?php // atom-btn-white on the light page; switched to the dark-bar style when moved into the actions bar ?>
-    <button type="submit" class="btn atom-btn-white">
-      <?php echo __('Sync ISAD metadata from Archivematica'); ?>
-    </button>
-  </form>
+  <ul class="list-unstyled mb-0">
+    <li>
+      <form method="post" class="d-inline" action="<?php echo url_for([$resource, 'module' => 'metaIsadSync', 'action' => 'sync']); ?>">
+        <?php echo $form->renderHiddenFields(); ?>
+        <?php // Two lines: the label is too long for the sidebar; the second line stays aligned with the text ?>
+        <button type="submit" class="btn btn-link atom-icon-link p-0 border-0 text-start d-inline-flex align-items-start" title="<?php echo __('Applies the ISAD metadata recorded in Archivematica to every description of this AIP. A job runs in the background; the report is in Manage jobs.'); ?>">
+          <i class="fas fa-fw fa-sync-alt me-1 mt-1" aria-hidden="true"></i><span><?php echo __('Sync ISAD metadata'); ?><br><?php echo __('from Archivematica'); ?></span>
+        </button>
+      </form>
+    </li>
+    <li>
+      <i class="fas fa-fw fa-clock me-1 text-muted" aria-hidden="true"></i><?php echo __('Last sync:'); ?> <?php echo $lastSync; ?>
+    </li>
+  </ul>
 </div>
 
-<?php // Move the button next to the description actions (Edit, Delete, ...) when they are on the page ?>
 <script <?php echo sfConfig::get('csp_nonce', ''); ?>>
   (function () {
     var box = document.getElementById('meta-isad-sync');
-    var actions = document.querySelector('#main-column ul.actions');
+    var calculateDates = document.querySelector('#action-icons a[href$="/calculateDates"]');
+    var tasks = calculateDates ? calculateDates.closest('ul') : null;
 
-    if (!box || !actions) {
+    // Without AtoM's Tasks list the items stay above the footer
+    if (!box || !tasks) {
       return;
     }
 
-    var item = document.createElement('li');
-    var form = box.querySelector('form');
-    var button = form.querySelector('button');
-    form.classList.add('d-inline');
-    button.classList.replace('atom-btn-white', 'atom-btn-outline-light');
-    item.appendChild(form);
-    actions.appendChild(item);
+    Array.prototype.slice.call(box.querySelectorAll('ul > li')).forEach(function (item) {
+      tasks.appendChild(item);
+    });
     box.remove();
   })();
 </script>

@@ -20,7 +20,7 @@ is stored in Admin > Jobs. Not yet tried on a real AIP.
 
 | Path | Contents |
 |---|---|
-| `config/metaIsadSyncPluginConfiguration.class.php` | Summary and version for Admin > Plugins; enables the modules; adds the Sync button slot (ADR 0007) |
+| `config/metaIsadSyncPluginConfiguration.class.php` | Summary and version for Admin > Plugins; enables the modules; inserts the Sync button into description pages (ADR 0007) |
 | `lib/metaIsadSyncFields.class.php` | The 44 synced and 12 excluded ISAD template columns; METS element name mapping |
 | `lib/metaIsadSyncConflictRules.class.php` | The three conflict rules, their defaults and command line overrides |
 | `lib/metaIsadSyncAip.class.php` | AIP UUID of a description (`aipUUID` property) |

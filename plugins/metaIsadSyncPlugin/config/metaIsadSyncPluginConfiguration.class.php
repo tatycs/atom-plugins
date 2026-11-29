@@ -41,59 +41,75 @@ class metaIsadSyncPluginConfiguration extends sfPluginConfiguration
         sfConfig::set('sf_enabled_modules', $enabledModules);
 
         // AtoM's description templates have no extension point for action
-        // buttons, so the Sync button is rendered through the "footer"
-        // component slot (apps/qubit/templates/_footer.php, AtoM v2.10.2) and
-        // moved next to the description actions by the component itself.
+        // buttons (ADR 0007). The Sync button is inserted into the finished
+        // HTML page, before </footer>, and moved next to the description
+        // actions by its own script. AtoM itself uses response.filter_content
+        // the same way (sfEacPlugin indexAction, v2.10.2).
         //
-        // "view.configure_format" cannot be used: it fires before
-        // sfPHPView::configure(), whose compiled view.yml resets the slot
-        // (apps/qubit/config/view.yml declares "footer: []").
-        // "template.filter_parameters" fires when the action template is
-        // rendered, after configure() and before the layout calls
-        // get_component_slot('footer').
-        $this->dispatcher->connect('template.filter_parameters', [$this, 'addSyncButtonSlot']);
+        // A first version filled the "footer" component slot from
+        // template.filter_parameters; it worked on some pages but never on
+        // ISAD description pages (tested on the teaching VM, 2026-11-29).
+        $this->dispatcher->connect('response.filter_content', [$this, 'insertSyncButton']);
     }
 
     /**
-     * Listener for "template.filter_parameters" (sfViewParameterHolder::toArray(),
-     * symfony 1.4). Returns the parameters unchanged.
+     * Listener for "response.filter_content" (sfResponse::sendContent(),
+     * symfony 1.4). Returns the content with the Sync button added, or
+     * unchanged.
      *
-     * The slot is added to full-page "index" views when no other plugin uses it;
-     * the component decides whether the current resource is a description
-     * created by a DIP import.
+     * Only full HTML pages of a description are touched; the syncButton
+     * component decides whether the description was created by a DIP import
+     * and whether the user can edit it, and renders nothing otherwise.
      *
-     * @param array $parameters
+     * @param string $content
      *
-     * @return array
+     * @return string
      */
-    public function addSyncButtonSlot(sfEvent $event, $parameters)
+    public function insertSyncButton(sfEvent $event, $content)
     {
         if (!sfContext::hasInstance()) {
-            return $parameters;
+            return $content;
+        }
+
+        $response = $event->getSubject();
+
+        if (!$response instanceof sfWebResponse
+            || 200 !== (int) $response->getStatusCode()
+            || false === stripos((string) $response->getContentType(), 'text/html')
+            || false === $position = strripos((string) $content, '</footer>')) {
+            return $content;
         }
 
         $context = sfContext::getInstance();
 
-        if (!$context->has('view_instance')) {
-            return $parameters;
+        // The description comes from the page's action ($this->resource in
+        // InformationObjectIndexAction), not from the route: AtoM reuses the
+        // matched route object when it generates other links (such as the
+        // user menu), which replaces the route's resource before the page is
+        // sent (seen on the teaching VM: QubitUser on description pages).
+        $resource = null;
+        $entry = $context->getActionStack()->getLastEntry();
+
+        if (null !== $entry && null !== $action = $entry->getActionInstance()) {
+            $resource = $action->getVar('resource');
         }
 
-        $view = $context->get('view_instance');
-
-        if (!$view instanceof sfPHPView || $view instanceof sfPartialView || 'index' !== $view->getActionName()) {
-            return $parameters;
+        if (!$resource instanceof QubitInformationObject) {
+            return $content;
         }
 
-        if (!in_array($context->getRequest()->getRequestFormat(), [null, 'html'], true)) {
-            return $parameters;
+        try {
+            $context->getConfiguration()->loadHelpers(['Partial']);
+            $button = get_component('metaIsadSync', 'syncButton', ['resource' => $resource]);
+        } catch (Exception $e) {
+            // Never break a description page because of the button
+            return $content;
         }
 
-        $slot = $view->getComponentSlot('footer');
-
-        if (empty($slot[0])) {
-            $view->setComponentSlot('footer', 'metaIsadSync', 'syncButton');
+        if ('' === trim((string) $button)) {
+            return $content;
         }
 
-        return $parameters;
+        return substr_replace($content, $button, $position, 0);
     }
 }

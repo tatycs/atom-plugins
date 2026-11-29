@@ -20,31 +20,32 @@
  */
 
 /**
- * Sync button, rendered through the "footer" component slot
- * (metaIsadSyncPluginConfiguration::addSyncButtonSlot()).
+ * Sync button, inserted into description pages by
+ * metaIsadSyncPluginConfiguration::insertSyncButton(), which passes the
+ * page's description as "resource".
  *
- * Renders nothing unless the current page shows a description created by a
- * DIP import and the user can edit it (specification, section "Triggers").
+ * Renders nothing unless the description was created by a DIP import and the
+ * user can edit it (specification, section "Triggers").
  */
 class metaIsadSyncSyncButtonComponent extends sfComponent
 {
     public function execute($request)
     {
-        $route = $request->getAttribute('sf_route');
-
-        if (!isset($route->resource) || !$route->resource instanceof QubitInformationObject) {
+        if (!isset($this->resource) || !$this->resource instanceof QubitInformationObject) {
             return sfView::NONE;
         }
-
-        $this->resource = $route->resource;
 
         if (!QubitAcl::check($this->resource, 'update')) {
             return sfView::NONE;
         }
 
-        if (null === metaIsadSyncAip::getAipUuid($this->resource)) {
+        if (null === $aipUuid = metaIsadSyncAip::getAipUuid($this->resource)) {
             return sfView::NONE;
         }
+
+        // Shown like "Last run" of AtoM's Calculate dates task
+        $syncedAt = 0 < count(metaIsadSyncSchema::missingTables()) ? null : metaIsadSyncChecksumStore::syncedAt($aipUuid);
+        $this->lastSync = null !== $syncedAt ? $syncedAt : $this->context->i18n->__('Never');
 
         // Gives the POST a CSRF token when AtoM has one configured
         $this->form = new sfForm();
