@@ -1,10 +1,12 @@
 # Roadmap
 
 ## Version 1
-- ISAD(G) descriptive metadata sent from Archivematica (`isad.*` columns in
-  `metadata.csv`, named after AtoM's ISAD CSV template) applied to the
-  descriptions created by the DIP import.
+- `metaIsadSyncPlugin`: ISAD(G) descriptive metadata sent from Archivematica
+  (`isad.*` columns in `metadata.csv`) synced to the descriptions created by the
+  DIP import. Specification: `docs/specs/metaIsadSyncPlugin-v1.md`.
 
 ## Later versions
-- Support for AtoM's other CSV templates (for example RAD, DACS, and others
-  listed in AtoM's CSV import documentation and CSV templates page).
+- Per-field conflict rules.
+- Translations (cultures other than the description's source culture).
+- Support for AtoM's other CSV templates (for example RAD, DACS, and others listed
+  in AtoM's CSV import documentation and CSV templates page).

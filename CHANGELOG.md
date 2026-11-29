@@ -14,3 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `GLOSSARY.md` with the terms AIP METS, DIP import, ISAD column, ISAD metadata and Sync.
 - Glossary terms Conflict, Conflict rule, Pending term, Term mapping and Ignored term.
 - `ROADMAP.md`: version 1 targets ISAD(G); AtoM's other CSV templates are deferred.
+- Specification `docs/specs/metaIsadSyncPlugin-v1.md`, agreed in the grilling session.
+- ADR 0003: Dublin Core prevails over ISAD.
+- ADR 0004: level of description always follows `isad.levelOfDescription`.
+- ADR 0005: controlled vocabularies are never created automatically.
+- ADR 0006: term mappings stay in the plugin.
+
+### Changed
+- `ROADMAP.md` lists per-field conflict rules and translations as later work.
