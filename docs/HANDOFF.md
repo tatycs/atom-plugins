@@ -99,8 +99,13 @@ machines used for teaching.
    saved values were checked in the database. Findings: `language` takes
    AtoM's two-letter codes (`pt`, `pt_BR`), so ISO 639-2 `por` is reported as
    invalid; an ISAD value is not reported when a Dublin Core value prevails.
-   Not yet tried: the web pages logged in (pending terms, mappings), the Sync
-   button and the job run from the web.
+   Screens tested by the owner (logged in) on 2026-11-29 after three fixes
+   (invisible buttons, cross-action call, `add` route): Add created the
+   place "Marília" (#2517); "Sync affected descriptions" started job
+   #2518, which applied it to "Video do Susto". Not yet tried: the Sync
+   button on a description, Use existing term, Ignore and the settings lists.
+   The AtoM nginx access log stopped on 2026-11-23, so it cannot tell whether
+   someone is using AtoM; ask the owner before clearing the cache.
 
 ## Upstream facts verified in code (useful while implementing)
 

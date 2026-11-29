@@ -26,7 +26,7 @@ class metaIsadSyncPendingTermsIgnoreAction extends sfAction
 {
     public function execute($request)
     {
-        metaIsadSyncPendingTermsIndexAction::checkAccess();
+        metaIsadSyncWeb::checkPendingTermsAccess();
         metaIsadSyncWeb::requirePost($this, $request);
 
         $row = metaIsadSyncTermStore::getPending($request->getParameter('id'));

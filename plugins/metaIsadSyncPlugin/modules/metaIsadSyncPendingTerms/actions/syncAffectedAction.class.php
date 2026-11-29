@@ -28,7 +28,7 @@ class metaIsadSyncPendingTermsSyncAffectedAction extends sfAction
 {
     public function execute($request)
     {
-        metaIsadSyncPendingTermsIndexAction::checkAccess();
+        metaIsadSyncWeb::checkPendingTermsAccess();
         metaIsadSyncWeb::requirePost($this, $request);
 
         $aipUuids = [];

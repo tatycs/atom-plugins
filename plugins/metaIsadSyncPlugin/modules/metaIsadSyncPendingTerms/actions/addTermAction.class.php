@@ -20,15 +20,18 @@
  */
 
 /**
+ * Named addTerm, not add: AtoM's route "add" (/:module/add) sends every
+ * "add" action to "edit" (apps/qubit/config/routing.yml, v2.10.2).
+ *
  * "Add" (POST id) and "Add all" (POST all=1): creates the term or authority
  * record of Pending terms the user is allowed to create. The value then
  * resolves by name at the next Sync.
  */
-class metaIsadSyncPendingTermsAddAction extends sfAction
+class metaIsadSyncPendingTermsAddTermAction extends sfAction
 {
     public function execute($request)
     {
-        metaIsadSyncPendingTermsIndexAction::checkAccess();
+        metaIsadSyncWeb::checkPendingTermsAccess();
         metaIsadSyncWeb::requirePost($this, $request);
 
         $i18n = $this->context->i18n;

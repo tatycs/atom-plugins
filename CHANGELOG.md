@@ -71,6 +71,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 ### Fixed
+- metaIsadSyncPlugin buttons on light backgrounds (pending terms rows, Stop ignoring, Search, the Sync button outside
+  the actions bar) used the dark-bar style `atom-btn-outline-light` and were invisible; they now use `atom-btn-white`.
+- Pending terms actions called a method of another action class, which symfony does not load; the access check now
+  lives in `metaIsadSyncWeb`.
+- The Add action is now `addTerm`: AtoM's route `add` (`/:module/add`) sent it to `edit`, giving "page not found".
+  All plugin URLs were then checked to reach their actions. Found while testing the screens on the teaching VM.
 - Event descriptions in the report no longer show a double space when the event has no actor.
 - metaIsadSyncPlugin settings page was open to anonymous users: its `security.yml` used the key `settings:` (the
   action name in `arStorageServicePlugin`) instead of `all:`. Found on the teaching VM before any setting was saved.

@@ -14,7 +14,7 @@
     <input type="hidden" name="id" value="<?php echo $pending['id']; ?>">
     <div class="input-group">
       <input type="text" name="q" class="form-control" value="<?php echo $query; ?>" placeholder="<?php echo __('Search'); ?>" aria-label="<?php echo __('Search'); ?>">
-      <button type="submit" class="btn atom-btn-outline-light"><?php echo __('Search'); ?></button>
+      <button type="submit" class="btn atom-btn-white"><?php echo __('Search'); ?></button>
     </div>
   </form>
 

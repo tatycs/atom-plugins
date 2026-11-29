@@ -48,17 +48,17 @@
               <td>
                 <div class="d-flex flex-wrap gap-2">
                   <?php if ($term['canCreate']) { ?>
-                    <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncPendingTerms', 'action' => 'add']); ?>">
+                    <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncPendingTerms', 'action' => 'addTerm']); ?>">
                       <?php echo $form->renderHiddenFields(); ?>
                       <input type="hidden" name="id" value="<?php echo $term['id']; ?>">
-                      <button type="submit" class="btn btn-sm atom-btn-outline-light"><?php echo __('Add'); ?></button>
+                      <button type="submit" class="btn btn-sm atom-btn-white"><?php echo __('Add'); ?></button>
                     </form>
                   <?php } ?>
-                  <?php echo link_to(__('Use existing term'), ['module' => 'metaIsadSyncPendingTerms', 'action' => 'map', 'id' => $term['id']], ['class' => 'btn btn-sm atom-btn-outline-light']); ?>
+                  <?php echo link_to(__('Use existing term'), ['module' => 'metaIsadSyncPendingTerms', 'action' => 'map', 'id' => $term['id']], ['class' => 'btn btn-sm atom-btn-white']); ?>
                   <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncPendingTerms', 'action' => 'ignore']); ?>">
                     <?php echo $form->renderHiddenFields(); ?>
                     <input type="hidden" name="id" value="<?php echo $term['id']; ?>">
-                    <button type="submit" class="btn btn-sm atom-btn-outline-light"><?php echo __('Ignore'); ?></button>
+                    <button type="submit" class="btn btn-sm atom-btn-white"><?php echo __('Ignore'); ?></button>
                   </form>
                 </div>
               </td>
@@ -70,7 +70,7 @@
 
     <section class="actions mb-3 d-flex flex-wrap gap-2">
       <?php if ($canCreateAny) { ?>
-        <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncPendingTerms', 'action' => 'add']); ?>">
+        <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncPendingTerms', 'action' => 'addTerm']); ?>">
           <?php echo $form->renderHiddenFields(); ?>
           <input type="hidden" name="all" value="1">
           <button type="submit" class="btn atom-btn-outline-light"><?php echo __('Add all'); ?></button>

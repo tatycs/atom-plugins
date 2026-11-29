@@ -28,7 +28,7 @@ class metaIsadSyncPendingTermsMapAction extends sfAction
 {
     public function execute($request)
     {
-        metaIsadSyncPendingTermsIndexAction::checkAccess();
+        metaIsadSyncWeb::checkPendingTermsAccess();
 
         $this->pending = metaIsadSyncTermStore::getPending($request->getParameter('id'));
         $this->forward404Unless(null !== $this->pending);

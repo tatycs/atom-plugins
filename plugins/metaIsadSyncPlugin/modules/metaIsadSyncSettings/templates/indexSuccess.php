@@ -125,7 +125,7 @@
                 <form method="post" action="<?php echo url_for(['module' => 'metaIsadSyncSettings', 'action' => 'unignore']); ?>">
                   <?php echo $listForm->renderHiddenFields(); ?>
                   <input type="hidden" name="id" value="<?php echo $ignored['id']; ?>">
-                  <button type="submit" class="btn btn-sm atom-btn-outline-light"><?php echo __('Stop ignoring'); ?></button>
+                  <button type="submit" class="btn btn-sm atom-btn-white"><?php echo __('Stop ignoring'); ?></button>
                 </form>
               </td>
             </tr>

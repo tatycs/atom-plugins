@@ -31,7 +31,7 @@ class metaIsadSyncPendingTermsIndexAction extends sfAction
 
     public function execute($request)
     {
-        self::checkAccess();
+        metaIsadSyncWeb::checkPendingTermsAccess();
 
         $this->missingTables = metaIsadSyncSchema::missingTables();
         $this->pendingTerms = [];
@@ -66,26 +66,5 @@ class metaIsadSyncPendingTermsIndexAction extends sfAction
                 'canCreate' => $canCreate,
             ];
         }
-    }
-
-    /**
-     * Same rule as AtoM's term and authority record creation screens: the
-     * user can create terms in some taxonomy or create authority records.
-     */
-    public static function checkAccess()
-    {
-        $user = sfContext::getInstance()->getUser();
-
-        if ($user->isAdministrator()) {
-            return;
-        }
-
-        foreach (metaIsadSyncVocabulary::$TAXONOMIES as $vocabulary => $taxonomyId) {
-            if (metaIsadSyncTermResolver::canCreate($vocabulary)) {
-                return;
-            }
-        }
-
-        QubitAcl::forwardUnauthorized();
     }
 }
