@@ -151,12 +151,15 @@ $io = $newDescription([]);
 $report = new metaIsadSyncReport('test', 'test', $defaults);
 (new metaIsadSyncEngine($defaults, 'test'))->applyEntry($io, [
     'dc' => [],
-    'isad' => ['generalNote' => ['Nota A', 'Nota B'], 'eventDates' => ['1965']],
+    'isad' => ['generalNote' => ['Nota A', 'Nota B']],
     'unknownIsad' => [],
 ], $report);
 $check(metaIsadSyncReport::FILLED === $outcomes($report)['generalNote'], 'notes filled');
 $check(['Nota A', 'Nota B'] === $report->fields[0]['new'], 'one note per value');
-$check(['eventDates'] === $report->deferredColumns[0]['columns'], 'event columns reported as not synced yet');
+
+// Every synced column of the specification is handled
+$unsupported = array_diff(metaIsadSyncFields::$SYNCED, metaIsadSyncFieldMap::supportedColumns());
+$check(0 === count($unsupported), 'all 44 synced columns handled'.(count($unsupported) ? ': missing '.implode(', ', $unsupported) : ''));
 
 // Full run, dry: fixture METS for an AIP without descriptions
 $report = (new metaIsadSyncEngine($defaults, 'test', true))->syncAip(

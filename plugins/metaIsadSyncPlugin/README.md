@@ -8,13 +8,12 @@ Targets AtoM 2.10 and Archivematica 1.18. License: AGPL-3.0-or-later.
 
 ## Status
 
-Work in progress. The command line syncs free-text columns, notes and
-controlled vocabularies (access points, level of description, description
-status, level of detail) under the conflict rules; unknown values go to the
-pending terms page (`--dry-run` shows the report without saving). Events,
-languages, alternative identifiers, the revision-history line, the AtoM job and
-the Sync button are not finished yet; columns not synced yet are listed in the
-report.
+Work in progress. The command line syncs all 44 ISAD columns under the conflict
+rules (free text, notes, access points and other controlled vocabularies,
+languages and scripts, alternative identifiers, events, actor histories) and
+appends a line to the revision history; unknown values go to the pending terms
+page (`--dry-run` shows the report without saving). The AtoM job, the Sync
+button and "Sync affected descriptions" are not finished yet.
 
 ## Layout
 
@@ -41,6 +40,7 @@ report.
 | `test/metsReader.php`, `test/fixtures/` | Test of the METS reader (no database, no network) |
 | `test/engine.php` | Test of the sync engine (reads the database, saves nothing) |
 | `test/vocabulary.php` | Test of controlled vocabularies (rolled-back transaction, creates no term) |
+| `test/fields.php` | Test of languages, identifiers, events and the revision-history line |
 | `lib/task/metaIsadSyncTask.class.php` | The `meta-isad:sync` task |
 | `bin/meta-isad` | Command line entry point that loads the task (ADR 0008) |
 | `modules/metaIsadSyncSettings/` | Settings page, administrators only: `/metaIsadSyncSettings` |

@@ -123,11 +123,55 @@ class metaIsadSyncFieldMap
     public static $DC_TO_LIST = [
         'subject' => 'subjectAccessPoints',
         'coverage' => 'placeAccessPoints',
+        // AtoM's DIP import keeps only the last dc:language
+        'language' => 'language',
     ];
+
+    /**
+     * Code columns => "language" (ISO 639) or "script" (ISO 15924), stored as
+     * serialized QubitProperty rows named after the column and validated
+     * against sfCultureInfo, as AtoM's CSV import does
+     * (QubitFlatfileImport::storeLanguageSerializedProperty(), v2.10.2).
+     *
+     * @var array<string, string>
+     */
+    public static $CODES = [
+        'language' => 'language',
+        'languageOfDescription' => 'language',
+        'script' => 'script',
+        'scriptOfDescription' => 'script',
+    ];
+
+    /**
+     * Event columns, read in parallel by position
+     * (csvImportBaseTask::importEvents(), v2.10.2).
+     *
+     * @var string[]
+     */
+    public static $EVENT_COLUMNS = [
+        'eventActors', 'eventActorHistories', 'eventTypes', 'eventDates',
+        'eventStartDates', 'eventEndDates',
+    ];
+
+    /**
+     * Alternative identifiers and their labels: QubitProperty rows with scope
+     * "alternativeIdentifiers", name = label, value = identifier
+     * (csvImportBaseTask::setAlternativeIdentifiers(), v2.10.2).
+     *
+     * @var string[]
+     */
+    public static $ALTERNATIVE_IDENTIFIER_COLUMNS = ['alternativeIdentifiers', 'alternativeIdentifierLabels'];
+
+    public const ALTERNATIVE_IDENTIFIER_SCOPE = 'alternativeIdentifiers';
 
     public static function isText($column)
     {
         return isset(self::$TEXT[$column]);
+    }
+
+    public static function isCode($column)
+    {
+        return isset(self::$CODES[$column]);
     }
 
     public static function isVocabulary($column)
@@ -174,7 +218,10 @@ class metaIsadSyncFieldMap
             array_keys(self::notes()),
             self::$TERM_ACCESS_POINTS,
             [self::NAME_ACCESS_POINTS],
-            array_keys(self::$TERM_FIELDS)
+            array_keys(self::$TERM_FIELDS),
+            array_keys(self::$CODES),
+            self::$EVENT_COLUMNS,
+            self::$ALTERNATIVE_IDENTIFIER_COLUMNS
         );
     }
 

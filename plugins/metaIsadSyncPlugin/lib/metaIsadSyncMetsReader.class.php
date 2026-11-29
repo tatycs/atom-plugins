@@ -316,7 +316,9 @@ class metaIsadSyncMetsReader
                 $values[$column] = [];
             }
 
-            if (metaIsadSyncFields::isMultiValued($column)) {
+            if (metaIsadSyncFields::isAligned($column)) {
+                $parts = self::splitAligned($element->textContent);
+            } elseif (metaIsadSyncFields::isMultiValued($column)) {
                 $parts = self::splitValues([$element->textContent]);
             } else {
                 $value = trim(str_replace("\r\n", "\n", $element->textContent));
@@ -328,7 +330,36 @@ class metaIsadSyncMetsReader
             }
         }
 
+        // An aligned column whose positions are all empty is "emptied"
+        foreach ($values as $column => $parts) {
+            if (metaIsadSyncFields::isAligned($column) && '' === implode('', $parts)) {
+                $values[$column] = [];
+            }
+        }
+
         return [$values, array_values(array_unique($unknown))];
+    }
+
+    /**
+     * Splits an aligned column value on "|", trimming each position and
+     * keeping empty positions as "" (the literal "NULL" counts as empty, as in
+     * AtoM's CSV import). A blank value gives no position.
+     *
+     * @param string $value
+     *
+     * @return string[]
+     */
+    public static function splitAligned($value)
+    {
+        if ('' === trim((string) $value)) {
+            return [];
+        }
+
+        return array_map(function ($part) {
+            $part = trim($part);
+
+            return 'NULL' === $part ? '' : $part;
+        }, explode('|', (string) $value));
     }
 
     /**

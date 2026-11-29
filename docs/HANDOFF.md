@@ -71,9 +71,12 @@ machines used for teaching.
      tried there): controlled vocabularies, pending terms, pending terms page,
      mapping and ignored lists on the settings page. "Sync affected
      descriptions" needs the AtoM job and comes with part 3.
-   - Part 3: events, languages and scripts, alternative identifiers,
-     `eventActorHistories`, revision-history line, AtoM job and report, Sync
-     button.
+   - ~~Part 3a~~ (done, tested with unsaved descriptions; actor checks skipped,
+     the VM has no authority record): events, languages and scripts,
+     alternative identifiers, `eventActorHistories`, revision-history line.
+     All 44 columns handled.
+   - Part 3b: AtoM job and report in Admin > Jobs, Sync button, "Sync affected
+     descriptions" on the pending terms page.
    The code after step 2 is not yet copied to the plugin on the VM.
 5. Tests on the teaching machines with a real AIP whose `metadata.csv` has `dc.*`
    and `isad.*` columns.

@@ -74,9 +74,28 @@ class metaIsadSyncFields
         'languageOfDescription', 'scriptOfDescription',
     ];
 
+    /**
+     * List columns read in parallel by position (events, alternative
+     * identifiers with their labels): empty positions are kept as "" so the
+     * columns stay aligned, as in AtoM's CSV import
+     * (csvImportBaseTask::importEvents(), setAlternativeIdentifiers()).
+     *
+     * @var string[]
+     */
+    public static $ALIGNED = [
+        'alternativeIdentifiers', 'alternativeIdentifierLabels', 'eventActors',
+        'eventActorHistories', 'eventTypes', 'eventDates', 'eventStartDates',
+        'eventEndDates',
+    ];
+
     public static function isMultiValued($column)
     {
         return in_array($column, self::$MULTI_VALUED, true);
+    }
+
+    public static function isAligned($column)
+    {
+        return in_array($column, self::$ALIGNED, true);
     }
 
     /**

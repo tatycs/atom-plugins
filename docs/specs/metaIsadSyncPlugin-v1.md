@@ -187,14 +187,32 @@ Administrators only. Holds the **Conflict rules**, the **Term mappings** and the
 - Translations (cultures other than the source culture).
 - AtoM CSV templates other than ISAD (see `ROADMAP.md`).
 
+## Events, identifiers and codes
+
+- Event columns are read in parallel by position, keeping empty positions
+  (`Ana||Bia`); `NULL` counts as empty and a missing type means creation, as in
+  AtoM's CSV import. Events are compared as a set of (type, actor, date, start
+  date, end date). "Update from Archivematica" replaces the description's events
+  with the expected ones; when the row has `dc:creator` or `dc:date`, AtoM's
+  creation events are left alone and ISAD creation events are left out. An event
+  whose type or actor is pending is not created.
+- `alternativeIdentifiers` and `alternativeIdentifierLabels` are compared as
+  (label, identifier) pairs; different counts are reported and skipped.
+- A valid `dc:language` prevails over `language`; AtoM's DIP import keeps only
+  the last one.
+
 ## Fields with special handling
 
 - `revisionHistory`: the synced value is applied first (following the
-  **Conflict rules**); the plugin's own line is appended afterwards.
+  **Conflict rules**); the plugin's own line is appended afterwards. Lines
+  matching `Updated via Archivematica sync on YYYY-MM-DD by <user>` are left
+  out when comparing and kept after the synced value, so the plugin's own
+  lines never cause a conflict.
 - `eventActorHistories`: updates the history of an authority record that already
   exists, following the **Conflict rules**; authority records are never created
   (ADR 0005). The authority record is shared, so an update changes the history shown
-  for every description linked to it.
+  for every description linked to it. An empty position does not clear a
+  history.
 
 ## Known upstream behaviour to document for users
 

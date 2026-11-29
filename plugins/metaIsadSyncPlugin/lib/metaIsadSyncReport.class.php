@@ -47,6 +47,9 @@ class metaIsadSyncReport
     /** @var array[] description, field, value, reason */
     public $invalidValues = [];
 
+    /** @var array[] description, field, value, reason (valid values left out on purpose) */
+    public $ignoredValues = [];
+
     /** @var array[] description, field, vocabulary, value (values not found in AtoM) */
     public $pendingTerms = [];
 
@@ -149,6 +152,10 @@ class metaIsadSyncReport
         $lines[] = sprintf('Invalid values: %d', count($this->invalidValues));
         foreach ($this->invalidValues as $entry) {
             $lines[] = sprintf('  [%s] %s: "%s" (%s)', $entry['description'], $entry['field'], $entry['value'], $entry['reason']);
+        }
+
+        foreach ($this->ignoredValues as $entry) {
+            $lines[] = sprintf('Left out in [%s] %s: "%s" (%s)', $entry['description'], $entry['field'], $entry['value'], $entry['reason']);
         }
 
         $lines[] = sprintf('Rows skipped: %d', count($this->skippedRows));

@@ -54,6 +54,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   existing term (suggestions ignoring case and accents) and Ignore; the settings page lists term mappings and ignored
   terms with Remove and Stop ignoring. Translations extended to 58 strings in `en` and `pt_BR`. Test
   `test/vocabulary.php` (19 checks pass on the teaching VM).
+- metaIsadSyncPlugin sync engine, third part (a): languages and scripts (validated ISO 639 / ISO 15924 codes,
+  `dc:language` precedence), alternative identifiers with labels, events (types, actors, dates; Dublin Core creation
+  event precedence; invalid dates reported), actor histories, and the revision-history line ("Updated via Archivematica
+  sync on <date> by <user>"), whose earlier occurrences are ignored when comparing. All 44 synced columns are now
+  handled. The METS reader keeps empty positions in aligned columns (events, alternative identifiers). Test
+  `test/fields.php` passes on the teaching VM (actor checks skipped: no authority record there).
 
 ### Fixed
 - metaIsadSyncPlugin settings page was open to anonymous users: its `security.yml` used the key `settings:` (the
