@@ -66,7 +66,9 @@ $check(
 );
 $check(['Marília'] === $files[$foto1]['isad']['placeAccessPoints'], 'foto1: accents kept');
 $check(['1965-12-10'] === $files[$foto1]['isad']['eventStartDates'], 'foto1: eventStartDates');
-$check(!isset($files[$foto1]['isad']['generalNote']), 'foto1: blank value dropped');
+$check([] === $files[$foto1]['isad']['generalNote'], 'foto1: blank column kept as [] (emptied in Archivematica)');
+$check(!isset($files[$foto1]['isad']['archivalHistory']), 'foto1: absent column not in the result');
+$check(['Cerimônia | colação de grau'] === $files[$foto1]['isad']['scopeAndContent'], 'foto1: "|" kept in free text');
 
 // Unknown isad_* elements reported, other custom columns ignored
 $unknown = $files[$foto1]['unknownIsad'];

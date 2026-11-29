@@ -22,13 +22,15 @@
 /**
  * Command line Sync (specification, section "Triggers").
  *
- *   php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync \n *       --user=<user> (--aip=<uuid> | --slug=<slug> | --all)
+ *   php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync \
+ *       --user=<user> (--aip=<uuid> | --slug=<slug> | --all) [--dry-run]
  *
  * AtoM's own "symfony" script does not discover tasks of plugins enabled in
  * Admin > Plugins; bin/meta-isad does (ADR 0008).
  *
- * Scaffold: resolves and validates the options, then stops. The sync engine
- * is added in the handoff's next step 4.
+ * Each AIP's METS is read from the Storage Service and applied by
+ * metaIsadSyncEngine; the report is printed. With --all, AIPs whose METS
+ * checksum did not change since the last Sync are skipped.
  */
 class metaIsadSyncTask extends arBaseTask
 {
@@ -83,16 +85,51 @@ class metaIsadSyncTask extends arBaseTask
             ));
         }
 
+        $dryRun = !empty($options['dry-run']);
+
         $this->logSection('meta-isad', sprintf(
-            'User "%s"; %d AIP(s): %s',
+            'User "%s"; %d AIP(s)%s',
             $user->username,
             count($aipUuids),
-            implode(', ', $aipUuids)
+            $dryRun ? '; dry run, nothing is saved' : ''
         ));
 
-        $this->logSection('meta-isad', 'The sync engine is not implemented yet; nothing was changed.', null, 'ERROR');
+        if (0 < count(metaIsadSyncSchema::missingTables())) {
+            throw new sfException('Plugin tables missing; run meta-isad:install first.');
+        }
 
-        return 1;
+        $engine = new metaIsadSyncEngine($rules, $user->username, $dryRun);
+        $failed = 0;
+
+        foreach ($aipUuids as $aipUuid) {
+            try {
+                $mets = (new metaIsadSyncStorageService())->fetchAipMets($aipUuid);
+            } catch (Exception $e) {
+                $this->logSection('meta-isad', sprintf('AIP %s: %s', $aipUuid, $e->getMessage()), null, 'ERROR');
+                ++$failed;
+
+                continue;
+            }
+
+            // --all skips AIPs whose METS did not change since the last Sync
+            if (!empty($options['all']) && metaIsadSyncChecksumStore::isUnchanged($aipUuid, $mets)) {
+                $this->logSection('meta-isad', sprintf('AIP %s: METS unchanged, skipped', $aipUuid));
+
+                continue;
+            }
+
+            $report = $engine->syncAip($aipUuid, $mets);
+
+            echo $report->toText();
+
+            if (0 < count($report->errors)) {
+                ++$failed;
+            } elseif (!$dryRun) {
+                metaIsadSyncChecksumStore::set($aipUuid, $mets);
+            }
+        }
+
+        return 0 === $failed ? 0 : 1;
     }
 
     /**
@@ -111,6 +148,7 @@ class metaIsadSyncTask extends arBaseTask
             new sfCommandOption('on-different', null, sfCommandOption::PARAMETER_REQUIRED, 'Override for this run: update|keep'),
             new sfCommandOption('on-empty-in-atom', null, sfCommandOption::PARAMETER_REQUIRED, 'Override for this run: fill|skip'),
             new sfCommandOption('on-emptied-in-mets', null, sfCommandOption::PARAMETER_REQUIRED, 'Override for this run: clear|keep'),
+            new sfCommandOption('dry-run', null, sfCommandOption::PARAMETER_NONE, 'Show the report without saving anything'),
         ]);
 
         $this->namespace = 'meta-isad';
@@ -158,22 +196,7 @@ EOF;
             return [$uuid];
         }
 
-        // --all: every AIP UUID stored by a DIP import
-        $sql = 'SELECT DISTINCT i18n.value
-            FROM '.QubitProperty::TABLE_NAME.' p
-            JOIN '.QubitPropertyI18n::TABLE_NAME.' i18n
-              ON i18n.id = p.id AND i18n.culture = p.source_culture
-            JOIN '.QubitInformationObject::TABLE_NAME.' io ON io.id = p.object_id
-            WHERE p.name = ?';
-
-        $uuids = [];
-
-        foreach (QubitPdo::fetchAll($sql, [metaIsadSyncAip::AIP_UUID_PROPERTY], ['fetchMode' => PDO::FETCH_COLUMN]) as $value) {
-            if (metaIsadSyncAip::isUuid($value)) {
-                $uuids[strtolower($value)] = true;
-            }
-        }
-
-        return array_keys($uuids);
+        // --all: every AIP known from DIP imports
+        return metaIsadSyncAip::getAllAipUuids();
     }
 }

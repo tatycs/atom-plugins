@@ -286,6 +286,12 @@ class metaIsadSyncMetsReader
      * ISAD template column => values, and the isad_* element names that are
      * not synced columns (typos or excluded columns, for the report).
      *
+     * A column present with only blank values maps to [] ("emptied in
+     * Archivematica"); a column absent from the dmdSec is not in the result,
+     * so the conflict rule for emptied values never touches it. List columns
+     * (metaIsadSyncFields::$MULTI_VALUED) are split on "|"; free-text columns
+     * keep it.
+     *
      * @return array{0: array<string, string[]>, 1: string[]}
      */
     private function readIsad(DOMElement $dmdSec)
@@ -306,8 +312,19 @@ class metaIsadSyncMetsReader
                 continue;
             }
 
-            foreach (self::splitValues([$element->textContent]) as $value) {
-                $values[$column][] = $value;
+            if (!isset($values[$column])) {
+                $values[$column] = [];
+            }
+
+            if (metaIsadSyncFields::isMultiValued($column)) {
+                $parts = self::splitValues([$element->textContent]);
+            } else {
+                $value = trim(str_replace("\r\n", "\n", $element->textContent));
+                $parts = '' === $value ? [] : [$value];
+            }
+
+            foreach ($parts as $part) {
+                $values[$column][] = $part;
             }
         }
 

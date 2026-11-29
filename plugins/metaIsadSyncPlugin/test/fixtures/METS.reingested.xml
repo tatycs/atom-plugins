@@ -90,6 +90,7 @@
         <isad_eventstartdates>1965-12-10</isad_eventstartdates>
         <isad_legacyid>123</isad_legacyid>
         <isad_scopeandcontnt>typo in the column name</isad_scopeandcontnt>
+        <isad_scopeandcontent>Cerimônia | colação de grau</isad_scopeandcontent>
         <notas_internas>not an ISAD column</notas_internas>
         <isad_generalnote>   </isad_generalnote>
       </mets:xmlData>

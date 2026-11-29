@@ -34,6 +34,11 @@ class metaIsadSyncAip
     /**
      * AIP UUID of a description, or null when it was not created by a DIP import.
      *
+     * File-level descriptions carry the "aipUUID" property; the intermediate
+     * description created from the SIP-level dmdSec has no properties, only a
+     * relation of type AIP_RELATION_ID to the QubitAip record
+     * (qtPackageExtractorMETSArchivematicaDIP::getParentForFileGrp(), v2.10.2).
+     *
      * @return null|string
      */
     public static function getAipUuid(QubitInformationObject $resource)
@@ -44,13 +49,105 @@ class metaIsadSyncAip
 
         $property = QubitProperty::getOneByObjectIdAndName($resource->id, self::AIP_UUID_PROPERTY);
 
-        if (null === $property) {
-            return null;
+        if (null !== $property) {
+            $uuid = trim((string) $property->getValue(['sourceCulture' => true]));
+
+            return self::isUuid($uuid) ? strtolower($uuid) : null;
         }
 
-        $uuid = trim((string) $property->getValue(['sourceCulture' => true]));
+        $uuid = QubitPdo::fetchColumn(
+            'SELECT a.uuid FROM '.QubitRelation::TABLE_NAME.' r
+            JOIN '.QubitAip::TABLE_NAME.' a ON a.id = r.subject_id
+            WHERE r.object_id = ? AND r.type_id = ?
+            LIMIT 1',
+            [$resource->id, QubitTerm::AIP_RELATION_ID]
+        );
 
-        return self::isUuid($uuid) ? strtolower($uuid) : null;
+        return false !== $uuid && self::isUuid($uuid) ? strtolower($uuid) : null;
+    }
+
+    /**
+     * Descriptions created from an AIP by a DIP import.
+     *
+     * @return array{files: array<string, int>, sipLevel: null|int}
+     *                files: objectUUID => description id;
+     *                sipLevel: id of the intermediate description, if any
+     */
+    public static function getDescriptions($aipUuid)
+    {
+        $aipUuid = strtolower($aipUuid);
+        $files = [];
+
+        $rows = QubitPdo::fetchAll(
+            'SELECT o.object_id, LOWER(oi.value) AS object_uuid
+            FROM '.QubitProperty::TABLE_NAME.' a
+            JOIN '.QubitPropertyI18n::TABLE_NAME.' ai ON ai.id = a.id AND ai.culture = a.source_culture
+            JOIN '.QubitProperty::TABLE_NAME.' o ON o.object_id = a.object_id AND o.name = ?
+            JOIN '.QubitPropertyI18n::TABLE_NAME.' oi ON oi.id = o.id AND oi.culture = o.source_culture
+            JOIN '.QubitInformationObject::TABLE_NAME.' io ON io.id = a.object_id
+            WHERE a.name = ? AND LOWER(ai.value) = ?',
+            [self::OBJECT_UUID_PROPERTY, self::AIP_UUID_PROPERTY, $aipUuid],
+            ['fetchMode' => PDO::FETCH_ASSOC]
+        );
+
+        foreach ($rows as $row) {
+            if (self::isUuid($row['object_uuid'])) {
+                $files[$row['object_uuid']] = (int) $row['object_id'];
+            }
+        }
+
+        // Related to the AIP record but without an objectUUID: the intermediate
+        // description created from the SIP-level dmdSec
+        $sipLevel = QubitPdo::fetchColumn(
+            'SELECT r.object_id FROM '.QubitRelation::TABLE_NAME.' r
+            JOIN '.QubitAip::TABLE_NAME.' a ON a.id = r.subject_id
+            JOIN '.QubitInformationObject::TABLE_NAME.' io ON io.id = r.object_id
+            LEFT JOIN '.QubitProperty::TABLE_NAME.' p ON p.object_id = r.object_id AND p.name = ?
+            WHERE r.type_id = ? AND LOWER(a.uuid) = ? AND p.id IS NULL
+            ORDER BY r.object_id
+            LIMIT 1',
+            [self::OBJECT_UUID_PROPERTY, QubitTerm::AIP_RELATION_ID, $aipUuid]
+        );
+
+        return [
+            'files' => $files,
+            'sipLevel' => false === $sipLevel ? null : (int) $sipLevel,
+        ];
+    }
+
+    /**
+     * Every AIP UUID known from DIP imports (properties and AIP records).
+     *
+     * @return string[]
+     */
+    public static function getAllAipUuids()
+    {
+        $values = array_merge(
+            QubitPdo::fetchAll(
+                'SELECT DISTINCT i18n.value FROM '.QubitProperty::TABLE_NAME.' p
+                JOIN '.QubitPropertyI18n::TABLE_NAME.' i18n ON i18n.id = p.id AND i18n.culture = p.source_culture
+                JOIN '.QubitInformationObject::TABLE_NAME.' io ON io.id = p.object_id
+                WHERE p.name = ?',
+                [self::AIP_UUID_PROPERTY],
+                ['fetchMode' => PDO::FETCH_COLUMN]
+            ),
+            QubitPdo::fetchAll(
+                'SELECT DISTINCT a.uuid FROM '.QubitAip::TABLE_NAME.' a
+                JOIN '.QubitRelation::TABLE_NAME.' r ON r.subject_id = a.id AND r.type_id = ?',
+                [QubitTerm::AIP_RELATION_ID],
+                ['fetchMode' => PDO::FETCH_COLUMN]
+            )
+        );
+
+        $uuids = [];
+
+        foreach ($values as $value) {
+            if (self::isUuid($value)) {
+                $uuids[strtolower($value)] = true;
+            }
+        }
+
+        return array_keys($uuids);
     }
 
     public static function isUuid($value)

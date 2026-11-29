@@ -42,13 +42,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   for each original file and for the SIP-level `objects` directory, the current DC and CUSTOM `dmdSec` (not
   superseded or deleted, latest `CREATED`, later `DMDID` on a tie) and maps `isad_*` elements back to the template
   columns, splitting `|` values and reporting unknown `isad_*` names. Test `test/metsReader.php` with the fixture
-  `test/fixtures/METS.reingested.xml` (28 checks pass).
+  `test/fixtures/METS.reingested.xml` (31 checks pass).
+- metaIsadSyncPlugin sync engine, first part: `metaIsadSyncEngine` applies free-text columns and notes under the
+  conflict rules, with Dublin Core precedence (ADR 0003); `metaIsadSyncFieldMap` (column to AtoM field, after AtoM's
+  CSV import and DIP import); `metaIsadSyncReport` (changes, conflicts kept, skipped rows, unknown and not yet synced
+  columns). `meta-isad:sync` now syncs, with `--dry-run`. Test `test/engine.php` (33 checks pass on the teaching VM).
 
 ### Fixed
 - metaIsadSyncPlugin settings page was open to anonymous users: its `security.yml` used the key `settings:` (the
   action name in `arStorageServicePlugin`) instead of `all:`. Found on the teaching VM before any setting was saved.
 
 ### Changed
+- The METS reader splits `|` only in list columns, as AtoM's CSV import does, and keeps a present but empty column as
+  "emptied in Archivematica" while ignoring absent columns. Specification updated accordingly.
+- The intermediate (SIP-level) description is found through its AIP relation, since the DIP import gives it no
+  `aipUUID` property; the Sync button and `--all` use the same rule.
 - Specification: named the three command line overrides (`--on-different`, `--on-empty-in-atom`, `--on-emptied-in-mets`).
 - `docs/HANDOFF.md`: teaching environment confirmed (AtoM `v2.10.2`, Archivematica `v1.18.0`); next step 1 done.
 - `ROADMAP.md` lists per-field conflict rules and translations as later work.

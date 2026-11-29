@@ -60,6 +60,26 @@ class metaIsadSyncFields
     ];
 
     /**
+     * Columns that hold lists, split on "|" like AtoM's CSV import does
+     * ("arrayColumns", "languageMap" and "scriptMap" of csvImportTask,
+     * v2.10.2). Other columns are free text and keep any "|" they contain.
+     *
+     * @var string[]
+     */
+    public static $MULTI_VALUED = [
+        'alternativeIdentifiers', 'alternativeIdentifierLabels',
+        'subjectAccessPoints', 'placeAccessPoints', 'nameAccessPoints',
+        'genreAccessPoints', 'eventActors', 'eventActorHistories', 'eventTypes',
+        'eventDates', 'eventStartDates', 'eventEndDates', 'language', 'script',
+        'languageOfDescription', 'scriptOfDescription',
+    ];
+
+    public static function isMultiValued($column)
+    {
+        return in_array($column, self::$MULTI_VALUED, true);
+    }
+
+    /**
      * Template column for a CUSTOM dmdSec element name, or null when the
      * element is not a synced ISAD column.
      *

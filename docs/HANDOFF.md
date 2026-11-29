@@ -64,6 +64,15 @@ machines used for teaching.
    (`original`, `update`, `*-superseded`, `deleted`).
 4. Sync engine applying the precedence, conflict rules and controlled-vocabulary
    rules of the specification; revision-history line; report stored as an AtoM job.
+   In three parts:
+   - ~~Part 1~~ (done, tested with unsaved descriptions and a dry run): free-text
+     columns, notes, conflict rules, DC precedence, `--dry-run`.
+   - Part 2: controlled vocabularies (access points, level of description,
+     description status, level of detail) and pending terms; pending terms page.
+   - Part 3: events, languages and scripts, alternative identifiers,
+     `eventActorHistories`, revision-history line, AtoM job and report, Sync
+     button.
+   The code after step 2 is not yet copied to the plugin on the VM.
 5. Tests on the teaching machines with a real AIP whose `metadata.csv` has `dc.*`
    and `isad.*` columns.
 

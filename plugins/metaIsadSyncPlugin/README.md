@@ -8,9 +8,11 @@ Targets AtoM 2.10 and Archivematica 1.18. License: AGPL-3.0-or-later.
 
 ## Status
 
-Version 0.1.0 is a scaffold. The settings page saves the conflict rules and the
-plugin tables exist; the Sync button, the pending terms page and the command
-line validate their input but do not change any description yet.
+Work in progress. The command line syncs free-text columns and notes under the
+conflict rules (`--dry-run` shows the report without saving). Controlled
+vocabularies, events, languages, the revision-history line, the AtoM job and
+the Sync button are not finished yet; columns not synced yet are listed in the
+report.
 
 ## Layout
 
@@ -26,10 +28,14 @@ line validate their input but do not change any description yet.
 | `lib/metaIsadSyncChecksumStore.class.php` | METS checksums used by `--all` |
 | `lib/metaIsadSyncStorageService.class.php` | Fetches the AIP METS from the Storage Service |
 | `lib/metaIsadSyncMetsReader.class.php` | Reads the current DC and ISAD metadata of each file and of the SIP level |
+| `lib/metaIsadSyncFieldMap.class.php` | ISAD column to AtoM field, and the Dublin Core elements that prevail |
+| `lib/metaIsadSyncEngine.class.php` | Applies a METS to the descriptions of an AIP under the conflict rules |
+| `lib/metaIsadSyncReport.class.php` | Result of a Sync |
 | `lib/task/metaIsadSyncInstallTask.class.php` | The `meta-isad:install` task |
 | `i18n/` | Translations: `en` and `pt_BR` |
 | `test/storeRoundTrip.php` | Round-trip test of the tables |
 | `test/metsReader.php`, `test/fixtures/` | Test of the METS reader (no database, no network) |
+| `test/engine.php` | Test of the sync engine (reads the database, saves nothing) |
 | `lib/task/metaIsadSyncTask.class.php` | The `meta-isad:sync` task |
 | `bin/meta-isad` | Command line entry point that loads the task (ADR 0008) |
 | `modules/metaIsadSyncSettings/` | Settings page, administrators only: `/metaIsadSyncSettings` |
@@ -57,5 +63,6 @@ php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=<atom-user> -
 php plugins/metaIsadSyncPlugin/bin/meta-isad help meta-isad:sync
 ```
 
-Options `--on-different=update|keep`, `--on-empty-in-atom=fill|skip` and
+Add `--dry-run` to see the report without saving anything. Options
+`--on-different=update|keep`, `--on-empty-in-atom=fill|skip` and
 `--on-emptied-in-mets=clear|keep` override the settings page for one run.

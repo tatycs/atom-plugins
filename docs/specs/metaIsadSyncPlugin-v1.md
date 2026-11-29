@@ -50,6 +50,16 @@ physicalObjectName, physicalObjectLocation, physicalObjectType.
 
 Both forms are accepted: a repeated column (one METS element per value, as
 Archivematica writes it) and `|`-separated values (AtoM's template convention).
+As in AtoM's CSV import, `|` splits only list columns (access points, event
+columns, alternative identifiers, languages and scripts); free-text columns
+keep it. A repeated free-text column is joined with line breaks; a repeated
+note column gives one note per value.
+
+### Present and absent columns
+
+A column absent from a row's CUSTOM `dmdSec` is ignored for that row. A column
+present with an empty value is "emptied in Archivematica" for the conflict
+rules. So "Clear in AtoM" never touches fields that were not in `metadata.csv`.
 
 ### Source of the METS
 
@@ -66,9 +76,12 @@ The same levels where AtoM applies Dublin Core in a DIP import:
 - the intermediate description created from the SIP-level row (`objects/`), which
   AtoM only creates when the DIP has no arrangement (physical structMap).
 
-Descriptions are matched through the `objectUUID` and `aipUUID` properties stored
-by the DIP import. A `metadata.csv` row whose file has no AtoM description is
-skipped and reported.
+File-level descriptions are matched through the `objectUUID` and `aipUUID`
+properties stored by the DIP import. The intermediate description has no
+properties; it is matched through its relation of type `AIP_RELATION_ID` to the
+AIP record (`qtPackageExtractorMETSArchivematicaDIP::getParentForFileGrp()`).
+A `metadata.csv` row whose file has no AtoM description is skipped and
+reported.
 
 ## Precedence
 
@@ -136,7 +149,8 @@ already covers it.
 - **Command line**: `--aip=<UUID>`, `--slug=<slug>` (the AIP of that description)
   or `--all` (every imported AIP, for cron). With `--all`, a stored checksum of each
   processed METS lets unchanged AIPs be skipped. `--user=<AtoM user>` is required;
-  cron uses a dedicated service user.
+  cron uses a dedicated service user. `--dry-run` prints the report without
+  saving anything.
 
 ## Recording and reporting
 
