@@ -65,9 +65,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   pending terms page start it; command line runs are also stored in Admin > Jobs. `metaIsadSyncRunner` is shared by
   the command line and the job. Translations extended to 67 strings in `en` and `pt_BR`.
 - `docs/test-data/`: sample `metadata.csv` with `dc.*` and `isad.*` columns for the real-AIP test, and what to expect.
+- `docs/test-data/exercicio04-metadata.csv`: the `metadata.csv` used in the first real-AIP test on the teaching VM
+  (copy of the owner's `exercicio 04` transfer); results recorded in `docs/HANDOFF.md`.
+
 
 
 ### Fixed
+- Event descriptions in the report no longer show a double space when the event has no actor.
 - metaIsadSyncPlugin settings page was open to anonymous users: its `security.yml` used the key `settings:` (the
   action name in `arStorageServicePlugin`) instead of `all:`. Found on the teaching VM before any setting was saved.
 

@@ -712,13 +712,17 @@ class metaIsadSyncEngine
             $actor = null === $event['actorId'] ? null : QubitActor::getById($event['actorId']);
             $dates = trim($event['startDate'].' / '.$event['endDate'], ' /');
 
-            return trim(sprintf(
-                '%s: %s %s %s',
+            $parts = array_filter([
+                null === $actor ? '' : (string) $actor->getAuthorizedFormOfName(['cultureFallback' => true]),
+                (string) $event['date'],
+                '' === $dates ? '' : '('.$dates.')',
+            ], 'strlen');
+
+            return sprintf(
+                '%s: %s',
                 null === $type ? '#'.$event['typeId'] : $type->getName(['cultureFallback' => true]),
-                null === $actor ? '' : $actor->getAuthorizedFormOfName(['cultureFallback' => true]),
-                $event['date'],
-                '' === $dates ? '' : '('.$dates.')'
-            ));
+                implode(' ', $parts)
+            );
         }, $events);
     }
 

@@ -1,5 +1,13 @@
 # Test data for step 5
 
+`exercicio04-metadata.csv` is the file used in the first real-AIP test
+(2026-11-29): the owner's `exercicio 04` transfer with `isad.*` columns and a
+row for `objects/`. Results are in `docs/HANDOFF.md`. Language codes must be
+the ones AtoM uses (`pt`, `en`, `pt_BR`); ISO 639-2 codes such as `por` are
+reported as invalid.
+
+## Generic sample
+
 `metadata.csv` is a sample for a real Archivematica transfer with three files
 in `objects/`: put any two images named `foto1.jpg` and `foto2.jpg` next to a
 `metadata/` folder holding this file, as Archivematica expects

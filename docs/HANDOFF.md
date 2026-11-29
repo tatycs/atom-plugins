@@ -86,9 +86,21 @@ machines used for teaching.
    error (messages in pt_BR); plugin pages ask anonymous users to log in; no
    PHP errors. Test jobs #2459 and #2460 remain in Admin > Jobs. Not checked:
    the pages as a logged-in user, and any Sync of a real AIP.
-5. Tests on the teaching machines with a real AIP whose `metadata.csv` has
-   `dc.*` and `isad.*` columns: `docs/test-data/` has a sample `metadata.csv`
-   and what to expect.
+5. ~~Tests with a real AIP~~ (done 2026-11-29, command line). Parent
+   description "Teste metaIsadSyncPlugin" (#2461, slug
+   `teste-metaisadsyncplugin`) created in AtoM; a copy of the owner's
+   `exercicio 04` transfer (`teste-metaIsadSync` in a transfer source location, original
+   untouched) with `docs/test-data/exercicio04-metadata.csv` was started
+   through the dashboard's internal `create_package` (processing config
+   `atom`, access system ID = that slug); AIP
+   `be56d8e8-77df-4487-bf57-79dcb3c7159f` stored, DIP imported by AtoM job
+   #2462 (5 descriptions). Dry run, real run (16 changes, 3 pending terms,
+   2 invalid values) and a second run (0 changes) behaved as expected; the
+   saved values were checked in the database. Findings: `language` takes
+   AtoM's two-letter codes (`pt`, `pt_BR`), so ISO 639-2 `por` is reported as
+   invalid; an ISAD value is not reported when a Dublin Core value prevails.
+   Not yet tried: the web pages logged in (pending terms, mappings), the Sync
+   button and the job run from the web.
 
 ## Upstream facts verified in code (useful while implementing)
 
