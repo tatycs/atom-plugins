@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - ADR 0005: controlled vocabularies are never created automatically.
 - ADR 0006: term mappings stay in the plugin.
 - `docs/decisions/2026-11-29-grilling-metaIsadSyncPlugin.md`: record of the 48 questions and answers of the grilling session.
-- `docs/HANDOFF.md`: state of the work and next steps for the session on the owner's computer.
+- `docs/HANDOFF.md`: state of the work and next steps for the session on the owner's computer; links to the grilling record.
 
 ### Changed
 - `ROADMAP.md` lists per-field conflict rules and translations as later work.

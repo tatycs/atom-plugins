@@ -10,6 +10,8 @@ machines used for teaching.
 - ADRs 0001–0006 in `docs/adr/`.
 - Agreed specification of the first plugin:
   `docs/specs/metaIsadSyncPlugin-v1.md`. No open questions.
+- Questions and answers behind it:
+  `docs/decisions/2026-11-29-grilling-metaIsadSyncPlugin.md`.
 - No plugin code yet.
 
 ## Before starting
