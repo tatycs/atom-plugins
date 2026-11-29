@@ -8,9 +8,9 @@ Targets AtoM 2.10 and Archivematica 1.18. License: AGPL-3.0-or-later.
 
 ## Status
 
-Version 0.1.0 is a scaffold. The settings page saves the conflict rules; the
-Sync button, the pending terms page and the command line validate their input
-but do not change any description yet.
+Version 0.1.0 is a scaffold. The settings page saves the conflict rules and the
+plugin tables exist; the Sync button, the pending terms page and the command
+line validate their input but do not change any description yet.
 
 ## Layout
 
@@ -20,6 +20,13 @@ but do not change any description yet.
 | `lib/metaIsadSyncFields.class.php` | The 44 synced and 12 excluded ISAD template columns; METS element name mapping |
 | `lib/metaIsadSyncConflictRules.class.php` | The three conflict rules, their defaults and command line overrides |
 | `lib/metaIsadSyncAip.class.php` | AIP UUID of a description (`aipUUID` property) |
+| `lib/metaIsadSyncSchema.class.php` | The plugin tables (ADR 0009) |
+| `lib/metaIsadSyncVocabulary.class.php` | Controlled vocabularies of the synced fields |
+| `lib/metaIsadSyncTermStore.class.php` | Pending terms, term mappings and ignored terms |
+| `lib/metaIsadSyncChecksumStore.class.php` | METS checksums used by `--all` |
+| `lib/task/metaIsadSyncInstallTask.class.php` | The `meta-isad:install` task |
+| `i18n/` | Translations: `en` and `pt_BR` |
+| `test/storeRoundTrip.php` | Round-trip test of the tables |
 | `lib/task/metaIsadSyncTask.class.php` | The `meta-isad:sync` task |
 | `bin/meta-isad` | Command line entry point that loads the task (ADR 0008) |
 | `modules/metaIsadSyncSettings/` | Settings page, administrators only: `/metaIsadSyncSettings` |
@@ -31,6 +38,9 @@ but do not change any description yet.
 1. Copy or link this directory to `plugins/metaIsadSyncPlugin` in the AtoM root.
 2. Enable it in Admin > Plugins.
 3. Clear the symfony cache (`php symfony cc`) when nobody is using the system.
+4. Create the plugin tables (safe to run again after an upgrade):
+   `php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:install`
+5. Optional check: `php symfony tools:run plugins/metaIsadSyncPlugin/test/storeRoundTrip.php`
 
 ## Command line
 

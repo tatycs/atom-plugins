@@ -14,6 +14,14 @@
 
 <?php slot('content'); ?>
 
+  <?php if (0 < count($missingTables)) { ?>
+    <div class="alert alert-danger" role="alert">
+      <?php echo __('The plugin tables are missing. Ask a system administrator to run: %1%', [
+          '%1%' => '<code>php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:install</code>',
+      ]); ?>
+    </div>
+  <?php } ?>
+
   <div class="alert <?php echo ('' !== $storageService['url'] && $storageService['apiKeySet']) ? 'alert-info' : 'alert-warning'; ?>" role="alert">
     <?php if ('' !== $storageService['url'] && $storageService['apiKeySet']) { ?>
       <?php echo __('Storage Service connection: %1% (user "%2%").', [

@@ -27,8 +27,9 @@
  * config/ProjectConfiguration.class.php (sfSymfonyCommandApplication::loadTasks(),
  * symfony 1.4); plugins enabled in Admin > Plugins are loaded only by the
  * application configuration (sfPluginAdminPluginConfiguration, AtoM v2.10.2).
- * This script is AtoM's "symfony" script plus the plugin's task:
+ * This script is AtoM's "symfony" script plus the plugin's tasks:
  *
+ *   php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:install
  *   php plugins/metaIsadSyncPlugin/bin/meta-isad meta-isad:sync --user=<user> --aip=<uuid>
  *   php plugins/metaIsadSyncPlugin/bin/meta-isad help meta-isad:sync
  */
@@ -49,8 +50,11 @@ class metaIsadSyncCommandApplication extends sfSymfonyCommandApplication
         // Core, project and ProjectConfiguration plugin tasks (loads arBaseTask)
         parent::loadTasks($configuration);
 
-        // Declared classes are registered by sfCommandApplication::run()
-        require_once dirname(__DIR__).'/lib/task/metaIsadSyncTask.class.php';
+        // The plugin's tasks; declared classes are registered by
+        // sfCommandApplication::run()
+        foreach (glob(dirname(__DIR__).'/lib/task/*Task.class.php') as $file) {
+            require_once $file;
+        }
     }
 }
 

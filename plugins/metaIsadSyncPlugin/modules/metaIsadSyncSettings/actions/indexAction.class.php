@@ -50,6 +50,9 @@ class metaIsadSyncSettingsIndexAction extends SettingsEditAction
             'username' => $this->readSetting('storage_service_username'),
             'apiKeySet' => '' !== $this->readSetting('storage_service_api_key'),
         ];
+
+        // Plugin tables are created by meta-isad:install (ADR 0009)
+        $this->missingTables = metaIsadSyncSchema::missingTables();
     }
 
     private function readSetting($name)

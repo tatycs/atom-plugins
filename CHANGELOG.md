@@ -32,6 +32,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - metaIsadSyncPlugin translations in `i18n/en/messages.xml` and `i18n/pt_BR/messages.xml` (XLIFF, same format as
   AtoM's plugins), covering the 20 interface strings; checked on the teaching VM in both cultures.
 - `GLOSSARY.md`: Brazilian Portuguese equivalents of the domain terms, used by the translations.
+- metaIsadSyncPlugin storage: five `meta_isad_sync_*` tables (pending terms and their descriptions, term mappings,
+  ignored terms, METS checksums), the idempotent task `meta-isad:install`, access classes `metaIsadSyncTermStore`,
+  `metaIsadSyncChecksumStore` and `metaIsadSyncVocabulary`, a warning on the settings page while the tables are
+  missing, and `test/storeRoundTrip.php` (runs in a rolled-back transaction). Created and tested on the teaching VM.
+- ADR 0009: plugin tables without Propel.
 
 ### Fixed
 - metaIsadSyncPlugin settings page was open to anonymous users: its `security.yml` used the key `settings:` (the

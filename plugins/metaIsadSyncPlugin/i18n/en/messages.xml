@@ -73,14 +73,18 @@
         <target>The Storage Service connection is not configured. The Sync reads the AIP METS through it.</target>
       </trans-unit>
       <trans-unit id="18">
+        <source>The plugin tables are missing. Ask a system administrator to run: %1%</source>
+        <target>The plugin tables are missing. Ask a system administrator to run: %1%</target>
+      </trans-unit>
+      <trans-unit id="19">
         <source>There are no pending terms.</source>
         <target>There are no pending terms.</target>
       </trans-unit>
-      <trans-unit id="19">
+      <trans-unit id="20">
         <source>Update from Archivematica</source>
         <target>Update from Archivematica</target>
       </trans-unit>
-      <trans-unit id="20">
+      <trans-unit id="21">
         <source>Values differ</source>
         <target>Values differ</target>
       </trans-unit>

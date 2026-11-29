@@ -51,11 +51,11 @@ machines used for teaching.
 ## Next steps
 
 1. ~~Scaffold `plugins/metaIsadSyncPlugin/`~~ (done, 0.1.0).
-2. Plugin storage (tables) for pending terms, term mappings, ignored terms and
-   the METS checksums used by `--all`. AtoM plugins with tables
-   (`qbAclPlugin`, `qtAccessionPlugin`) use `config/schema.yml` with Propel.
-   Before step 2, install 0.1.0 on the teaching VM (after a Hyper-V checkpoint)
-   and check the settings page, the button and `meta-isad:sync`.
+2. ~~Plugin storage~~ (done): five `meta_isad_sync_*` tables created by
+   `meta-isad:install` (ADR 0009), created on the teaching VM; round-trip test
+   `test/storeRoundTrip.php` passes there. The tables are still empty. The
+   pending terms page and the mapping and ignored lists on the settings page do
+   not use them yet; that comes with step 4.
 3. METS reader: fetch `METS.<aip-uuid>.xml` through the Storage Service
    `extract_file` endpoint (as `arStorageServicePlugin/.../extractFileAction.class.php`
    does), pick the most recent non-superseded DC and CUSTOM `dmdSec`s, map
