@@ -61,8 +61,15 @@ machines used for teaching.
   ignoring. Both values return as pending terms at the next sync of "Audio de
   exercício". Browser titles of the plugin pages fixed; pt_BR label changed
   to "Termos pendentes de avaliação".
-- Not tested: permissions with a non-administrator user (skipped by the
-  owner), and the Sync button timer in the browser.
+- Sync button timer ("Sincronizando… 0:0X") seen by the owner on "Video do
+  Susto (teste de autoridade)".
+- Permissions as a non-administrator, tested 2026-11-29 with
+  `test/webPermissions.php` (passwordless editor user `teste-isad`, created
+  and deleted by the script; requests in-process): with "run" = autenticado
+  the editor sees the Sync button and opens the pending terms page, and gets
+  403 on the settings page; with "run" = no group the button is hidden and the
+  pending terms page gives 403; with "run" = editor the button returns. 7/7
+  passed; the setting was restored (absent, so defaults apply).
 
 ## Next steps
 
