@@ -12,13 +12,18 @@ Targets AtoM 2.10 and Archivematica 1.18. License: AGPL-3.0-or-later.
 
 ## Status
 
-Work in progress. The command line syncs all 44 ISAD columns under the conflict
+Version 1.0.0. Tested with real AIPs on AtoM 2.10.2 and Archivematica 1.18.0
+(Storage Service 0.24): first ingest, metadata-only reingest (changed and
+removed values), multi-level transfers, a custom structMap, authority records
+and roles, and permissions by group. See `docs/HANDOFF.md` for the test log.
+
+The command line syncs all 44 ISAD columns under the conflict
 rules (free text, notes, access points and other controlled vocabularies,
 languages and scripts, alternative identifiers, events, actor histories) and
 appends a line to the revision history; unknown values go to the pending terms
 page (`--dry-run` shows the report without saving). The Sync button and "Sync
 affected descriptions" run the AtoM job `metaIsadSyncJob`; every run's report
-is stored in Admin > Jobs. Not yet tried on a real AIP.
+is stored in Admin > Jobs.
 
 ## Layout
 

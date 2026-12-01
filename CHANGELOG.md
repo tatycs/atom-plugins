@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   non-administrator user and checks the Sync button, pending terms and settings access against the group settings.
 
 ### Changed
+- metaIsadSyncPlugin README: status updated to 1.0.0 with the real-AIP tests; it still said "Not yet tried on a
+  real AIP" (pointed out on the AtoM Users list).
 - Removed environment-specific details before publishing: `test/webPermissions.php` uses `localhost`;
   `docs/HANDOFF.md` no longer names a home directory on the teaching VM.
 - metaIsadSyncPlugin version 1.0.0; `docs/HANDOFF.md` records the screens tested on the teaching VM and the
