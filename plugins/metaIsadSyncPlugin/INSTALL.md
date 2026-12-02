@@ -48,6 +48,19 @@ server) do not matter, only the AtoM version and the services below.
   above the page footer instead of the sidebar "Tasks" list.
 - Archivematica versions other than 1.18: the METS format has been stable for
   several versions, but they were not tried.
+- Very large AIPs (METS files of hundreds of megabytes).
+
+### Large METS files
+
+The plugin loads the whole AIP METS into memory and parses it with
+`LIBXML_PARSEHUGE`, so libxml's usual size limits (10 MB per text node, 256
+levels of nesting) do not apply: METS files of large AIPs exceed them. The
+limits that still apply are PHP's `memory_limit` (the parsed document needs
+several times the file size) and the job's run time. The METS only comes from
+the Storage Service configured in AtoM, after authentication; network access
+and external entities stay disabled (`LIBXML_NONET`, no entity substitution).
+For very large AIPs, raise `memory_limit` for the job worker and the command
+line, and prefer the command line or cron to the Sync button.
 
 ## 2. Installation
 

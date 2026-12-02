@@ -53,6 +53,20 @@ abaixo.
   lateral.
 - Versões do Archivematica diferentes da 1.18: o formato do METS é estável há
   várias versões, mas elas não foram testadas.
+- AIPs muito grandes (METS de centenas de megabytes).
+
+### METS grandes
+
+O plugin carrega o METS inteiro do AIP na memória e o lê com
+`LIBXML_PARSEHUGE`; por isso os limites usuais do libxml (10 MB por nó de
+texto, 256 níveis de aninhamento) não valem: o METS de AIPs grandes passa
+deles. Os limites que continuam valendo são o `memory_limit` do PHP (o
+documento lido ocupa várias vezes o tamanho do arquivo) e o tempo de execução
+da tarefa. O METS só vem do Storage Service configurado no AtoM, com
+autenticação; o acesso à rede e as entidades externas continuam desligados
+(`LIBXML_NONET`, sem substituição de entidades). Para AIPs muito grandes,
+aumente o `memory_limit` do worker de tarefas e da linha de comando, e
+prefira a linha de comando ou o cron ao botão de sincronização.
 
 ## 2. Instalação
 

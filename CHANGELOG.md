@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- metaIsadSyncPlugin install guides: section on large METS files (`LIBXML_PARSEHUGE`, memory limit, network and
+  entities disabled), suggested by Johan Pieterse on the AtoM Users list.
 - metaIsadSyncPlugin install guides: PHP 8.3.36 or later is required, because earlier releases have two
   critical remote code execution vulnerabilities (CVE-2026-109618, CVE-2026-109619) fixed on 2026-10-21.
 - ADR 0012: all plugins live in this repository, one directory per plugin, with per-plugin versions and tags.
